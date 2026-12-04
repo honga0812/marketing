@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIquest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="home">
+  <!-- Minimal Sticky Header -->
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-lockup">
+        <span class="brand-orb" aria-hidden="true">✦</span>
+        <span data-i18n="brand.name">KAIquest 奇妙星宇宙</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="#apps" class="nav-link" data-i18n="nav.apps">Wave 1 雙星</a>
+        <a href="#safety" class="nav-link" data-i18n="nav.safety">安全承諾</a>
+        <a href="#pricing" class="nav-link" data-i18n="nav.pricing">Family Pass</a>
+        <a href="./posters.html" class="nav-link" data-i18n="nav.posters">官方海報</a>
+        <a id="nav-redeem-link" href="./redeem.html" class="nav-link" data-i18n="nav.redeem">優惠碼兌換</a>
+      </nav>
+
+      <div class="header-right">
+        <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hant-TW">繁體中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="en-US">English</button>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm header-cta-desktop" data-open-download="both" data-i18n="nav.download">免費下載</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Clean High-Conversion Hero -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow-pill" data-i18n="hero.eyebrow">Wave 1 首發雙星 App · iOS / iPadOS</span>
+          <h1 class="hero-h1" data-i18n="brand.masterSlogan">跟孩子一起，用 AI 探索全世界</h1>
+          <p class="hero-subhead" data-i18n="brand.valueSubhead">孩子一眼愛玩，家長一秒放心</p>
+          <p class="hero-desc" data-i18n="hero.subtitle">動靜雙修的兒童 AI 成長雙 App！白天跟 KaiDance 變身 AR 發光火柴人跳 40 首品格英文歌，晚上用 KaiSpeak AI 實境生活對話與發音評測把英文大聲說出來。</p>
+
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" data-open-download="both" data-i18n="hero.ctaDownload">App Store 免費下載</button>
+            <a href="#pricing" class="btn btn-accent" data-i18n="hero.ctaPlans">查看 Family Pass 方案</a>
+          </div>
+
+          <div class="hero-trust-row">
+            <span data-i18n="hero.trust1">🛡️ 100% 零廣告干擾</span>
+            <span data-i18n="hero.trust2">🔒 裝置端 AR · 0 IDFA</span>
+            <span data-i18n="hero.trust3">🎁 7 天免費體驗（第 5 天提醒）</span>
+          </div>
+        </div>
+
+        <!-- Clean Dual-App Visual Stage (Verified Star+Cartoon Kai Logo & KaiDance Logo) -->
+        <div class="hero-duo-stage">
+          <a href="#kaispeak" class="hero-app-tile hero-app-tile--speak">
+            <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+            <img src="./assets/kaispeak_logo_tight.png" alt="KaiSpeak Official Star and Cartoon Kai Logo" class="hero-app-logo">
+            <span class="hero-app-tag" data-i18n="hero.cardSpeakTag">5–10 歲 · AI 英語口說</span>
+            <p class="hero-app-line" data-i18n="hero.cardSpeakLine">AI 實境對話 × 發音評測 × 五島闖關</p>
+            <span class="hero-tile-cta" data-i18n="hero.exploreBtn">看亮點 ↓</span>
+          </a>
+
+          <a href="#kaidance" class="hero-app-tile hero-app-tile--dance">
+            <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+            <img src="./assets/kaidance_logo.png" alt="KaiDance Official Logo" class="hero-app-logo">
+            <span class="hero-app-tag" data-i18n="hero.cardDanceTag">4–6 歲 · AR 體感律動</span>
+            <p class="hero-app-line" data-i18n="hero.cardDanceLine">AR 彩線挑戰模式 × 40 首品格舞曲</p>
+            <span class="hero-tile-cta" data-i18n="hero.exploreBtn">看亮點 ↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Concise Dual-App Spotlight (2 Clean Showcase Cards) -->
+    <section id="apps" class="section spotlight-section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow-pill" data-i18n="apps.sectionEyebrow">WAVE 1 旗艦雙 App 介紹</span>
+          <h2 class="section-title" data-i18n="apps.sectionTitle">兩款專為孩子打造的 AI 成長 App，一套 Family Pass 全解鎖</h2>
+          <p class="section-subtitle" data-i18n="apps.sectionSubtitle">精選核心亮點與輕量影音試聽，下載 App 即可享受完整 AI 互動體驗。</p>
+        </div>
+
+        <div class="spotlight-stack">
+          <!-- Spotlight A: KaiSpeak -->
+          <article id="kaispeak" class="app-spotlight-card app-spotlight-card--speak">
+            <div>
+              <div class="app-header-row">
+                <img src="./assets/kaispeak_logo_tight.png" alt="KaiSpeak Star and Cartoon Kai Logo" class="app-brand-logo">
+                <div>
+                  <div class="badge-strip" style="margin-bottom:6px;">
+                    <span class="eyebrow-pill" data-i18n="kaispeak.ageBadge">5–10 歲 · 英語口說冒險</span>
+                    <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                  </div>
+                  <h3 style="font-size:1.75rem; font-weight:900;">KaiSpeak</h3>
+                </div>
+              </div>
+
+              <p class="app-tagline" data-i18n="kaispeak.tagline">學了就要用！把每天真實生活變成孩子的英語冒險島</p>
+
+              <div class="pillar-list">
+                <div class="pillar-item">
+                  <strong data-i18n="kaispeak.p1Title">① AI 實境生活對話生成</strong>
+                  <p data-i18n="kaispeak.p1Desc">輸入今天去逛超市、看牙醫或動物園等真實行程，AI 立即生成專屬單字與 Mom / Dad / 爺奶 / Kai 全家角色對話。</p>
+                </div>
+                <div class="pillar-item">
+                  <strong data-i18n="kaispeak.p2Title">② AI 語音發音評測 × 智慧複習循環</strong>
+                  <p data-i18n="kaispeak.p2Desc">即時評斷孩子真實口說發音準確度，動態分流「新單字／易錯高頻加強／已熟練定期喚醒」三階複習，越唸越標準。</p>
+                </div>
+                <div class="pillar-item">
+                  <strong data-i18n="kaispeak.p3Title">③ 五大互動闖關島嶼</strong>
+                  <p data-i18n="kaispeak.p3Desc">隕石語音擊墜、台北 101 建造、巨獸連擊、糖果尋寶與亞特蘭提斯海皇五維口語面試，遊戲即練習。</p>
+                </div>
+              </div>
+
+              <div class="app-cta-row">
+                <button type="button" class="btn btn-primary" data-open-download="kaispeak" data-i18n="kaispeak.downloadBtn">免費下載 KaiSpeak</button>
+                <span class="app-free-note" data-i18n="kaispeak.freeNote">免費含第 1 島完整暢玩 ＋ 第 2–5 島第 1 關 ＋ 3 張終身 AI 魔法體驗券</span>
+              </div>
+            </div>
+
+            <!-- Lightweight 1-Click Native Pronunciation Sampler + 5-Island Visual Strip -->
+            <div class="preview-panel">
+              <div>
+                <div class="badge-strip" style="justify-content:space-between; margin-bottom:6px;">
+                  <strong style="font-size:1rem;" data-i18n="kaispeak.samplerTitle">輕量試聽：AI 生活情境原聲示範</strong>
+                  <div class="badge-strip">
+                    <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actualAudio">實際原聲</span>
+                    <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+                  </div>
+                </div>
+                <p style="font-size:0.86rem; color:var(--text-muted);" data-i18n="kaispeak.samplerHint">點選日常情境，一鍵試聽 KaiSpeak 內建真人母語發音與發音評測示例</p>
+              </div>
+
+              <div id="kaispeak-sample-chips" class="chip-row" role="group" aria-label="KaiSpeak Sample Scenarios"></div>
+              <div id="kaispeak-sample-card" class="sample-dialogue-card"></div>
+
+              <div>
+                <div class="badge-strip" style="justify-content:space-between; margin-bottom:10px;">
+                  <span style="font-size:0.84rem; font-weight:800; color:var(--text-primary);" data-i18n="kaispeak.islandsLabel">五大英語冒險島實景（第 1 島完整免費）</span>
+                  <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                </div>
+                <div id="kaispeak-islands-strip" class="mini-islands-strip"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Spotlight B: KaiDance -->
+          <article id="kaidance" class="app-spotlight-card app-spotlight-card--dance">
+            <div>
+              <div class="app-header-row">
+                <img src="./assets/kaidance_logo.png" alt="KaiDance Official Logo" class="app-brand-logo">
+                <div>
+                  <div class="badge-strip" style="margin-bottom:6px;">
+                    <span class="eyebrow-pill" style="background:#FCE7F3; color:#BE185D;" data-i18n="kaidance.ageBadge">4–6 歲 · AR 體感律動樂園</span>
+                    <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                  </div>
+                  <h3 style="font-size:1.75rem; font-weight:900;">KaiDance</h3>
+                </div>
+              </div>
+
+              <p class="app-tagline" data-i18n="kaidance.tagline">打開鏡頭秒變 AR 發光火柴人！邊放電邊學品格英文</p>
+
+              <div class="pillar-list">
+                <div class="pillar-item">
+                  <strong data-i18n="kaidance.p1Title">① AR 虛實互動「挑戰模式（彩線掉落 × 火柴人頭/手/腳得分）」</strong>
+                  <p data-i18n="kaidance.p1Desc">裝置端骨骼追蹤即時變身發光火柴人（不上傳照片），隨著掉落的彩色霓虹橫線，用頭、手、腳觸碰爆星得分！支援 1–6 人全家同屏派對。</p>
+                </div>
+                <div class="pillar-item">
+                  <strong data-i18n="kaidance.p2Title">② 40 首品格英文舞曲 ＋ 黑膠純聽模式</strong>
+                  <p data-i18n="kaidance.p2Desc">橫跨 4 大星球（晨操、派對、櫻花品格、日落成長），120 BPM 教師語音閃避引導；不開鏡頭也能當兒童品格音樂黑膠播放器。</p>
+                </div>
+                <div class="pillar-item">
+                  <strong data-i18n="kaidance.p3Title">③ 5 人舞蹈戰隊 3D 領舞（Kai / Jessie / Tim / Mina / MiMi）</strong>
+                  <p data-i18n="kaidance.p3Desc">5 位原創戰隊小隊長搭配 9 款人物與動物 AR 頭飾，陪孩子在客廳開心動出大肌肉與好品格。</p>
+                </div>
+              </div>
+
+              <div class="app-cta-row">
+                <button type="button" class="btn btn-pink" data-open-download="kaidance" data-i18n="kaidance.downloadBtn">免費下載 KaiDance</button>
+                <span class="app-free-note" data-i18n="kaidance.freeNote">免費含 2 首全曲（Kai & Jessie）＋ 38 首 30 秒試聽（1P 單人模式）</span>
+              </div>
+            </div>
+
+            <!-- Compact AR Challenge Before/After + Real Video Clip + 2-Song Real Sampler -->
+            <div class="preview-panel">
+              <div class="badge-strip" style="justify-content:space-between;">
+                <div class="media-mode-tabs" role="tablist" aria-label="KaiDance Media Mode">
+                  <button type="button" class="mode-tab-btn is-active" data-dance-tab="ar" data-i18n="kaidance.tabAr">⚡ AR 挑戰模式對比</button>
+                  <button type="button" class="mode-tab-btn" data-dance-tab="video" data-i18n="kaidance.tabVideo">🎬 律動實拍短片</button>
+                </div>
+                <div class="badge-strip">
+                  <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                  <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+                </div>
+              </div>
+
+              <!-- Panel 1: AR Challenge Mode Before/After -->
+              <div id="kaidance-ar-panel">
+                <div id="ar-compare" class="ar-compare">
+                  <img src="./assets/boy_dance_coach.jpg" alt="Real Living Room Kid Dancing" class="ar-before-img">
+                  <div id="ar-after-layer" class="ar-after-layer">
+                    <img src="./assets/boy_dance_coach.jpg" alt="" aria-hidden="true" class="ar-after-bg-dim">
+                    <svg id="ar-stickman-svg" class="ar-stickman-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-label="AR Glowing Stickman Challenge Mode Overlay"></svg>
+                  </div>
+                  <span class="ar-corner-label ar-corner-label--left" data-i18n="kaidance.beforeLabel">真實客廳練舞（實際畫面）</span>
+                  <span class="ar-corner-label ar-corner-label--right" data-i18n="kaidance.afterLabel">AR 火柴人 × 彩線挑戰得分（模擬生成）</span>
+                  <div id="ar-drag-handle" class="ar-drag-handle" aria-hidden="true">
+                    <span class="ar-knob">⇄</span>
+                  </div>
+                </div>
+                <div class="ar-range-wrap">
+                  <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;" data-i18n="kaidance.sliderHint">拖曳滑塊體驗真實畫面 → AR 火柴人彩線挑戰</span>
+                  <input id="ar-slider-range" type="range" class="ar-slider-range" min="0" max="100" value="44" aria-label="AR Before and After Slider">
+                </div>
+              </div>
+
+              <!-- Panel 2: Real 8s Video Demo -->
+              <div id="kaidance-video-panel" hidden>
+                <div class="demo-video-box">
+                  <video id="kaidance-demo-video" src="./assets/video/kaidance_demo.mp4" poster="./assets/boy_dance_coach.jpg" muted loop playsinline controls preload="metadata"></video>
+                </div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-top:8px;" data-i18n="kaidance.videoCaption">KaiDance 客廳實拍律動示範片段（8 秒靜音預覽）</p>
+              </div>
+
+              <!-- Lightweight 2-Track Real Music Sampler -->
+              <div>
+                <div class="badge-strip" style="justify-content:space-between; margin-bottom:10px;">
+                  <strong style="font-size:0.9rem;" data-i18n="kaidance.musicTitle">輕量試聽：40 首品格英文舞曲精選</strong>
+                  <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actualAudio">實際原聲</span>
+                </div>
+                <div id="kaidance-music-sampler" class="music-sampler-list"></div>
+              </div>
+
+              <!-- Compact 5-Kid Squad Row -->
+              <div>
+                <div class="badge-strip" style="justify-content:space-between; margin-bottom:8px;">
+                  <span style="font-size:0.82rem; font-weight:800;" data-i18n="kaidance.squadLabel">5 人 Kai 舞蹈戰隊（實際角色）</span>
+                  <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                </div>
+                <div id="kaidance-squad-row" class="mini-squad-row"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Clean Parent Trust Shield -->
+    <section id="safety" class="section safety-section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <span class="eyebrow-pill" data-i18n="safety.eyebrow">APPLE KIDS CATEGORY GUIDELINE 1.3</span>
+          <h2 class="section-title" data-i18n="safety.title">專為 3–10 歲設計的家長安全防護盾</h2>
+          <p class="section-subtitle" data-i18n="safety.subtitle">把商業干擾與隱私風險擋在門外，讓家長安心把 iPad / iPhone 交給孩子。</p>
+        </div>
+        <div id="safety-shield-grid" class="safety-grid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Focused Family Pass Pricing & Transparent 7-Day Trial -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="pricing-header-bar">
+          <div>
+            <span class="eyebrow-pill" style="margin-bottom:10px;" data-i18n="paywall.eyebrow">透明定價 · 隨時可取消</span>
+            <h2 class="section-title" data-i18n="paywall.headline">一個 Family Pass，解鎖孩子的 AI 成長宇宙</h2>
+            <p class="section-subtitle" data-i18n="paywall.subheadline">可單品訂閱，或以超值年費一次解鎖 KaiSpeak ＋ KaiDance 及未來新 App。</p>
+          </div>
+
+          <div class="currency-switch" role="group" aria-label="Currency Switcher">
+            <button id="currency-twd-btn" type="button" class="lang-btn is-active" data-currency="TWD" data-i18n="paywall.currencyTw">台灣 / 港幣 (NT$)</button>
+            <button id="currency-usd-btn" type="button" class="lang-btn" data-currency="USD" data-i18n="paywall.currencyUs">北美 / 全球 (USD $)</button>
+          </div>
+        </div>
+
+        <div class="free-starter-bar" data-plan-tier="free">
+          <strong data-i18n="paywall.freeBannerTitle">Free 免費永久體驗版（NT$0 / $0）</strong>
+          <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="paywall.freeBannerDesc">KaiSpeak：第 1 島完整免費 ＋ 第 2–5 島第 1 關 ＋ 3 張終身 AI 魔法體驗券｜KaiDance：2 首完整免費 ＋ 38 首 30 秒試聽（1P 單人模式）</p>
+        </div>
+
+        <div id="pricing-cards-grid" class="pricing-grid"></div>
+
+        <!-- 3-Step Transparent 7-Day Trial Timeline -->
+        <div class="trial-box">
+          <strong style="font-size:1.06rem; color:var(--indigo);" data-i18n="paywall.timelineTitle">透明 7 天免費試用承諾：絕不偷偷扣款</strong>
+          <div id="trial-timeline" class="trial-timeline"></div>
+          <p style="margin-top:14px; text-align:center; font-size:0.86rem; color:var(--text-muted);" data-i18n="paywall.footer">100% 零廣告 · 第 5 天主動通知提醒 · 隨時於 Apple ID 一鍵取消</p>
+        </div>
+
+        <!-- Coming Next: KaiDraw Teaser -->
+        <div class="kaidraw-teaser-card" data-kaidraw-teaser>
+          <div style="max-width:740px;">
+            <div class="badge-strip" style="margin-bottom:6px;">
+              <strong style="color:#E14D2A;" data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</strong>
+              <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+            </div>
+            <h3 style="font-size:1.18rem; margin-bottom:4px;" data-i18n="kaidraw.teaserTitle">下一站即將登場：KaiDraw AI 創意畫室</h3>
+            <p style="font-size:0.92rem; color:var(--text-muted);" data-i18n="kaidraw.teaserFull">拍照轉 4 大藝術畫風（油畫／蠟筆／水彩／馬克筆）＋ 九宮格臨摹 ＋ AI 智慧優化變 3 秒魔法動畫！Family Pass 會員未來免加價直接解鎖。</p>
+          </div>
+          <span style="font-size:2.4rem;" aria-hidden="true">🎨✨</span>
+        </div>
+
+        <!-- Clean Link Strip to Dedicated /redeem Page -->
+        <div class="redeem-strip">
+          <div>
+            <strong style="font-size:1.05rem; display:block; margin-bottom:4px;" data-i18n="redeemBanner.title">已有早鳥碼、親子 KOL 專屬碼或校園體驗碼？</strong>
+            <p style="font-size:0.88rem; color:#CBD5E1;" data-i18n="redeemBanner.desc">前往官方 /redeem 兌換頁，立即生成 Apple App Store 優惠碼深度連結與 QR Code。</p>
+          </div>
+          <a href="./redeem.html" class="btn btn-accent" data-i18n="redeemBanner.cta">前往優惠碼兌換中心 (/redeem) ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <strong data-i18n="brand.name">KAIquest 奇妙星宇宙</strong>
+        <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
+      </div>
+      <div class="footer-row">
+        <span style="font-size:0.85rem;" data-i18n="footer.rights">KAIquest 奇妙星宇宙 · 官方網站 v2.0 · 嚴守 Apple Kids Category (Guideline 1.3)</span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
+          <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
+          <a href="./redeem.html" class="btn btn-soft btn-sm" data-i18n="nav.redeem">優惠碼兌換</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Store Download Selector Modal -->
+  <div id="download-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="download-modal-title" hidden>
+    <div class="modal-card">
+      <h2 id="download-modal-title" style="font-size:1.3rem;" data-i18n="downloadModal.title">免費下載 KAIquest Wave 1 雙星 App</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="downloadModal.subtitle">選擇您想為孩子安裝的 App（免費下載，免綁卡即可體驗免費內容）</p>
+
+      <div class="download-option-card">
+        <img src="./assets/kaispeak_logo_tight.png" alt="KaiSpeak Logo">
+        <div style="flex:1;">
+          <strong>KaiSpeak</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;" data-i18n="downloadModal.speakDesc">5–10 歲 · AI 實境生活對話、發音評測與五大英語冒險島</p>
+          <button type="button" class="btn btn-primary btn-sm" data-gated-action="download-kaispeak" data-i18n="downloadModal.storeBtn">前往 App Store 下載（需家長門禁）</button>
+        </div>
+      </div>
+
+      <div class="download-option-card">
+        <img src="./assets/kaidance_logo.png" alt="KaiDance Logo">
+        <div style="flex:1;">
+          <strong>KaiDance</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:8px;" data-i18n="downloadModal.danceDesc">4–6 歲 · AR 發光火柴人彩線挑戰模式與 40 首品格英文舞曲</p>
+          <button type="button" class="btn btn-pink btn-sm" data-gated-action="download-kaidance" data-i18n="downloadModal.storeBtn">前往 App Store 下載（需家長門禁）</button>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="download-modal-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">稍後再說</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parental Gate Modal (Apple Guideline 1.3) -->
+  <div id="parental-gate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gate-title-heading" hidden>
+    <div class="modal-card">
+      <h2 id="gate-title-heading" style="font-size:1.25rem;" data-i18n="gate.title">家長安全門禁（Parental Gate）</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="gate.subtitle">依 Apple 兒童分類合規規範（Guideline 1.3），前往商店、訂閱與優惠碼兌換需由家長確認</p>
+      <p style="font-weight:700;" data-i18n="gate.promptPrefix">請計算下方乘積以確認您是家長：</p>
+      <div id="gate-question" class="gate-question-box">14 × 6 = ?</div>
+      <input id="gate-answer-input" type="number" inputmode="numeric" class="text-input" placeholder="輸入數字答案" aria-label="Parental Gate Answer">
+      <div id="gate-error" class="error-text" hidden></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button id="gate-cancel-btn" type="button" class="btn btn-soft" data-i18n="gate.cancel">取消返回</button>
+        <button id="gate-submit-btn" type="button" class="btn btn-primary" data-i18n="gate.submit">確認並繼續</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gate-status-toast" class="gate-toast" role="status" hidden></div>
+</body>
+</html>

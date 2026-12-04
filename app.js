@@ -1,0 +1,1341 @@
+/* KAIquest Official Website v2.0 — Streamlined Controller, Native Audio Engine & Pure-JS QR */
+(function () {
+  "use strict";
+
+  var DATA = window.KAIQUEST_DATA;
+  if (!DATA) return;
+
+  function safeGetStorage(key) {
+    try {
+      return window.localStorage ? window.localStorage.getItem(key) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeSetStorage(key, val) {
+    try {
+      if (window.localStorage) window.localStorage.setItem(key, val);
+    } catch (_) {}
+  }
+
+  function parseQueryParams() {
+    var searchParams = new URLSearchParams(window.location.search || "");
+    var hash = window.location.hash || "";
+    var qIdx = hash.indexOf("?");
+    var hashParams = qIdx >= 0 ? new URLSearchParams(hash.slice(qIdx + 1)) : new URLSearchParams("");
+    return {
+      lang: searchParams.get("lang") || hashParams.get("lang") || "",
+      code: searchParams.get("code") || hashParams.get("code") || "",
+      utmSource: searchParams.get("utm_source") || hashParams.get("utm_source") || ""
+    };
+  }
+
+  var initialParams = parseQueryParams();
+  var initialLang =
+    initialParams.lang === "en-US" || initialParams.lang === "zh-Hant-TW"
+      ? initialParams.lang
+      : safeGetStorage("kaiquest_lang") === "en-US"
+      ? "en-US"
+      : "zh-Hant-TW";
+
+  var STATE = {
+    lang: initialLang,
+    currency: initialLang === "en-US" ? "USD" : "TWD",
+    activeSampleId: "supermarket",
+    playingSpeakSampleId: null,
+    playingDanceTrackId: null,
+    danceTab: "ar",
+    arSplitPct: 44,
+    gate: {
+      a: 14,
+      b: 6,
+      expected: 84,
+      attempts: 0,
+      pendingAction: null,
+      pendingLabel: ""
+    },
+    redeem: {
+      code: "",
+      valid: false,
+      utmSource: "",
+      appliedOffer: null
+    },
+    posters: {
+      appFilter: "all",
+      ratioFilter: "all"
+    }
+  };
+
+  function t(key) {
+    var dict = DATA.i18n[STATE.lang] || DATA.i18n["zh-Hant-TW"];
+    return dict[key] !== undefined ? dict[key] : key;
+  }
+
+  function L(obj) {
+    if (!obj) return "";
+    if (typeof obj === "string") return obj;
+    return obj[STATE.lang] || obj["zh-Hant-TW"] || obj["en-US"] || "";
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* =========================================================
+     1. Fixed Native Audio Engine (MP3 Primary + Clean en-US TTS Fallback)
+     - Guarantees ZERO overlapping utterances
+     - Plays verified native MP3 clips copied from Kai_Speak & Kai_Music
+     - Cleanly selects an explicit en-US voice on TTS fallback (never zh voice)
+     ========================================================= */
+  var activeAudioEl = null;
+  var cachedVoices = [];
+
+  function refreshSpeechVoices() {
+    try {
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    } catch (_) {
+      cachedVoices = [];
+    }
+  }
+
+  refreshSpeechVoices();
+  try {
+    if ("speechSynthesis" in window && "onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshSpeechVoices;
+    }
+  } catch (_) {}
+
+  function pickNativeEnglishVoice() {
+    if (!cachedVoices.length) refreshSpeechVoices();
+    if (!cachedVoices.length) return null;
+
+    var enUsVoices = cachedVoices.filter(function (v) {
+      return v && typeof v.lang === "string" && /^en[-_]US$/i.test(v.lang);
+    });
+    var preferredNames = ["Samantha", "Ava", "Allison", "Google US English", "Microsoft Aria", "Alex", "Karen"];
+    for (var i = 0; i < preferredNames.length; i++) {
+      var found = enUsVoices.find(function (v) {
+        return v.name && v.name.indexOf(preferredNames[i]) !== -1;
+      });
+      if (found) return found;
+    }
+    if (enUsVoices.length) return enUsVoices[0];
+
+    var anyEn = cachedVoices.find(function (v) {
+      return v && typeof v.lang === "string" && /^en([-_]|$)/i.test(v.lang);
+    });
+    return anyEn || null;
+  }
+
+  function stopAllAudio(skipRender) {
+    if (activeAudioEl) {
+      try {
+        activeAudioEl.onended = null;
+        activeAudioEl.onerror = null;
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+      } catch (_) {}
+      activeAudioEl = null;
+    }
+    try {
+      if ("speechSynthesis" in window && typeof window.speechSynthesis.cancel === "function") {
+        window.speechSynthesis.cancel();
+      }
+    } catch (_) {}
+
+    STATE.playingSpeakSampleId = null;
+    STATE.playingDanceTrackId = null;
+    if (!skipRender) {
+      renderKaiSpeakSampler();
+      renderKaiDanceMusic();
+    }
+  }
+
+  function speakEnglishFallback(textEn, onComplete) {
+    var cleanText = String(textEn || "").replace(/[^\x20-\x7E]/g, " ").replace(/\s+/g, " ").trim();
+    if (!cleanText) {
+      if (typeof onComplete === "function") onComplete();
+      return;
+    }
+    try {
+      if (!("speechSynthesis" in window) || typeof window.SpeechSynthesisUtterance !== "function") {
+        if (typeof onComplete === "function") onComplete();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var utter = new window.SpeechSynthesisUtterance(cleanText);
+      utter.lang = "en-US";
+      utter.rate = 0.94;
+      utter.pitch = 1.0;
+      var voice = pickNativeEnglishVoice();
+      if (voice) utter.voice = voice;
+      utter.onend = function () {
+        if (typeof onComplete === "function") onComplete();
+      };
+      utter.onerror = function () {
+        if (typeof onComplete === "function") onComplete();
+      };
+      window.speechSynthesis.speak(utter);
+    } catch (_) {
+      if (typeof onComplete === "function") onComplete();
+    }
+  }
+
+  function playKaiSpeakSample(sample) {
+    if (!sample) return;
+    var wasSame = STATE.playingSpeakSampleId === sample.id;
+    stopAllAudio(true);
+    if (wasSame) {
+      renderKaiSpeakSampler();
+      renderKaiDanceMusic();
+      return;
+    }
+
+    STATE.playingSpeakSampleId = sample.id;
+    renderKaiSpeakSampler();
+    renderKaiDanceMusic();
+
+    var audio = new Audio(sample.audioSrc);
+    audio.preload = "auto";
+    activeAudioEl = audio;
+
+    audio.onended = function () {
+      if (activeAudioEl === audio) {
+        activeAudioEl = null;
+        STATE.playingSpeakSampleId = null;
+        renderKaiSpeakSampler();
+      }
+    };
+
+    audio.onerror = function () {
+      if (activeAudioEl !== audio) return;
+      activeAudioEl = null;
+      speakEnglishFallback(sample.sentenceEn, function () {
+        STATE.playingSpeakSampleId = null;
+        renderKaiSpeakSampler();
+      });
+    };
+
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        if (activeAudioEl !== audio) return;
+        activeAudioEl = null;
+        speakEnglishFallback(sample.sentenceEn, function () {
+          STATE.playingSpeakSampleId = null;
+          renderKaiSpeakSampler();
+        });
+      });
+    }
+  }
+
+  function playKaiDanceTrack(track) {
+    if (!track) return;
+    var wasSame = STATE.playingDanceTrackId === track.id;
+    stopAllAudio(true);
+    if (wasSame) {
+      renderKaiSpeakSampler();
+      renderKaiDanceMusic();
+      return;
+    }
+
+    STATE.playingDanceTrackId = track.id;
+    renderKaiSpeakSampler();
+    renderKaiDanceMusic();
+
+    var audio = new Audio(track.audioSrc);
+    audio.preload = "auto";
+    activeAudioEl = audio;
+
+    audio.onended = function () {
+      if (activeAudioEl === audio) {
+        activeAudioEl = null;
+        STATE.playingDanceTrackId = null;
+        renderKaiDanceMusic();
+      }
+    };
+
+    audio.onerror = function () {
+      if (activeAudioEl === audio) {
+        activeAudioEl = null;
+        STATE.playingDanceTrackId = null;
+        renderKaiDanceMusic();
+      }
+    };
+
+    var playPromise = audio.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch(function () {
+        if (activeAudioEl === audio) {
+          activeAudioEl = null;
+          STATE.playingDanceTrackId = null;
+          renderKaiDanceMusic();
+        }
+      });
+    }
+  }
+
+  /* =========================================================
+     2. Pure-JS Byte-Mode QR SVG Generator (Zero External API)
+     ========================================================= */
+  var QR_VERSIONS_L = [
+    { ver: 2, size: 25, dataCw: 34, ecCw: 10, align: [6, 18] },
+    { ver: 3, size: 29, dataCw: 55, ecCw: 15, align: [6, 22] },
+    { ver: 4, size: 33, dataCw: 80, ecCw: 20, align: [6, 26] },
+    { ver: 5, size: 37, dataCw: 108, ecCw: 26, align: [6, 30] },
+    { ver: 6, size: 41, dataCw: 136, ecCw: 18, align: [6, 34], blocks: 2 }
+  ];
+
+  var GF_EXP = new Array(512);
+  var GF_LOG = new Array(256);
+  (function initGF() {
+    var x = 1;
+    for (var i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (var j = 255; j < 512; j++) {
+      GF_EXP[j] = GF_EXP[j - 255];
+    }
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return GF_EXP[GF_LOG[a] + GF_LOG[b]];
+  }
+
+  function rsGeneratorPoly(ecLen) {
+    var poly = [1];
+    for (var i = 0; i < ecLen; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      var factor = GF_EXP[i];
+      for (var j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], factor);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    var gen = rsGeneratorPoly(ecLen);
+    var res = data.slice().concat(new Array(ecLen).fill(0));
+    for (var i = 0; i < data.length; i++) {
+      var coef = res[i];
+      if (coef !== 0) {
+        for (var j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  function buildQrMatrix(text) {
+    var bytes = [];
+    for (var i = 0; i < text.length; i++) bytes.push(text.charCodeAt(i) & 0xff);
+
+    var spec = QR_VERSIONS_L[2];
+    for (var v = 0; v < QR_VERSIONS_L.length; v++) {
+      if (bytes.length + 3 <= QR_VERSIONS_L[v].dataCw) {
+        spec = QR_VERSIONS_L[v];
+        break;
+      }
+    }
+
+    var bits = [];
+    function pushBits(val, len) {
+      for (var b = len - 1; b >= 0; b--) bits.push((val >> b) & 1);
+    }
+
+    pushBits(0x4, 4);
+    pushBits(bytes.length, 8);
+    for (var k = 0; k < bytes.length; k++) pushBits(bytes[k], 8);
+
+    var maxBits = spec.dataCw * 8;
+    pushBits(0, Math.min(4, maxBits - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    var dataBytes = [];
+    for (var idx = 0; idx < bits.length; idx += 8) {
+      var byteVal = 0;
+      for (var b2 = 0; b2 < 8; b2++) byteVal = (byteVal << 1) | bits[idx + b2];
+      dataBytes.push(byteVal);
+    }
+    var padIdx = 0;
+    while (dataBytes.length < spec.dataCw) {
+      dataBytes.push(padIdx % 2 === 0 ? 0xec : 0x11);
+      padIdx++;
+    }
+
+    var finalBytes;
+    if (spec.blocks === 2) {
+      var half = spec.dataCw / 2;
+      var d1 = dataBytes.slice(0, half);
+      var d2 = dataBytes.slice(half);
+      var e1 = rsEncode(d1, spec.ecCw);
+      var e2 = rsEncode(d2, spec.ecCw);
+      finalBytes = [];
+      for (var m = 0; m < half; m++) finalBytes.push(d1[m], d2[m]);
+      for (var n = 0; n < spec.ecCw; n++) finalBytes.push(e1[n], e2[n]);
+    } else {
+      finalBytes = dataBytes.concat(rsEncode(dataBytes, spec.ecCw));
+    }
+
+    var size = spec.size;
+    var grid = Array.from({ length: size }, function () {
+      return new Array(size).fill(null);
+    });
+    var reserved = Array.from({ length: size }, function () {
+      return new Array(size).fill(false);
+    });
+
+    function setMod(r, c, val, lock) {
+      if (r < 0 || c < 0 || r >= size || c >= size) return;
+      grid[r][c] = val ? 1 : 0;
+      if (lock) reserved[r][c] = true;
+    }
+
+    function placeFinder(top, left) {
+      for (var r = -1; r <= 7; r++) {
+        for (var c = -1; c <= 7; c++) {
+          var rr = top + r;
+          var cc = left + c;
+          if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+          var inSq = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          var isDark = inSq && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setMod(rr, cc, isDark, true);
+        }
+      }
+    }
+
+    placeFinder(0, 0);
+    placeFinder(0, size - 7);
+    placeFinder(size - 7, 0);
+
+    for (var a = 8; a < size - 8; a++) {
+      setMod(6, a, a % 2 === 0, true);
+      setMod(a, 6, a % 2 === 0, true);
+    }
+
+    var ar = spec.align[1];
+    var ac = spec.align[1];
+    for (var dr = -2; dr <= 2; dr++) {
+      for (var dc = -2; dc <= 2; dc++) {
+        setMod(ar + dr, ac + dc, Math.max(Math.abs(dr), Math.abs(dc)) !== 1, true);
+      }
+    }
+
+    setMod(size - 8, 8, true, true);
+    for (var f = 0; f < 9; f++) {
+      if (f !== 6) {
+        if (!reserved[8][f]) setMod(8, f, false, true);
+        if (!reserved[f][8]) setMod(f, 8, false, true);
+      }
+    }
+    for (var f2 = 0; f2 < 8; f2++) {
+      if (!reserved[8][size - 1 - f2]) setMod(8, size - 1 - f2, false, true);
+      if (f2 < 7 && !reserved[size - 1 - f2][8]) setMod(size - 1 - f2, 8, false, true);
+    }
+
+    var stream = [];
+    for (var sb = 0; sb < finalBytes.length; sb++) {
+      for (var bit = 7; bit >= 0; bit--) stream.push((finalBytes[sb] >> bit) & 1);
+    }
+
+    var bitPtr = 0;
+    var dir = -1;
+    var col = size - 1;
+    while (col > 0) {
+      if (col === 6) col--;
+      for (var step = 0; step < size; step++) {
+        var row = dir === -1 ? size - 1 - step : step;
+        for (var dx = 0; dx < 2; dx++) {
+          var cc2 = col - dx;
+          if (!reserved[row][cc2]) {
+            var bitVal = bitPtr < stream.length ? stream[bitPtr++] : 0;
+            if ((row + cc2) % 2 === 0) bitVal ^= 1;
+            grid[row][cc2] = bitVal;
+          }
+        }
+      }
+      col -= 2;
+      dir *= -1;
+    }
+
+    var formatBits = 0x77c4;
+    for (var fb = 0; fb < 15; fb++) {
+      var mod = ((formatBits >> fb) & 1) === 1;
+      if (fb < 6) grid[fb][8] = mod ? 1 : 0;
+      else if (fb < 8) grid[fb + 1][8] = mod ? 1 : 0;
+      else grid[size - 15 + fb][8] = mod ? 1 : 0;
+
+      if (fb < 8) grid[8][size - 1 - fb] = mod ? 1 : 0;
+      else if (fb < 9) grid[8][15 - fb] = mod ? 1 : 0;
+      else grid[8][14 - fb] = mod ? 1 : 0;
+    }
+
+    return { size: size, grid: grid };
+  }
+
+  function renderQrSvg(svgEl, text) {
+    if (!svgEl) return;
+    if (!text) {
+      svgEl.innerHTML = "";
+      return;
+    }
+    var qr = buildQrMatrix(text);
+    var total = qr.size + 4;
+    svgEl.setAttribute("viewBox", "0 0 " + total + " " + total);
+    var rects = ['<rect width="' + total + '" height="' + total + '" fill="#FFFFFF"></rect>'];
+    for (var r = 0; r < qr.size; r++) {
+      for (var c = 0; c < qr.size; c++) {
+        if (qr.grid[r][c] === 1) {
+          rects.push('<rect x="' + (c + 2) + '" y="' + (r + 2) + '" width="1" height="1" fill="#0F172A"></rect>');
+        }
+      }
+    }
+    svgEl.innerHTML = rects.join("");
+  }
+
+  /* =========================================================
+     3. I18n, Download Modal & Parental Gate (Apple Guideline 1.3)
+     ========================================================= */
+  function applyI18n() {
+    document.documentElement.lang = STATE.lang;
+    var pageType = document.body && document.body.dataset.page;
+    var pageKey = pageType === "redeem" ? "pageTitle.redeem" : pageType === "posters" ? "pageTitle.posters" : "pageTitle.home";
+    var titleText = t(pageKey);
+    if (titleText && titleText !== pageKey) document.title = titleText;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n");
+      var val = t(key);
+      if (val) el.textContent = val;
+    });
+
+    var redeemInput = document.getElementById("redeem-code-input");
+    if (redeemInput) redeemInput.placeholder = t("redeem.placeholder");
+
+    var gateInput = document.getElementById("gate-answer-input");
+    if (gateInput) gateInput.placeholder = t("gate.placeholder");
+
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-lang-btn") === STATE.lang);
+    });
+  }
+
+  function showGateToast(msg) {
+    var toast = document.getElementById("gate-status-toast");
+    if (!toast) return;
+    toast.textContent = t("gate.unlockedMsg") + " " + msg;
+    toast.hidden = false;
+    window.clearTimeout(showGateToast._timer);
+    showGateToast._timer = window.setTimeout(function () {
+      toast.hidden = true;
+    }, 4500);
+  }
+
+  function newGateProblem() {
+    var a = 12 + Math.floor(Math.random() * 8);
+    var b = 3 + Math.floor(Math.random() * 7);
+    STATE.gate.a = a;
+    STATE.gate.b = b;
+    STATE.gate.expected = a * b;
+    var qEl = document.getElementById("gate-question");
+    if (qEl) qEl.textContent = a + " × " + b + " = ?";
+  }
+
+  function openParentalGate(label, callback) {
+    var modal = document.getElementById("parental-gate-modal");
+    var input = document.getElementById("gate-answer-input");
+    var err = document.getElementById("gate-error");
+    if (!modal) return;
+    STATE.gate.attempts = 0;
+    STATE.gate.pendingAction = callback;
+    STATE.gate.pendingLabel = label;
+    newGateProblem();
+    if (err) {
+      err.hidden = true;
+      err.textContent = "";
+    }
+    if (input) input.value = "";
+    modal.hidden = false;
+    if (input) input.focus();
+  }
+
+  function closeParentalGate() {
+    var modal = document.getElementById("parental-gate-modal");
+    if (modal) modal.hidden = true;
+    STATE.gate.pendingAction = null;
+  }
+
+  function initModalsAndGate() {
+    var dlModal = document.getElementById("download-modal");
+    var dlClose = document.getElementById("download-modal-close");
+    if (dlClose && dlModal) {
+      dlClose.addEventListener("click", function () {
+        dlModal.hidden = true;
+      });
+    }
+
+    var submitBtn = document.getElementById("gate-submit-btn");
+    var cancelBtn = document.getElementById("gate-cancel-btn");
+    var input = document.getElementById("gate-answer-input");
+    var err = document.getElementById("gate-error");
+    var gateModal = document.getElementById("parental-gate-modal");
+
+    function handleGateSubmit() {
+      var raw = input ? String(input.value).trim() : "";
+      var val = /^\d+$/.test(raw) ? Number(raw) : NaN;
+      if (Number.isSafeInteger(val) && val === STATE.gate.expected) {
+        var cb = STATE.gate.pendingAction;
+        var label = STATE.gate.pendingLabel;
+        closeParentalGate();
+        showGateToast(label);
+        if (typeof cb === "function") cb();
+      } else {
+        STATE.gate.attempts += 1;
+        if (err) {
+          err.textContent = t("gate.error");
+          err.hidden = false;
+        }
+        if (STATE.gate.attempts >= 3) {
+          STATE.gate.attempts = 0;
+          newGateProblem();
+        }
+        if (input) input.focus();
+      }
+    }
+
+    if (submitBtn) submitBtn.addEventListener("click", handleGateSubmit);
+    if (cancelBtn) cancelBtn.addEventListener("click", closeParentalGate);
+    if (input) {
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          handleGateSubmit();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (gateModal && !gateModal.hidden) closeParentalGate();
+        if (dlModal && !dlModal.hidden) dlModal.hidden = true;
+      }
+    });
+
+    document.addEventListener("click", function (e) {
+      var openDl = e.target.closest("[data-open-download]");
+      if (openDl && dlModal) {
+        e.preventDefault();
+        dlModal.hidden = false;
+        return;
+      }
+
+      var trigger = e.target.closest("[data-gated-action]");
+      if (!trigger) return;
+      if (trigger.id === "redeem-cta-btn" && !STATE.redeem.valid) return;
+      e.preventDefault();
+
+      if (dlModal && !dlModal.hidden) dlModal.hidden = true;
+      var action = trigger.getAttribute("data-gated-action");
+      var href = trigger.tagName === "A" ? (trigger.getAttribute("href") || "") : "";
+      var label = trigger.textContent.trim();
+
+      openParentalGate(label, function () {
+        if (action === "redeem" && STATE.redeem.valid) {
+          var link = document.getElementById("redeem-apple-link");
+          if (link) showGateToast(link.textContent);
+          return;
+        }
+        if (href && href.charAt(0) === "#") {
+          var targetEl = document.getElementById(href.slice(1));
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+        } else if (href) {
+          window.location.href = href;
+        }
+      });
+    });
+  }
+
+  /* =========================================================
+     4. Home Page Renderers (KaiSpeak Sampler, KaiDance AR Challenge, Safety, Pricing)
+     ========================================================= */
+  function renderKaiSpeakSampler() {
+    var chipsEl = document.getElementById("kaispeak-sample-chips");
+    var cardEl = document.getElementById("kaispeak-sample-card");
+    var islandsEl = document.getElementById("kaispeak-islands-strip");
+    if (!chipsEl || !cardEl) return;
+
+    var samples = DATA.kaispeakSamples;
+    var active = samples.find(function (s) {
+      return s.id === STATE.activeSampleId;
+    }) || samples[0];
+
+    chipsEl.innerHTML = samples
+      .map(function (s) {
+        var cls = s.id === active.id ? "sample-chip is-active" : "sample-chip";
+        return '<button type="button" class="' + cls + '" data-sample-id="' + escHtml(s.id) + '">' + escHtml(L(s.chip)) + "</button>";
+      })
+      .join("");
+
+    var isPlaying = STATE.playingSpeakSampleId === active.id;
+    var btnLabel = isPlaying ? t("kaispeak.stopBtn") : t("kaispeak.playBtn");
+    var btnCls = isPlaying ? "btn btn-accent btn-sm is-playing" : "btn btn-primary btn-sm";
+
+    var isZh = STATE.lang === "zh-Hant-TW";
+    var sentenceZhHtml = isZh ? '    <div class="sample-sentence-zh">' + escHtml(active.sentenceZh) + "</div>" : "";
+    var familyReplyZhHtml = isZh ? '  <div style="color:var(--text-muted);">' + escHtml(active.familyReplyZh) + "</div>" : "";
+
+    cardEl.innerHTML =
+      '<div class="sample-top-row">' +
+      '  <span class="sample-context-pill">' + escHtml(L(active.context)) + "</span>" +
+      '  <span class="score-pill">🎙️ ' + escHtml(t("kaispeak.scoreLabel")) + ": " + active.score + "%</span>" +
+      "</div>" +
+      '<div class="sample-main-quote">' +
+      '  <img src="./assets/kid1_kai.png" alt="Kai Character" class="sample-kai-avatar">' +
+      "  <div>" +
+      '    <div class="sample-sentence-en">“' + escHtml(active.sentenceEn) + '”</div>' +
+      sentenceZhHtml +
+      "  </div>" +
+      "</div>" +
+      '<div class="sample-family-line">' +
+      '  <div style="font-weight:700;">' + escHtml(active.familyReplyEn) + "</div>" +
+      familyReplyZhHtml +
+      "</div>" +
+      '<div class="sample-audio-bar">' +
+      '  <button type="button" id="kaispeak-play-sample-btn" class="' + btnCls + '" aria-pressed="' + (isPlaying ? "true" : "false") + '">' +
+      '    <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span></span>' +
+      "    <span>" + escHtml(btnLabel) + "</span>" +
+      "  </button>" +
+      '  <span class="media-badge" style="background:#E0E7FF; color:#3730A3;">↺ ' + escHtml(L(active.reviewTier)) + "</span>" +
+      "</div>";
+
+    if (islandsEl) {
+      islandsEl.innerHTML = DATA.kaispeakIslands
+        .map(function (isl) {
+          return (
+            '<div class="mini-island-thumb">' +
+            '  <img src="' + escHtml(isl.image) + '" alt="' + escHtml(L(isl.name)) + '">' +
+            "  <span>" + escHtml(L(isl.name)) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+  }
+
+  function renderArChallengeStickman() {
+    var svg = document.getElementById("ar-stickman-svg");
+    if (!svg) return;
+    var hudLabel =
+      STATE.lang === "zh-Hant-TW"
+        ? "⚡ 挑戰模式 · 彩線掉落 × 頭/手/腳互動得分"
+        : "⚡ Challenge Mode · Falling Neon Lines × Stickman Hits";
+    var scoreBadge = STATE.lang === "zh-Hant-TW" ? "+100 ⭐ 命中!" : "+100 ⭐ HIT!";
+
+    /* Glowing Stickman + Falling Colored Neon Challenge Lines over boy_dance_coach.jpg */
+    svg.innerHTML =
+      "<defs>" +
+      '  <filter id="arNeonGlow" x="-30%" y="-30%" width="160%" height="160%">' +
+      '    <feGaussianBlur stdDeviation="6" result="blur" />' +
+      '    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>' +
+      "  </filter>" +
+      "</defs>" +
+      /* Falling colored neon challenge bars (Challenge Mode) */
+      '<g filter="url(#arNeonGlow)">' +
+      '  <rect x="660" y="132" width="220" height="16" rx="8" fill="#38BDF8" />' +
+      '  <rect x="740" y="255" width="240" height="16" rx="8" fill="#F472B6" />' +
+      '  <rect x="630" y="420" width="210" height="16" rx="8" fill="#FACC15" />' +
+      '  <rect x="770" y="575" width="230" height="16" rx="8" fill="#34D399" />' +
+      "</g>" +
+      /* Glowing Stickman 17-joint skeleton */
+      '<g filter="url(#arNeonGlow)" stroke="#FACC15" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+      '  <line x1="530" y1="290" x2="670" y2="290" />' +
+      '  <line x1="600" y1="248" x2="600" y2="470" />' +
+      '  <line x1="530" y1="290" x2="455" y2="215" />' +
+      '  <line x1="455" y1="215" x2="412" y2="128" />' +
+      '  <line x1="670" y1="290" x2="736" y2="215" />' +
+      '  <line x1="736" y1="215" x2="788" y2="140" />' +
+      '  <line x1="548" y1="470" x2="652" y2="470" />' +
+      '  <line x1="548" y1="470" x2="555" y2="605" />' +
+      '  <line x1="555" y1="605" x2="545" y2="705" />' +
+      '  <line x1="652" y1="470" x2="682" y2="600" />' +
+      '  <line x1="682" y1="600" x2="762" y2="585" />' +
+      '  <circle cx="600" cy="200" r="50" stroke="#38BDF8" stroke-width="8" fill="rgba(56,189,248,0.18)" />' +
+      "</g>" +
+      /* Joint dots */
+      '<g fill="#FFFFFF" stroke="#FACC15" stroke-width="4">' +
+      '  <circle cx="412" cy="128" r="10" /><circle cx="530" cy="290" r="10" />' +
+      '  <circle cx="670" cy="290" r="10" /><circle cx="788" cy="140" r="12" stroke="#38BDF8" />' +
+      '  <circle cx="548" cy="470" r="10" /><circle cx="652" cy="470" r="10" />' +
+      '  <circle cx="545" cy="705" r="10" /><circle cx="762" cy="585" r="12" stroke="#34D399" />' +
+      "</g>" +
+      /* Lion Headpiece + Hit-Star Burst Callouts */
+      '<text x="600" y="132" text-anchor="middle" font-size="84">🦁</text>' +
+      '<g>' +
+      '  <rect x="780" y="90" width="175" height="36" rx="18" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-width="2" />' +
+      '  <text x="867" y="114" text-anchor="middle" font-size="18" font-weight="900" fill="#FACC15">' + escHtml(scoreBadge) + "</text>" +
+      "</g>" +
+      '<rect x="330" y="22" width="540" height="40" rx="20" fill="rgba(15,23,42,0.86)" stroke="#F472B6" stroke-width="2" />' +
+      '<text x="600" y="48" text-anchor="middle" font-size="19" font-weight="800" fill="#FFFFFF">' + escHtml(hudLabel) + "</text>";
+  }
+
+  function updateArSplit(pct) {
+    var clamped = Math.max(0, Math.min(100, Math.round(pct)));
+    STATE.arSplitPct = clamped;
+    var container = document.getElementById("ar-compare");
+    var slider = document.getElementById("ar-slider-range");
+    if (container) container.style.setProperty("--split-pct", clamped + "%");
+    if (slider) slider.value = String(clamped);
+  }
+
+  function renderKaiDanceMusic() {
+    var listEl = document.getElementById("kaidance-music-sampler");
+    var squadEl = document.getElementById("kaidance-squad-row");
+
+    if (listEl) {
+      listEl.innerHTML = DATA.kaidanceSamples
+        .map(function (tr) {
+          var isPlaying = STATE.playingDanceTrackId === tr.id;
+          var cardCls = isPlaying ? "music-track-card is-playing" : "music-track-card";
+          var title = STATE.lang === "zh-Hant-TW" ? tr.titleZh : tr.titleEn;
+          var planet = STATE.lang === "zh-Hant-TW" ? tr.planetZh : tr.planetEn;
+          var btnText = isPlaying ? t("kaidance.pauseMusic") : t("kaidance.playMusic");
+          return (
+            '<div class="' + cardCls + '">' +
+            '  <div class="music-track-head">' +
+            '    <img src="' + escHtml(tr.cover) + '" alt="' + escHtml(title) + '" class="mini-vinyl">' +
+            '    <div style="min-width:0; flex:1;">' +
+            '      <strong style="font-size:0.86rem; display:block;">' + escHtml(title) + "</strong>" +
+            '      <span style="font-size:0.74rem; color:var(--text-muted); display:block;">' + escHtml(planet) + " · " + tr.bpm + " BPM</span>" +
+            '      <span class="media-badge media-badge--actual" style="margin-top:4px;">' + escHtml(L(tr.freeBadge)) + "</span>" +
+            "    </div>" +
+            "  </div>" +
+            '  <button type="button" class="btn btn-pink btn-sm' + (isPlaying ? " is-playing" : "") + '" style="width:100%; white-space:nowrap;" data-dance-track="' + escHtml(tr.id) + '" aria-pressed="' + (isPlaying ? "true" : "false") + '">' +
+            '    <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span></span>' +
+            "    <span>" + escHtml(btnText) + "</span>" +
+            "  </button>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    if (squadEl) {
+      squadEl.innerHTML = DATA.kaidanceSquad
+        .map(function (m) {
+          return (
+            '<div class="mini-squad-item">' +
+            '  <img src="' + escHtml(m.image) + '" alt="' + escHtml(m.name) + '">' +
+            "  <strong>" + escHtml(m.name) + "</strong>" +
+            '  <span style="font-size:0.68rem; color:var(--text-muted);">' + escHtml(L(m.tag)) + "</span>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+  }
+
+  function renderSafetyShield() {
+    var grid = document.getElementById("safety-shield-grid");
+    if (!grid) return;
+    grid.innerHTML = DATA.safetyShield
+      .map(function (p) {
+        return (
+          '<article class="safety-card">' +
+          '  <span class="safety-emoji" aria-hidden="true">' + p.emoji + "</span>" +
+          '  <h3 style="font-size:1.04rem;">' + escHtml(L(p.title)) + "</h3>" +
+          '  <p style="font-size:0.88rem; color:var(--text-muted);">' + escHtml(L(p.desc)) + "</p>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function renderPricing() {
+    var grid = document.getElementById("pricing-cards-grid");
+    var timeline = document.getElementById("trial-timeline");
+    if (!grid) return;
+
+    document.querySelectorAll("[data-currency]").forEach(function (btn) {
+      btn.classList.toggle("is-active", btn.getAttribute("data-currency") === STATE.currency);
+    });
+
+    grid.innerHTML = DATA.pricing.tiers
+      .map(function (tier) {
+        var cls = tier.recommended ? "card pricing-card is-recommended" : "card pricing-card";
+        var ribbon = tier.recommended
+          ? '<span class="recommended-ribbon">' + (STATE.lang === "zh-Hant-TW" ? "⭐ 最推薦 · 一證解鎖全宇宙" : "⭐ Best Value · All Worlds") + "</span>"
+          : "";
+        var featuresHtml = L(tier.features)
+          .map(function (f) {
+            return "<li>" + escHtml(f) + "</li>";
+          })
+          .join("");
+        var btnCls = tier.recommended ? "btn btn-primary" : "btn btn-outline";
+        var ctaText = L(tier.cta);
+        if (tier.id === "family") {
+          if (STATE.lang === "zh-Hant-TW") {
+            ctaText =
+              STATE.currency === "USD"
+                ? "免費體驗 7 天（今日 $0，之後 $69.99/年）"
+                : "免費體驗 7 天（今日 NT$0，之後 NT$1,690/年）";
+          } else {
+            ctaText =
+              STATE.currency === "TWD"
+                ? "Start 7-Day Free Trial (NT$0 Today, Then NT$1,690/yr)"
+                : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
+          }
+        }
+        var priceObj = tier.price[STATE.currency] || tier.price.TWD;
+        var subObj = tier.subtext[STATE.currency] || tier.subtext.TWD;
+
+        return (
+          '<article class="' + cls + '" data-plan-tier="' + escHtml(tier.id) + '">' +
+          "  <div>" +
+          ribbon +
+          '    <h3 style="font-size:1.18rem;">' + escHtml(L(tier.name)) + "</h3>" +
+          '    <div class="price-figure">' + escHtml(L(priceObj)) + "</div>" +
+          '    <div style="font-size:0.84rem; font-weight:700; color:var(--indigo); margin-bottom:14px;">' + escHtml(L(subObj)) + "</div>" +
+          '    <ul class="tier-feature-list">' + featuresHtml + "</ul>" +
+          "  </div>" +
+          '  <button type="button" class="' + btnCls + '" style="width:100%;" data-gated-action="plan-' + escHtml(tier.id) + '">' +
+          escHtml(ctaText) +
+          "  </button>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    if (timeline) {
+      timeline.innerHTML = DATA.pricing.trialTimeline
+        .map(function (st) {
+          var descObj = st.desc[STATE.currency] || st.desc;
+          var costObj = st.cost[STATE.currency] || st.cost;
+          return (
+            '<div class="trial-step-card">' +
+            '  <div class="trial-step-top">' +
+            '    <span style="color:var(--indigo);">' + escHtml(L(st.badge)) + "</span>" +
+            '    <span class="media-badge media-badge--actual">' + escHtml(L(costObj)) + "</span>" +
+            "  </div>" +
+            "  <strong>" + escHtml(L(st.title)) + "</strong>" +
+            '  <p style="font-size:0.85rem; color:var(--text-muted);">' + escHtml(L(descObj)) + "</p>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+  }
+
+  function initHomeInteractions() {
+    var chipsEl = document.getElementById("kaispeak-sample-chips");
+    if (chipsEl) {
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-sample-id]");
+        if (!btn) return;
+        stopAllAudio(true);
+        STATE.activeSampleId = btn.getAttribute("data-sample-id");
+        renderKaiSpeakSampler();
+        renderKaiDanceMusic();
+      });
+    }
+
+    var speakCardEl = document.getElementById("kaispeak-sample-card");
+    if (speakCardEl) {
+      speakCardEl.addEventListener("click", function (e) {
+        var playBtn = e.target.closest("#kaispeak-play-sample-btn");
+        if (!playBtn) return;
+        var sample = DATA.kaispeakSamples.find(function (s) {
+          return s.id === STATE.activeSampleId;
+        }) || DATA.kaispeakSamples[0];
+        playKaiSpeakSample(sample);
+      });
+    }
+
+    var musicEl = document.getElementById("kaidance-music-sampler");
+    if (musicEl) {
+      musicEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-dance-track]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-dance-track");
+        var track = DATA.kaidanceSamples.find(function (tr) {
+          return tr.id === id;
+        });
+        playKaiDanceTrack(track);
+      });
+    }
+
+    document.querySelectorAll("[data-dance-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var mode = tab.getAttribute("data-dance-tab");
+        STATE.danceTab = mode;
+        document.querySelectorAll("[data-dance-tab]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-dance-tab") === mode);
+        });
+        var arPanel = document.getElementById("kaidance-ar-panel");
+        var vidPanel = document.getElementById("kaidance-video-panel");
+        var vidEl = document.getElementById("kaidance-demo-video");
+        if (arPanel) arPanel.hidden = mode !== "ar";
+        if (vidPanel) vidPanel.hidden = mode !== "video";
+        if (vidEl) {
+          if (mode === "video") {
+            vidEl.play().catch(function () {});
+          } else {
+            vidEl.pause();
+          }
+        }
+      });
+    });
+
+    var slider = document.getElementById("ar-slider-range");
+    if (slider) {
+      slider.addEventListener("input", function () {
+        updateArSplit(Number(slider.value));
+      });
+    }
+
+    var compareEl = document.getElementById("ar-compare");
+    if (compareEl) {
+      var dragging = false;
+      function pointerToPct(clientX) {
+        var rect = compareEl.getBoundingClientRect();
+        if (!rect.width) return;
+        updateArSplit(((clientX - rect.left) / rect.width) * 100);
+      }
+      compareEl.addEventListener("mousedown", function (e) {
+        dragging = true;
+        pointerToPct(e.clientX);
+      });
+      window.addEventListener("mousemove", function (e) {
+        if (dragging) pointerToPct(e.clientX);
+      });
+      window.addEventListener("mouseup", function () {
+        dragging = false;
+      });
+      compareEl.addEventListener("touchstart", function (e) {
+        dragging = true;
+        if (e.touches[0]) pointerToPct(e.touches[0].clientX);
+      }, { passive: true });
+      compareEl.addEventListener("touchmove", function (e) {
+        if (dragging && e.touches[0]) pointerToPct(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener("touchend", function () {
+        dragging = false;
+      });
+    }
+
+    document.querySelectorAll("[data-currency]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        STATE.currency = btn.getAttribute("data-currency");
+        renderPricing();
+      });
+    });
+  }
+
+  /* =========================================================
+     5. Standalone /redeem Controller
+     ========================================================= */
+  function resolveOffer(code) {
+    if (Object.prototype.hasOwnProperty.call(DATA.promoCodes.registry, code)) {
+      return DATA.promoCodes.registry[code];
+    }
+    if (/^SCHOOL[A-Z0-9]{0,6}$/.test(code)) {
+      return {
+        campaign: { "zh-Hant-TW": "幼兒園／學校一次性批次碼", "en-US": "School / Kindergarten One-Time Code" },
+        benefit: { "zh-Hant-TW": "免費解鎖 KaiDance 派對版 30 天", "en-US": "30-Day Free KaiDance Party Unlock" },
+        discountTag: "30D PARTY"
+      };
+    }
+    return null;
+  }
+
+  function applyPromoCode(raw) {
+    var normalized = String(raw || "").trim().toUpperCase();
+    var input = document.getElementById("redeem-code-input");
+    var errEl = document.getElementById("redeem-error");
+    var benefitEl = document.getElementById("redeem-benefit-card");
+    var linkEl = document.getElementById("redeem-apple-link");
+    var ctaBtn = document.getElementById("redeem-cta-btn");
+    var qrSvg = document.getElementById("redeem-qr-svg");
+
+    if (input) input.value = normalized;
+    var formatOk = /^[A-Z0-9]{1,12}$/.test(normalized);
+    var offer = formatOk ? resolveOffer(normalized) : null;
+    var valid = Boolean(formatOk && offer);
+    STATE.redeem.code = normalized;
+    STATE.redeem.valid = valid;
+
+    if (!valid) {
+      var errMsg = formatOk ? t("redeem.unrecognizedError") : t("redeem.invalidError");
+      STATE.redeem.appliedOffer = null;
+      if (errEl) {
+        errEl.textContent = errMsg;
+        errEl.hidden = false;
+      }
+      if (ctaBtn) ctaBtn.disabled = true;
+      if (linkEl) linkEl.textContent = "—";
+      if (benefitEl) benefitEl.innerHTML = '<strong style="color:#991B1B;">' + escHtml(errMsg) + "</strong>";
+      renderQrSvg(qrSvg, "");
+      if (qrSvg) qrSvg.hidden = true;
+      return;
+    }
+
+    if (errEl) {
+      errEl.hidden = true;
+      errEl.textContent = "";
+    }
+    STATE.redeem.appliedOffer = offer;
+    var appleUrl =
+      DATA.meta.appleRedeemBase +
+      "&id=" +
+      encodeURIComponent(DATA.meta.appleAppIdPlaceholder) +
+      "&code=" +
+      encodeURIComponent(normalized);
+
+    if (ctaBtn) ctaBtn.disabled = false;
+    if (linkEl) linkEl.textContent = appleUrl;
+    if (benefitEl) {
+      benefitEl.innerHTML =
+        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
+        "  <strong>" + escHtml(normalized) + " · " + escHtml(L(offer.campaign)) + "</strong>" +
+        '  <span class="media-badge media-badge--actual">' + escHtml(offer.discountTag) + "</span>" +
+        "</div>" +
+        '<p style="font-size:0.95rem; font-weight:700; color:#312E81;">' + escHtml(L(offer.benefit)) + "</p>";
+    }
+    if (qrSvg) qrSvg.hidden = false;
+    renderQrSvg(qrSvg, appleUrl);
+  }
+
+  function renderRedeemStatic() {
+    var chipsEl = document.getElementById("redeem-sample-chips");
+    var stepsEl = document.getElementById("redeem-steps-grid");
+    var utmEl = document.getElementById("redeem-utm-badge");
+
+    if (chipsEl) {
+      chipsEl.innerHTML = DATA.promoCodes.sampleList
+        .map(function (c) {
+          return '<button type="button" class="sample-chip" data-sample-code="' + escHtml(c) + '">' + escHtml(c) + "</button>";
+        })
+        .join("");
+    }
+
+    if (stepsEl) {
+      stepsEl.innerHTML = DATA.promoCodes.redeemSteps
+        .map(function (s) {
+          return (
+            '<div class="redeem-step-card">' +
+            '  <div style="font-size:0.8rem; font-weight:800; color:var(--indigo); margin-bottom:4px;">' + escHtml(t("redeem.stepPrefix")) + s.step + "</div>" +
+            '  <strong style="display:block; margin-bottom:4px;">' + escHtml(L(s.title)) + "</strong>" +
+            '  <p style="font-size:0.86rem; color:var(--text-muted);">' + escHtml(L(s.desc)) + "</p>" +
+            "</div>"
+          );
+        })
+        .join("");
+    }
+
+    if (utmEl) {
+      utmEl.textContent = STATE.redeem.utmSource ? "utm_source=" + STATE.redeem.utmSource : t("redeem.utmNone");
+    }
+  }
+
+  function initRedeem() {
+    var form = document.getElementById("redeem-form");
+    var input = document.getElementById("redeem-code-input");
+    if (!form) return;
+
+    var params = parseQueryParams();
+    if (params.utmSource) STATE.redeem.utmSource = params.utmSource;
+
+    renderRedeemStatic();
+    applyPromoCode(params.code || "KAIFOUNDER");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      applyPromoCode(input ? input.value : "");
+    });
+
+    var chipsEl = document.getElementById("redeem-sample-chips");
+    if (chipsEl) {
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-sample-code]");
+        if (!btn) return;
+        applyPromoCode(btn.getAttribute("data-sample-code"));
+      });
+    }
+  }
+
+  /* =========================================================
+     5B. Public Posters Gallery Controller (`posters.html`)
+     ========================================================= */
+  function renderPostersGallery() {
+    var grid = document.getElementById("posters-gallery-grid");
+    if (!grid || !DATA.posters) return;
+
+    document.querySelectorAll("[data-poster-app]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-poster-app") === STATE.posters.appFilter);
+    });
+    document.querySelectorAll("[data-poster-ratio]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-poster-ratio") === STATE.posters.ratioFilter);
+    });
+
+    var items = DATA.posters.filter(function (p) {
+      var matchLang = p.lang === STATE.lang;
+      var matchApp = STATE.posters.appFilter === "all" || p.app === STATE.posters.appFilter;
+      var matchRatio = STATE.posters.ratioFilter === "all" || p.ratio === STATE.posters.ratioFilter;
+      return matchLang && matchApp && matchRatio;
+    });
+
+    grid.innerHTML = items
+      .map(function (p) {
+        var title = L(p.title);
+        var ratioBadge = p.ratio === "16x9" ? "16:9" : "9:16";
+        var appTag = p.app === "kaispeak" ? "🎙️ KaiSpeak" : "🕺 KaiDance";
+        return (
+          '<article class="poster-card">' +
+          '  <button type="button" class="poster-thumb-btn" data-open-poster="' + escHtml(p.id) + '" aria-label="' + escHtml(title) + '">' +
+          '    <img src="' + escHtml(p.src) + '" alt="' + escHtml(title) + '" class="poster-thumb-img" loading="lazy">' +
+          "  </button>" +
+          '  <div class="poster-card-meta">' +
+          '    <div class="badge-strip">' +
+          '      <span class="media-badge" style="background:#EEF2FF; color:#3730A3;">' + appTag + " · " + ratioBadge + "</span>" +
+          '      <span class="media-badge media-badge--actual" data-badge-type="actual">' + escHtml(t("badges.actual")) + "</span>" +
+          '      <span class="media-badge media-badge--sim" data-badge-type="sim">' + escHtml(t("badges.simulated")) + "</span>" +
+          "    </div>" +
+          '    <strong style="font-size:0.96rem;">' + escHtml(title) + "</strong>" +
+          '    <div style="display:flex; gap:8px; flex-wrap:wrap;">' +
+          '      <button type="button" class="btn btn-outline btn-sm" data-open-poster="' + escHtml(p.id) + '">' + escHtml(t("posters.viewFull")) + "</button>" +
+          '      <a href="' + escHtml(p.src) + '" download class="btn btn-primary btn-sm">' + escHtml(t("posters.downloadJpg")) + "</a>" +
+          "    </div>" +
+          "  </div>" +
+          "</article>"
+        );
+      })
+      .join("");
+  }
+
+  function initPosters() {
+    var appBar = document.getElementById("poster-app-filters");
+    var ratioBar = document.getElementById("poster-ratio-filters");
+    var grid = document.getElementById("posters-gallery-grid");
+    var lightbox = document.getElementById("poster-lightbox");
+    var lbImg = document.getElementById("lightbox-img");
+    var lbTitle = document.getElementById("lightbox-title");
+    var lbDl = document.getElementById("lightbox-download-link");
+    var lbClose = document.getElementById("lightbox-close-btn");
+
+    if (appBar) {
+      appBar.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-poster-app]");
+        if (!btn) return;
+        STATE.posters.appFilter = btn.getAttribute("data-poster-app");
+        renderPostersGallery();
+      });
+    }
+
+    if (ratioBar) {
+      ratioBar.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-poster-ratio]");
+        if (!btn) return;
+        STATE.posters.ratioFilter = btn.getAttribute("data-poster-ratio");
+        renderPostersGallery();
+      });
+    }
+
+    if (grid && lightbox) {
+      grid.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-open-poster]");
+        if (!btn) return;
+        var pid = btn.getAttribute("data-open-poster");
+        var p = DATA.posters.find(function (x) {
+          return x.id === pid;
+        });
+        if (!p) return;
+        if (lbImg) {
+          lbImg.src = p.src;
+          lbImg.alt = L(p.title);
+        }
+        if (lbTitle) lbTitle.textContent = L(p.title);
+        if (lbDl) lbDl.href = p.src;
+        lightbox.hidden = false;
+      });
+    }
+
+    if (lbClose && lightbox) {
+      lbClose.addEventListener("click", function () {
+        lightbox.hidden = true;
+      });
+    }
+
+    if (lightbox) {
+      lightbox.addEventListener("click", function (e) {
+        if (e.target === lightbox) lightbox.hidden = true;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true;
+      });
+    }
+  }
+
+  /* =========================================================
+     6. Global Language Switcher & Bootstrap
+     ========================================================= */
+  function renderAll() {
+    applyI18n();
+    if (document.body && document.body.dataset.page === "home") {
+      renderKaiSpeakSampler();
+      renderArChallengeStickman();
+      updateArSplit(STATE.arSplitPct);
+      renderKaiDanceMusic();
+      renderSafetyShield();
+      renderPricing();
+    } else if (document.body && document.body.dataset.page === "redeem") {
+      renderRedeemStatic();
+      if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
+    } else if (document.body && document.body.dataset.page === "posters") {
+      renderPostersGallery();
+    }
+  }
+
+  function initLangToggle() {
+    document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var nextLang = btn.getAttribute("data-lang-btn");
+        if (nextLang !== "zh-Hant-TW" && nextLang !== "en-US") return;
+        STATE.lang = nextLang;
+        STATE.currency = nextLang === "en-US" ? "USD" : "TWD";
+        safeSetStorage("kaiquest_lang", nextLang);
+        renderAll();
+      });
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initLangToggle();
+    initModalsAndGate();
+    if (document.body && document.body.dataset.page === "home") {
+      initHomeInteractions();
+    } else if (document.body && document.body.dataset.page === "redeem") {
+      initRedeem();
+    } else if (document.body && document.body.dataset.page === "posters") {
+      initPosters();
+    }
+    renderAll();
+  });
+
+  window.addEventListener("beforeunload", function () {
+    stopAllAudio(true);
+  });
+})();

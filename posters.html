@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIquest Wave 1 官方視覺海報展 — KaiSpeak × KaiDance</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="posters">
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup">
+        <span class="brand-orb" aria-hidden="true">✦</span>
+        <span data-i18n="brand.name">KAIquest 奇妙星宇宙</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Posters Navigation">
+        <a href="./index.html#apps" class="nav-link" data-i18n="nav.apps">Wave 1 雙星</a>
+        <a href="./index.html#safety" class="nav-link" data-i18n="nav.safety">安全承諾</a>
+        <a href="./index.html#pricing" class="nav-link" data-i18n="nav.pricing">Family Pass</a>
+        <a href="./posters.html" class="nav-link is-active" data-i18n="nav.posters">官方海報</a>
+        <a id="nav-redeem-link" href="./redeem.html" class="nav-link" data-i18n="nav.redeem">優惠碼兌換</a>
+      </nav>
+
+      <div class="header-right">
+        <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hant-TW">繁體中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="en-US">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-header section-header--center">
+          <div class="badge-strip" style="margin-bottom:6px;">
+            <img src="./assets/kaispeak_logo_tight.png" alt="KaiSpeak Star and Cartoon Kai Logo" style="width:52px; height:48px; object-fit:contain;">
+            <img src="./assets/kaidance_logo.png" alt="KaiDance Logo" style="width:52px; height:48px; object-fit:contain;">
+            <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+            <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+          </div>
+          <h1 class="section-title" data-i18n="posters.title">KAIquest Wave 1 官方海報精選展</h1>
+          <p class="section-subtitle" data-i18n="posters.subtitle">完整收錄 KaiSpeak（AI 實境生活對話 × 發音評測 × 五大島嶼）與 KaiDance（AR 彩線挑戰模式 × 40 首品格舞曲）雙語官方海報，每張皆透明標註實際畫面與模擬生成元素。</p>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="poster-filter-bar">
+          <div class="chip-row" id="poster-app-filters" role="group" aria-label="Filter by App">
+            <button type="button" class="sample-chip is-active" data-poster-app="all" data-i18n="posters.filterAll">全部海報</button>
+            <button type="button" class="sample-chip" data-poster-app="kaispeak">🎙️ KaiSpeak</button>
+            <button type="button" class="sample-chip" data-poster-app="kaidance">🕺 KaiDance</button>
+          </div>
+          <div class="chip-row" id="poster-ratio-filters" role="group" aria-label="Filter by Ratio">
+            <button type="button" class="sample-chip is-active" data-poster-ratio="all" data-i18n="posters.ratioAll">全部尺寸</button>
+            <button type="button" class="sample-chip" data-poster-ratio="16x9" data-i18n="posters.ratio16x9">16:9 橫式</button>
+            <button type="button" class="sample-chip" data-poster-ratio="9x16" data-i18n="posters.ratio9x16">9:16 直式</button>
+          </div>
+        </div>
+
+        <div id="posters-gallery-grid" class="posters-grid"></div>
+
+        <!-- CTA back to Home & Pricing -->
+        <div class="redeem-strip" style="margin-top:36px;">
+          <div>
+            <strong style="font-size:1.05rem; display:block; margin-bottom:4px;" data-i18n="posters.ctaTitle">喜歡 KAIquest Wave 1 雙星嗎？</strong>
+            <p style="font-size:0.88rem; color:#CBD5E1;" data-i18n="posters.ctaDesc">回到官網試聽真人母語發音、體驗 AR 彩線挑戰對比，並享 Family Pass 7 天免費試用。</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="./index.html#apps" class="btn btn-accent" data-i18n="posters.ctaHome">回到雙星官網 ↗</a>
+            <a href="./redeem.html" class="btn btn-soft" data-i18n="nav.redeem">優惠碼兌換</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <strong data-i18n="brand.name">KAIquest 奇妙星宇宙</strong>
+        <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
+      </div>
+      <div class="footer-row">
+        <span style="font-size:0.85rem;" data-i18n="footer.rights">KAIquest 奇妙星宇宙 · 官方網站 v2.0 · 嚴守 Apple Kids Category (Guideline 1.3)</span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="./index.html" class="btn btn-soft btn-sm" data-i18n="nav.apps">Wave 1 雙星</a>
+          <a href="./redeem.html" class="btn btn-soft btn-sm" data-i18n="nav.redeem">優惠碼兌換</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Poster Lightbox Modal -->
+  <div id="poster-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-card lightbox-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
+        <strong id="lightbox-title" style="font-size:1.05rem;"></strong>
+        <button id="lightbox-close-btn" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="Poster Preview">
+      </div>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+        <div class="badge-strip">
+          <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+          <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+        </div>
+        <a id="lightbox-download-link" href="#" download class="btn btn-primary btn-sm" data-i18n="posters.downloadJpg">下載高解析 JPG</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KAIquest 優惠碼兌換中心 — /redeem</title>
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body data-page="redeem">
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand-lockup">
+        <span class="brand-orb" aria-hidden="true">✦</span>
+        <span data-i18n="brand.name">KAIquest 奇妙星宇宙</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Redeem Navigation">
+        <a href="./index.html#apps" class="nav-link" data-i18n="nav.apps">Wave 1 雙星</a>
+        <a href="./index.html#safety" class="nav-link" data-i18n="nav.safety">安全承諾</a>
+        <a href="./index.html#pricing" class="nav-link" data-i18n="nav.pricing">Family Pass</a>
+        <a href="./posters.html" class="nav-link" data-i18n="nav.posters">官方海報</a>
+        <a id="nav-redeem-link" href="./redeem.html" class="nav-link is-active" data-i18n="nav.redeem">優惠碼兌換</a>
+      </nav>
+
+      <div class="header-right">
+        <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hant-TW">繁體中文</button>
+          <button type="button" class="lang-btn" data-lang-btn="en-US">English</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="redeem" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-strip" style="margin-bottom:6px;">
+            <img src="./assets/kaispeak_logo_tight.png" alt="KaiSpeak Official Star and Cartoon Kai Logo" style="width:52px; height:48px; object-fit:contain;">
+            <img src="./assets/kaidance_logo.png" alt="KaiDance Official Logo" style="width:52px; height:48px; object-fit:contain;">
+            <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+            <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+          </div>
+          <h1 class="section-title" data-i18n="redeem.title">KAIquest 優惠碼兌換中心</h1>
+          <p class="section-subtitle" data-i18n="redeem.subtitle">輸入早鳥碼、親子 KOL 專屬碼或校園體驗碼，立即生成 Apple App Store 專屬兌換連結與 QR Code。</p>
+        </div>
+
+        <div class="redeem-grid">
+          <div class="card">
+            <form id="redeem-form" novalidate>
+              <div class="custom-input-row">
+                <input id="redeem-code-input" type="text" class="text-input" maxlength="20" placeholder="輸入優惠碼（例：KAIFOUNDER）" aria-label="Promo Code">
+                <button id="redeem-apply-btn" type="submit" class="btn btn-primary" data-i18n="redeem.applyBtn">套用優惠碼</button>
+              </div>
+              <div id="redeem-error" class="error-text" hidden></div>
+            </form>
+
+            <div style="margin-bottom:16px;">
+              <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:8px;" data-i18n="redeem.sampleLabel">快速試用官方代碼：</span>
+              <div id="redeem-sample-chips" class="chip-row"></div>
+            </div>
+
+            <div id="redeem-benefit-card" style="background:#EEF2FF; border:1.5px solid rgba(79,70,229,0.28); border-radius:16px; padding:16px; margin-bottom:14px;"></div>
+
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+              <span style="font-size:0.84rem; font-weight:700;" data-i18n="redeem.utmLabel">歸因來源 (UTM Attribution)</span>
+              <span id="redeem-utm-badge" class="media-badge" style="background:#E0E7FF; color:#3730A3;">direct</span>
+            </div>
+
+            <div style="margin-bottom:16px;">
+              <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;" data-i18n="redeem.appleLinkLabel">Apple App Store Offer Code 深度連結（預覽）</div>
+              <div id="redeem-apple-link" class="code-preview-box"></div>
+            </div>
+
+            <button id="redeem-cta-btn" type="button" class="btn btn-accent" style="width:100%;" data-gated-action="redeem" data-i18n="redeem.ctaBtn">前往 Apple StoreKit 兌換（需家長門禁）</button>
+          </div>
+
+          <div class="card redeem-qr-panel">
+            <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
+            <svg id="redeem-qr-svg" class="redeem-qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-label="Promo Redemption QR Code"></svg>
+            <p style="font-size:0.86rem; color:var(--text-muted);" data-i18n="redeem.qrCaption">手機掃描立即開啟 App Store 兌換視窗（Apple App ID 上架後自動啟用）</p>
+            <p style="font-size:0.86rem; font-weight:800; color:#E14D2A;" data-kaidraw-teaser data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</p>
+            <p style="font-size:0.82rem; color:var(--text-muted);" data-i18n="kaidraw.teaserFull"></p>
+          </div>
+        </div>
+
+        <div id="redeem-steps-grid" class="redeem-steps-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-row">
+        <strong data-i18n="brand.name">KAIquest 奇妙星宇宙</strong>
+        <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
+      </div>
+      <div class="footer-row">
+        <span style="font-size:0.85rem;" data-i18n="footer.rights">KAIquest 奇妙星宇宙 · 官方網站 v2.0 · 嚴守 Apple Kids Category (Guideline 1.3)</span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
+          <a href="./index.html#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Parental Gate Modal -->
+  <div id="parental-gate-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="gate-title-heading" hidden>
+    <div class="modal-card">
+      <h2 id="gate-title-heading" style="font-size:1.25rem;" data-i18n="gate.title">家長安全門禁（Parental Gate）</h2>
+      <p style="font-size:0.9rem; color:var(--text-muted);" data-i18n="gate.subtitle">依 Apple 兒童分類合規規範（Guideline 1.3），前往商店、訂閱與優惠碼兌換需由家長確認</p>
+      <p style="font-weight:700;" data-i18n="gate.promptPrefix">請計算下方乘積以確認您是家長：</p>
+      <div id="gate-question" class="gate-question-box">14 × 6 = ?</div>
+      <input id="gate-answer-input" type="number" inputmode="numeric" class="text-input" placeholder="輸入數字答案" aria-label="Parental Gate Answer">
+      <div id="gate-error" class="error-text" hidden></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button id="gate-cancel-btn" type="button" class="btn btn-soft" data-i18n="gate.cancel">取消返回</button>
+        <button id="gate-submit-btn" type="button" class="btn btn-primary" data-i18n="gate.submit">確認並繼續</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="gate-status-toast" class="gate-toast" role="status" hidden></div>
+</body>
+</html>
