@@ -1,4 +1,4 @@
-/* KAIquest Official Website v2.0 — Streamlined Controller, Native Audio Engine & Pure-JS QR */
+/* KAIquest Official Website v2.1 — Visual-First Controller, Native Audio Engine & Pure-JS QR */
 (function () {
   "use strict";
 
@@ -45,8 +45,9 @@
     activeSampleId: "supermarket",
     playingSpeakSampleId: null,
     playingDanceTrackId: null,
+    speakTab: "screen",
     danceTab: "ar",
-    arSplitPct: 44,
+    arSplitPct: 42,
     gate: {
       a: 14,
       b: 6,
@@ -88,9 +89,6 @@
 
   /* =========================================================
      1. Fixed Native Audio Engine (MP3 Primary + Clean en-US TTS Fallback)
-     - Guarantees ZERO overlapping utterances
-     - Plays verified native MP3 clips copied from Kai_Speak & Kai_Music
-     - Cleanly selects an explicit en-US voice on TTS fallback (never zh voice)
      ========================================================= */
   var activeAudioEl = null;
   var cachedVoices = [];
@@ -303,9 +301,7 @@
       x <<= 1;
       if (x & 0x100) x ^= 0x11d;
     }
-    for (var j = 255; j < 512; j++) {
-      GF_EXP[j] = GF_EXP[j - 255];
-    }
+    for (var j = 255; j < 512; j++) GF_EXP[j] = GF_EXP[j - 255];
   })();
 
   function gfMul(a, b) {
@@ -333,9 +329,7 @@
     for (var i = 0; i < data.length; i++) {
       var coef = res[i];
       if (coef !== 0) {
-        for (var j = 0; j < gen.length; j++) {
-          res[i + j] ^= gfMul(gen[j], coef);
-        }
+        for (var j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
       }
     }
     return res.slice(data.length);
@@ -393,12 +387,8 @@
     }
 
     var size = spec.size;
-    var grid = Array.from({ length: size }, function () {
-      return new Array(size).fill(null);
-    });
-    var reserved = Array.from({ length: size }, function () {
-      return new Array(size).fill(false);
-    });
+    var grid = Array.from({ length: size }, function () { return new Array(size).fill(null); });
+    var reserved = Array.from({ length: size }, function () { return new Array(size).fill(false); });
 
     function setMod(r, c, val, lock) {
       if (r < 0 || c < 0 || r >= size || c >= size) return;
@@ -584,9 +574,7 @@
     var dlModal = document.getElementById("download-modal");
     var dlClose = document.getElementById("download-modal-close");
     if (dlClose && dlModal) {
-      dlClose.addEventListener("click", function () {
-        dlModal.hidden = true;
-      });
+      dlClose.addEventListener("click", function () { dlModal.hidden = true; });
     }
 
     var submitBtn = document.getElementById("gate-submit-btn");
@@ -671,7 +659,7 @@
   }
 
   /* =========================================================
-     4. Home Page Renderers (KaiSpeak Sampler, KaiDance AR Challenge, Safety, Pricing)
+     4. Home Page Visual Renderers
      ========================================================= */
   function renderKaiSpeakSampler() {
     var chipsEl = document.getElementById("kaispeak-sample-chips");
@@ -680,9 +668,7 @@
     if (!chipsEl || !cardEl) return;
 
     var samples = DATA.kaispeakSamples;
-    var active = samples.find(function (s) {
-      return s.id === STATE.activeSampleId;
-    }) || samples[0];
+    var active = samples.find(function (s) { return s.id === STATE.activeSampleId; }) || samples[0];
 
     chipsEl.innerHTML = samples
       .map(function (s) {
@@ -694,40 +680,26 @@
     var isPlaying = STATE.playingSpeakSampleId === active.id;
     var btnLabel = isPlaying ? t("kaispeak.stopBtn") : t("kaispeak.playBtn");
     var btnCls = isPlaying ? "btn btn-accent btn-sm is-playing" : "btn btn-primary btn-sm";
-
-    var isZh = STATE.lang === "zh-Hant-TW";
-    var sentenceZhHtml = isZh ? '    <div class="sample-sentence-zh">' + escHtml(active.sentenceZh) + "</div>" : "";
-    var familyReplyZhHtml = isZh ? '  <div style="color:var(--text-muted);">' + escHtml(active.familyReplyZh) + "</div>" : "";
+    var zhSub = STATE.lang === "zh-Hant-TW" ? '<div style="font-size:0.78rem; color:var(--text-muted);">' + escHtml(active.sentenceZh) + "</div>" : "";
 
     cardEl.innerHTML =
-      '<div class="sample-top-row">' +
-      '  <span class="sample-context-pill">' + escHtml(L(active.context)) + "</span>" +
-      '  <span class="score-pill">🎙️ ' + escHtml(t("kaispeak.scoreLabel")) + ": " + active.score + "%</span>" +
+      '<div style="min-width:0; flex:1;">' +
+      '  <div style="font-weight:900; font-size:0.96rem; color:var(--text-primary);">“' + escHtml(active.sentenceEn) + '”</div>' +
+      zhSub +
       "</div>" +
-      '<div class="sample-main-quote">' +
-      '  <img src="./assets/kid1_kai.png" alt="Kai Character" class="sample-kai-avatar">' +
-      "  <div>" +
-      '    <div class="sample-sentence-en">“' + escHtml(active.sentenceEn) + '”</div>' +
-      sentenceZhHtml +
-      "  </div>" +
-      "</div>" +
-      '<div class="sample-family-line">' +
-      '  <div style="font-weight:700;">' + escHtml(active.familyReplyEn) + "</div>" +
-      familyReplyZhHtml +
-      "</div>" +
-      '<div class="sample-audio-bar">' +
-      '  <button type="button" id="kaispeak-play-sample-btn" class="' + btnCls + '" aria-pressed="' + (isPlaying ? "true" : "false") + '">' +
+      '<div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">' +
+      '  <span class="media-badge media-badge--actual">' + active.score + "%</span>" +
+      '  <button type="button" id="kaispeak-play-sample-btn" class="' + btnCls + '" style="white-space:nowrap;" aria-pressed="' + (isPlaying ? "true" : "false") + '">' +
       '    <span class="audio-wave" aria-hidden="true"><span></span><span></span><span></span></span>' +
       "    <span>" + escHtml(btnLabel) + "</span>" +
       "  </button>" +
-      '  <span class="media-badge" style="background:#E0E7FF; color:#3730A3;">↺ ' + escHtml(L(active.reviewTier)) + "</span>" +
       "</div>";
 
     if (islandsEl) {
       islandsEl.innerHTML = DATA.kaispeakIslands
         .map(function (isl) {
           return (
-            '<div class="mini-island-thumb">' +
+            '<div class="mini-thumb-tile">' +
             '  <img src="' + escHtml(isl.image) + '" alt="' + escHtml(L(isl.name)) + '">' +
             "  <span>" + escHtml(L(isl.name)) + "</span>" +
             "</div>"
@@ -743,10 +715,9 @@
     var hudLabel =
       STATE.lang === "zh-Hant-TW"
         ? "⚡ 挑戰模式 · 彩線掉落 × 頭/手/腳互動得分"
-        : "⚡ Challenge Mode · Falling Neon Lines × Stickman Hits";
+        : "⚡ Challenge Mode · Falling Neon Bars × Stickman Hits";
     var scoreBadge = STATE.lang === "zh-Hant-TW" ? "+100 ⭐ 命中!" : "+100 ⭐ HIT!";
 
-    /* Glowing Stickman + Falling Colored Neon Challenge Lines over boy_dance_coach.jpg */
     svg.innerHTML =
       "<defs>" +
       '  <filter id="arNeonGlow" x="-30%" y="-30%" width="160%" height="160%">' +
@@ -754,14 +725,12 @@
       '    <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>' +
       "  </filter>" +
       "</defs>" +
-      /* Falling colored neon challenge bars (Challenge Mode) */
       '<g filter="url(#arNeonGlow)">' +
       '  <rect x="660" y="132" width="220" height="16" rx="8" fill="#38BDF8" />' +
       '  <rect x="740" y="255" width="240" height="16" rx="8" fill="#F472B6" />' +
       '  <rect x="630" y="420" width="210" height="16" rx="8" fill="#FACC15" />' +
       '  <rect x="770" y="575" width="230" height="16" rx="8" fill="#34D399" />' +
       "</g>" +
-      /* Glowing Stickman 17-joint skeleton */
       '<g filter="url(#arNeonGlow)" stroke="#FACC15" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
       '  <line x1="530" y1="290" x2="670" y2="290" />' +
       '  <line x1="600" y1="248" x2="600" y2="470" />' +
@@ -776,14 +745,12 @@
       '  <line x1="682" y1="600" x2="762" y2="585" />' +
       '  <circle cx="600" cy="200" r="50" stroke="#38BDF8" stroke-width="8" fill="rgba(56,189,248,0.18)" />' +
       "</g>" +
-      /* Joint dots */
       '<g fill="#FFFFFF" stroke="#FACC15" stroke-width="4">' +
       '  <circle cx="412" cy="128" r="10" /><circle cx="530" cy="290" r="10" />' +
       '  <circle cx="670" cy="290" r="10" /><circle cx="788" cy="140" r="12" stroke="#38BDF8" />' +
       '  <circle cx="548" cy="470" r="10" /><circle cx="652" cy="470" r="10" />' +
       '  <circle cx="545" cy="705" r="10" /><circle cx="762" cy="585" r="12" stroke="#34D399" />' +
       "</g>" +
-      /* Lion Headpiece + Hit-Star Burst Callouts */
       '<text x="600" y="132" text-anchor="middle" font-size="84">🦁</text>' +
       '<g>' +
       '  <rect x="780" y="90" width="175" height="36" rx="18" fill="#0F172A" fill-opacity="0.88" stroke="#38BDF8" stroke-width="2" />' +
@@ -812,16 +779,14 @@
           var isPlaying = STATE.playingDanceTrackId === tr.id;
           var cardCls = isPlaying ? "music-track-card is-playing" : "music-track-card";
           var title = STATE.lang === "zh-Hant-TW" ? tr.titleZh : tr.titleEn;
-          var planet = STATE.lang === "zh-Hant-TW" ? tr.planetZh : tr.planetEn;
           var btnText = isPlaying ? t("kaidance.pauseMusic") : t("kaidance.playMusic");
           return (
             '<div class="' + cardCls + '">' +
             '  <div class="music-track-head">' +
             '    <img src="' + escHtml(tr.cover) + '" alt="' + escHtml(title) + '" class="mini-vinyl">' +
             '    <div style="min-width:0; flex:1;">' +
-            '      <strong style="font-size:0.86rem; display:block;">' + escHtml(title) + "</strong>" +
-            '      <span style="font-size:0.74rem; color:var(--text-muted); display:block;">' + escHtml(planet) + " · " + tr.bpm + " BPM</span>" +
-            '      <span class="media-badge media-badge--actual" style="margin-top:4px;">' + escHtml(L(tr.freeBadge)) + "</span>" +
+            '      <strong style="font-size:0.84rem; display:block;">' + escHtml(title) + "</strong>" +
+            '      <span style="font-size:0.72rem; color:var(--text-muted); display:block;">' + escHtml(tr.captain) + "</span>" +
             "    </div>" +
             "  </div>" +
             '  <button type="button" class="btn btn-pink btn-sm' + (isPlaying ? " is-playing" : "") + '" style="width:100%; white-space:nowrap;" data-dance-track="' + escHtml(tr.id) + '" aria-pressed="' + (isPlaying ? "true" : "false") + '">' +
@@ -838,15 +803,93 @@
       squadEl.innerHTML = DATA.kaidanceSquad
         .map(function (m) {
           return (
-            '<div class="mini-squad-item">' +
+            '<div class="mini-thumb-tile mini-thumb-tile--portrait">' +
             '  <img src="' + escHtml(m.image) + '" alt="' + escHtml(m.name) + '">' +
-            "  <strong>" + escHtml(m.name) + "</strong>" +
-            '  <span style="font-size:0.68rem; color:var(--text-muted);">' + escHtml(L(m.tag)) + "</span>" +
+            "  <span>" + escHtml(m.name) + "</span>" +
             "</div>"
           );
         })
         .join("");
     }
+  }
+
+  /* Bespoke Illustrated Storybook SVG Artworks for Future Universe Cards (模擬生成) */
+  function getFutureBannerSvg(id) {
+    if (id === "kaimusic") {
+      return (
+        '<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KaiMusic Illustrated Concept">' +
+        '  <defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FEF3C7"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs>' +
+        '  <rect width="480" height="270" fill="url(#gm)"/>' +
+        '  <circle cx="95" cy="70" r="42" fill="#F59E0B" opacity="0.25"/>' +
+        '  <circle cx="240" cy="135" r="78" fill="#1E293B"/>' +
+        '  <circle cx="240" cy="135" r="64" fill="none" stroke="#334155" stroke-width="3"/>' +
+        '  <circle cx="240" cy="135" r="50" fill="none" stroke="#334155" stroke-width="2"/>' +
+        '  <circle cx="240" cy="135" r="32" fill="#F59E0B"/>' +
+        '  <circle cx="240" cy="135" r="8" fill="#FFFDF7"/>' +
+        '  <path d="M352 72 L352 152 A16 12 0 1 1 340 140 L340 86 L388 74 L388 138 A16 12 0 1 1 376 126 L376 62 Z" fill="#EC4899"/>' +
+        '  <circle cx="110" cy="185" r="14" fill="#2DD4BF"/>' +
+        '  <path d="M124 185 L124 115 L154 106 L154 122 L134 128 L134 185 Z" fill="#2DD4BF"/>' +
+        '  <circle cx="390" cy="210" r="24" fill="#38BDF8" opacity="0.35"/>' +
+        "</svg>"
+      );
+    }
+    if (id === "kaiwhy") {
+      return (
+        '<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KaiWhy Illustrated Concept">' +
+        '  <defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#EDE9FE"/><stop offset="100%" stop-color="#CFFAFE"/></linearGradient></defs>' +
+        '  <rect width="480" height="270" fill="url(#gw)"/>' +
+        '  <circle cx="385" cy="70" r="36" fill="#7C3AED" opacity="0.18"/>' +
+        '  <circle cx="115" cy="200" r="46" fill="#06B6D4" opacity="0.22"/>' +
+        '  <ellipse cx="220" cy="152" rx="64" ry="70" fill="#7C3AED"/>' +
+        '  <ellipse cx="220" cy="168" rx="42" ry="44" fill="#EDE9FE"/>' +
+        '  <circle cx="198" cy="126" r="19" fill="#FFFFFF"/><circle cx="242" cy="126" r="19" fill="#FFFFFF"/>' +
+        '  <circle cx="200" cy="126" r="9" fill="#1E293B"/><circle cx="240" cy="126" r="9" fill="#1E293B"/>' +
+        '  <polygon points="220,136 210,150 230,150" fill="#F59E0B"/>' +
+        '  <circle cx="320" cy="112" r="34" fill="#FFFFFF" fill-opacity="0.7" stroke="#06B6D4" stroke-width="8"/>' +
+        '  <line x1="346" y1="138" x2="378" y2="170" stroke="#0284C7" stroke-width="11" stroke-linecap="round"/>' +
+        '  <text x="320" y="124" text-anchor="middle" font-size="34" font-weight="900" fill="#7C3AED">?</text>' +
+        "</svg>"
+      );
+    }
+    return (
+      '<svg viewBox="0 0 480 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="KaiStory Illustrated Concept">' +
+      '  <defs><linearGradient id="gs" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE4E6"/><stop offset="100%" stop-color="#FEF3C7"/></linearGradient></defs>' +
+      '  <rect width="480" height="270" fill="url(#gs)"/>' +
+      '  <path d="M368 48 A30 30 0 1 0 398 92 A24 24 0 1 1 368 48 Z" fill="#F59E0B"/>' +
+      '  <circle cx="110" cy="64" r="6" fill="#F43F5E"/><circle cx="145" cy="94" r="4" fill="#F59E0B"/><circle cx="330" cy="84" r="5" fill="#F43F5E"/>' +
+      '  <path d="M110 198 Q175 162 240 186 Q305 162 370 198 L370 112 Q305 84 240 110 Q175 84 110 112 Z" fill="#FFFFFF" stroke="#F43F5E" stroke-width="5"/>' +
+      '  <line x1="240" y1="110" x2="240" y2="186" stroke="#FDA4AF" stroke-width="4"/>' +
+      '  <polygon points="240,48 249,72 275,72 254,87 262,110 240,95 218,110 226,87 205,72 231,72" fill="#FBBF24"/>' +
+      '  <rect x="136" y="132" width="76" height="8" rx="4" fill="#FDA4AF"/>' +
+      '  <rect x="136" y="148" width="60" height="8" rx="4" fill="#FED7AA"/>' +
+      '  <rect x="268" y="132" width="76" height="8" rx="4" fill="#FDE68A"/>' +
+      '  <rect x="268" y="148" width="58" height="8" rx="4" fill="#FDA4AF"/>' +
+      "</svg>"
+    );
+  }
+
+  function renderFutureUniverse() {
+    var grid = document.getElementById("future-universe-grid");
+    if (!grid || !DATA.futureUniverse) return;
+    grid.innerHTML = DATA.futureUniverse
+      .map(function (item) {
+        return (
+          '<article class="future-card">' +
+          '  <div class="future-art-banner">' +
+          getFutureBannerSvg(item.id) +
+          '    <span class="media-badge media-badge--sim" data-badge-type="sim" style="position:absolute; top:10px; right:10px;">' + escHtml(t("badges.simulated")) + "</span>" +
+          "  </div>" +
+          '  <div class="future-card-body">' +
+          '    <div class="badge-strip" style="justify-content:space-between;">' +
+          '      <strong style="font-size:1.1rem;">' + escHtml(item.name) + "</strong>" +
+          '      <span style="font-size:0.76rem; font-weight:800; color:var(--indigo);">' + escHtml(item.wave) + " · " + escHtml(L(item.age)) + "</span>" +
+          "    </div>" +
+          '    <p style="font-size:0.86rem; color:var(--text-muted);">' + escHtml(L(item.desc)) + "</p>" +
+          "  </div>" +
+          "</article>"
+        );
+      })
+      .join("");
   }
 
   function renderSafetyShield() {
@@ -857,8 +900,8 @@
         return (
           '<article class="safety-card">' +
           '  <span class="safety-emoji" aria-hidden="true">' + p.emoji + "</span>" +
-          '  <h3 style="font-size:1.04rem;">' + escHtml(L(p.title)) + "</h3>" +
-          '  <p style="font-size:0.88rem; color:var(--text-muted);">' + escHtml(L(p.desc)) + "</p>" +
+          '  <h3 style="font-size:1.02rem;">' + escHtml(L(p.title)) + "</h3>" +
+          '  <p style="font-size:0.85rem; color:var(--text-muted);">' + escHtml(L(p.desc)) + "</p>" +
           "</article>"
         );
       })
@@ -881,23 +924,15 @@
           ? '<span class="recommended-ribbon">' + (STATE.lang === "zh-Hant-TW" ? "⭐ 最推薦 · 一證解鎖全宇宙" : "⭐ Best Value · All Worlds") + "</span>"
           : "";
         var featuresHtml = L(tier.features)
-          .map(function (f) {
-            return "<li>" + escHtml(f) + "</li>";
-          })
+          .map(function (f) { return "<li>" + escHtml(f) + "</li>"; })
           .join("");
         var btnCls = tier.recommended ? "btn btn-primary" : "btn btn-outline";
         var ctaText = L(tier.cta);
         if (tier.id === "family") {
           if (STATE.lang === "zh-Hant-TW") {
-            ctaText =
-              STATE.currency === "USD"
-                ? "免費體驗 7 天（今日 $0，之後 $69.99/年）"
-                : "免費體驗 7 天（今日 NT$0，之後 NT$1,690/年）";
+            ctaText = STATE.currency === "USD" ? "免費體驗 7 天（今日 $0，之後 $69.99/年）" : "免費體驗 7 天（今日 NT$0，之後 NT$1,690/年）";
           } else {
-            ctaText =
-              STATE.currency === "TWD"
-                ? "Start 7-Day Free Trial (NT$0 Today, Then NT$1,690/yr)"
-                : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
+            ctaText = STATE.currency === "TWD" ? "Start 7-Day Free Trial (NT$0 Today, Then NT$1,690/yr)" : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
           }
         }
         var priceObj = tier.price[STATE.currency] || tier.price.TWD;
@@ -907,9 +942,9 @@
           '<article class="' + cls + '" data-plan-tier="' + escHtml(tier.id) + '">' +
           "  <div>" +
           ribbon +
-          '    <h3 style="font-size:1.18rem;">' + escHtml(L(tier.name)) + "</h3>" +
+          '    <h3 style="font-size:1.15rem;">' + escHtml(L(tier.name)) + "</h3>" +
           '    <div class="price-figure">' + escHtml(L(priceObj)) + "</div>" +
-          '    <div style="font-size:0.84rem; font-weight:700; color:var(--indigo); margin-bottom:14px;">' + escHtml(L(subObj)) + "</div>" +
+          '    <div style="font-size:0.84rem; font-weight:700; color:var(--indigo); margin-bottom:12px;">' + escHtml(L(subObj)) + "</div>" +
           '    <ul class="tier-feature-list">' + featuresHtml + "</ul>" +
           "  </div>" +
           '  <button type="button" class="' + btnCls + '" style="width:100%;" data-gated-action="plan-' + escHtml(tier.id) + '">' +
@@ -932,7 +967,7 @@
             '    <span class="media-badge media-badge--actual">' + escHtml(L(costObj)) + "</span>" +
             "  </div>" +
             "  <strong>" + escHtml(L(st.title)) + "</strong>" +
-            '  <p style="font-size:0.85rem; color:var(--text-muted);">' + escHtml(L(descObj)) + "</p>" +
+            '  <p style="font-size:0.84rem; color:var(--text-muted);">' + escHtml(L(descObj)) + "</p>" +
             "</div>"
           );
         })
@@ -958,12 +993,24 @@
       speakCardEl.addEventListener("click", function (e) {
         var playBtn = e.target.closest("#kaispeak-play-sample-btn");
         if (!playBtn) return;
-        var sample = DATA.kaispeakSamples.find(function (s) {
-          return s.id === STATE.activeSampleId;
-        }) || DATA.kaispeakSamples[0];
+        var sample = DATA.kaispeakSamples.find(function (s) { return s.id === STATE.activeSampleId; }) || DATA.kaispeakSamples[0];
         playKaiSpeakSample(sample);
       });
     }
+
+    document.querySelectorAll("[data-speak-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var mode = tab.getAttribute("data-speak-tab");
+        STATE.speakTab = mode;
+        document.querySelectorAll("[data-speak-tab]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-speak-tab") === mode);
+        });
+        var sc = document.getElementById("kaispeak-screen-panel");
+        var mp = document.getElementById("kaispeak-map-panel");
+        if (sc) sc.hidden = mode !== "screen";
+        if (mp) mp.hidden = mode !== "map";
+      });
+    });
 
     var musicEl = document.getElementById("kaidance-music-sampler");
     if (musicEl) {
@@ -971,9 +1018,7 @@
         var btn = e.target.closest("[data-dance-track]");
         if (!btn) return;
         var id = btn.getAttribute("data-dance-track");
-        var track = DATA.kaidanceSamples.find(function (tr) {
-          return tr.id === id;
-        });
+        var track = DATA.kaidanceSamples.find(function (tr) { return tr.id === id; });
         playKaiDanceTrack(track);
       });
     }
@@ -987,24 +1032,21 @@
         });
         var arPanel = document.getElementById("kaidance-ar-panel");
         var vidPanel = document.getElementById("kaidance-video-panel");
+        var lobbyPanel = document.getElementById("kaidance-lobby-panel");
         var vidEl = document.getElementById("kaidance-demo-video");
         if (arPanel) arPanel.hidden = mode !== "ar";
         if (vidPanel) vidPanel.hidden = mode !== "video";
+        if (lobbyPanel) lobbyPanel.hidden = mode !== "lobby";
         if (vidEl) {
-          if (mode === "video") {
-            vidEl.play().catch(function () {});
-          } else {
-            vidEl.pause();
-          }
+          if (mode === "video") vidEl.play().catch(function () {});
+          else vidEl.pause();
         }
       });
     });
 
     var slider = document.getElementById("ar-slider-range");
     if (slider) {
-      slider.addEventListener("input", function () {
-        updateArSplit(Number(slider.value));
-      });
+      slider.addEventListener("input", function () { updateArSplit(Number(slider.value)); });
     }
 
     var compareEl = document.getElementById("ar-compare");
@@ -1015,26 +1057,12 @@
         if (!rect.width) return;
         updateArSplit(((clientX - rect.left) / rect.width) * 100);
       }
-      compareEl.addEventListener("mousedown", function (e) {
-        dragging = true;
-        pointerToPct(e.clientX);
-      });
-      window.addEventListener("mousemove", function (e) {
-        if (dragging) pointerToPct(e.clientX);
-      });
-      window.addEventListener("mouseup", function () {
-        dragging = false;
-      });
-      compareEl.addEventListener("touchstart", function (e) {
-        dragging = true;
-        if (e.touches[0]) pointerToPct(e.touches[0].clientX);
-      }, { passive: true });
-      compareEl.addEventListener("touchmove", function (e) {
-        if (dragging && e.touches[0]) pointerToPct(e.touches[0].clientX);
-      }, { passive: true });
-      window.addEventListener("touchend", function () {
-        dragging = false;
-      });
+      compareEl.addEventListener("mousedown", function (e) { dragging = true; pointerToPct(e.clientX); });
+      window.addEventListener("mousemove", function (e) { if (dragging) pointerToPct(e.clientX); });
+      window.addEventListener("mouseup", function () { dragging = false; });
+      compareEl.addEventListener("touchstart", function (e) { dragging = true; if (e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
+      compareEl.addEventListener("touchmove", function (e) { if (dragging && e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener("touchend", function () { dragging = false; });
     }
 
     document.querySelectorAll("[data-currency]").forEach(function (btn) {
@@ -1046,7 +1074,7 @@
   }
 
   /* =========================================================
-     5. Standalone /redeem Controller
+     5. Standalone /redeem & /posters Controllers
      ========================================================= */
   function resolveOffer(code) {
     if (Object.prototype.hasOwnProperty.call(DATA.promoCodes.registry, code)) {
@@ -1081,10 +1109,7 @@
     if (!valid) {
       var errMsg = formatOk ? t("redeem.unrecognizedError") : t("redeem.invalidError");
       STATE.redeem.appliedOffer = null;
-      if (errEl) {
-        errEl.textContent = errMsg;
-        errEl.hidden = false;
-      }
+      if (errEl) { errEl.textContent = errMsg; errEl.hidden = false; }
       if (ctaBtn) ctaBtn.disabled = true;
       if (linkEl) linkEl.textContent = "—";
       if (benefitEl) benefitEl.innerHTML = '<strong style="color:#991B1B;">' + escHtml(errMsg) + "</strong>";
@@ -1093,17 +1118,12 @@
       return;
     }
 
-    if (errEl) {
-      errEl.hidden = true;
-      errEl.textContent = "";
-    }
+    if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
     STATE.redeem.appliedOffer = offer;
     var appleUrl =
       DATA.meta.appleRedeemBase +
-      "&id=" +
-      encodeURIComponent(DATA.meta.appleAppIdPlaceholder) +
-      "&code=" +
-      encodeURIComponent(normalized);
+      "&id=" + encodeURIComponent(DATA.meta.appleAppIdPlaceholder) +
+      "&code=" + encodeURIComponent(normalized);
 
     if (ctaBtn) ctaBtn.disabled = false;
     if (linkEl) linkEl.textContent = appleUrl;
@@ -1126,12 +1146,9 @@
 
     if (chipsEl) {
       chipsEl.innerHTML = DATA.promoCodes.sampleList
-        .map(function (c) {
-          return '<button type="button" class="sample-chip" data-sample-code="' + escHtml(c) + '">' + escHtml(c) + "</button>";
-        })
+        .map(function (c) { return '<button type="button" class="sample-chip" data-sample-code="' + escHtml(c) + '">' + escHtml(c) + "</button>"; })
         .join("");
     }
-
     if (stepsEl) {
       stepsEl.innerHTML = DATA.promoCodes.redeemSteps
         .map(function (s) {
@@ -1145,7 +1162,6 @@
         })
         .join("");
     }
-
     if (utmEl) {
       utmEl.textContent = STATE.redeem.utmSource ? "utm_source=" + STATE.redeem.utmSource : t("redeem.utmNone");
     }
@@ -1177,9 +1193,6 @@
     }
   }
 
-  /* =========================================================
-     5B. Public Posters Gallery Controller (`posters.html`)
-     ========================================================= */
   function renderPostersGallery() {
     var grid = document.getElementById("posters-gallery-grid");
     if (!grid || !DATA.posters) return;
@@ -1192,10 +1205,9 @@
     });
 
     var items = DATA.posters.filter(function (p) {
-      var matchLang = p.lang === STATE.lang;
-      var matchApp = STATE.posters.appFilter === "all" || p.app === STATE.posters.appFilter;
-      var matchRatio = STATE.posters.ratioFilter === "all" || p.ratio === STATE.posters.ratioFilter;
-      return matchLang && matchApp && matchRatio;
+      return p.lang === STATE.lang &&
+        (STATE.posters.appFilter === "all" || p.app === STATE.posters.appFilter) &&
+        (STATE.posters.ratioFilter === "all" || p.ratio === STATE.posters.ratioFilter);
     });
 
     grid.innerHTML = items
@@ -1244,7 +1256,6 @@
         renderPostersGallery();
       });
     }
-
     if (ratioBar) {
       ratioBar.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-poster-ratio]");
@@ -1253,39 +1264,22 @@
         renderPostersGallery();
       });
     }
-
     if (grid && lightbox) {
       grid.addEventListener("click", function (e) {
         var btn = e.target.closest("[data-open-poster]");
         if (!btn) return;
-        var pid = btn.getAttribute("data-open-poster");
-        var p = DATA.posters.find(function (x) {
-          return x.id === pid;
-        });
+        var p = DATA.posters.find(function (x) { return x.id === btn.getAttribute("data-open-poster"); });
         if (!p) return;
-        if (lbImg) {
-          lbImg.src = p.src;
-          lbImg.alt = L(p.title);
-        }
+        if (lbImg) { lbImg.src = p.src; lbImg.alt = L(p.title); }
         if (lbTitle) lbTitle.textContent = L(p.title);
         if (lbDl) lbDl.href = p.src;
         lightbox.hidden = false;
       });
     }
-
-    if (lbClose && lightbox) {
-      lbClose.addEventListener("click", function () {
-        lightbox.hidden = true;
-      });
-    }
-
+    if (lbClose && lightbox) lbClose.addEventListener("click", function () { lightbox.hidden = true; });
     if (lightbox) {
-      lightbox.addEventListener("click", function (e) {
-        if (e.target === lightbox) lightbox.hidden = true;
-      });
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true;
-      });
+      lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.hidden = true; });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !lightbox.hidden) lightbox.hidden = true; });
     }
   }
 
@@ -1294,17 +1288,19 @@
      ========================================================= */
   function renderAll() {
     applyI18n();
-    if (document.body && document.body.dataset.page === "home") {
+    var pageType = document.body && document.body.dataset.page;
+    if (pageType === "home") {
       renderKaiSpeakSampler();
       renderArChallengeStickman();
       updateArSplit(STATE.arSplitPct);
       renderKaiDanceMusic();
+      renderFutureUniverse();
       renderSafetyShield();
       renderPricing();
-    } else if (document.body && document.body.dataset.page === "redeem") {
+    } else if (pageType === "redeem") {
       renderRedeemStatic();
       if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
-    } else if (document.body && document.body.dataset.page === "posters") {
+    } else if (pageType === "posters") {
       renderPostersGallery();
     }
   }
@@ -1325,13 +1321,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     initLangToggle();
     initModalsAndGate();
-    if (document.body && document.body.dataset.page === "home") {
-      initHomeInteractions();
-    } else if (document.body && document.body.dataset.page === "redeem") {
-      initRedeem();
-    } else if (document.body && document.body.dataset.page === "posters") {
-      initPosters();
-    }
+    var pageType = document.body && document.body.dataset.page;
+    if (pageType === "home") initHomeInteractions();
+    else if (pageType === "redeem") initRedeem();
+    else if (pageType === "posters") initPosters();
     renderAll();
   });
 

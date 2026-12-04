@@ -14,7 +14,10 @@ Official bilingual (`zh-Hant-TW` / `en-US`) product showcase, offer code redempt
   - AR Interactive **Challenge Mode** (falling colored neon bars × on-device Glowing Stickman head/hand/foot star-burst scoring)
   - 40 Character-Building English Songs across 4 themed planets + Standalone Vinyl Audio Mode
   - 5-Kid Dance Squad (`Kai`, `Jessie`, `Tim`, `Mina`, `MiMi`)
-- **Coming Next: KaiDraw 🎨** — AI Creative Drawing Studio (included with KAIquest Family Pass)
+- **Coming Next (Included in Family Pass)**:
+  - **KaiDraw (Ages 4–9)** — Photo-to-Art AI Drawing Studio (4 art styles, 3×3 Grid Guide, AI mini-animations)
+  - **KaiPiano (Ages 4–7)** — Kids Piano Adventure (acoustic/MIDI/touch pitch detection & glowing scale ladder)
+  - **Future Universe (Wave 2–3)**: **KaiMusic**, **KaiWhy**, **KaiStory**
 
 ## Pages
 
