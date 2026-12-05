@@ -392,6 +392,180 @@ button, input {
   animation: kq-wordmark-in 0.52s ease-out 0.68s forwards;
 }
 
+.portal-star-eyes {
+  transform-origin: 0 -2px;
+}
+
+.portal-modal-card.is-blooming .portal-star-eyes {
+  animation: kq-star-blink 4.2s ease-in-out 1.2s infinite;
+}
+
+@keyframes kq-star-blink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.12); }
+}
+
+.portal-domain-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.portal-app-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FAF8F4;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.portal-app-chip:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.portal-app-status {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.24);
+  color: #FDE68A;
+}
+
+/* =========================================================
+   5-SLIDE INTERACTIVE SHOWCASE CAROUSELS (v2.3.0)
+   ========================================================= */
+.carousel-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.carousel-stage-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 2px solid var(--border-soft);
+  background: #0F172A;
+  box-shadow: 0 12px 28px rgba(30, 41, 59, 0.12);
+}
+
+.carousel-slide {
+  display: none;
+  position: relative;
+  width: 100%;
+}
+
+.carousel-slide.is-active {
+  display: block;
+  animation: kq-slide-fade 280ms ease;
+}
+
+@keyframes kq-slide-fade {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+.carousel-slide-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: rgba(15, 23, 42, 0.62);
+  color: #FFFFFF;
+  font-size: 1.1rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: transform 140ms ease, background-color 160ms ease;
+}
+
+.carousel-arrow:hover {
+  background: rgba(79, 70, 229, 0.9);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.carousel-arrow--prev { left: 10px; }
+.carousel-arrow--next { right: 10px; }
+
+.carousel-caption-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid var(--border-soft);
+  border-radius: var(--radius-md);
+}
+
+.carousel-caption-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-ink);
+  flex: 1;
+  min-width: 180px;
+}
+
+.carousel-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  background: #CBD5E1;
+  padding: 0;
+  cursor: pointer;
+  transition: width 200ms ease, background-color 180ms ease;
+}
+
+.carousel-dot.is-active {
+  width: 24px;
+  background: var(--indigo);
+}
+
+.visual-app-card--dance .carousel-dot.is-active {
+  background: var(--pink);
+}
+
+.carousel-counter {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  min-width: 34px;
+  text-align: right;
+}
+
 @keyframes kq-wordmark-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }

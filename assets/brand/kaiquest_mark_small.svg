@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="KaiQuest Five-Petal Icon">
+    <defs>
+      
+    <radialGradient id="ms-p0" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="52%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#3730A3"/>
+    </radialGradient>
+  
+    <radialGradient id="ms-p1" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F9A8D4"/>
+      <stop offset="52%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#BE185D"/>
+    </radialGradient>
+  
+    <radialGradient id="ms-p2" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="52%" stop-color="#FF6B4A"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </radialGradient>
+  
+    <radialGradient id="ms-p3" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="52%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </radialGradient>
+  
+    <radialGradient id="ms-p4" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </radialGradient>
+  
+      <radialGradient id="ms-core" cx="42%" cy="34%" r="62%">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="58%" stop-color="#FEF3C7"/>
+        <stop offset="100%" stop-color="#FCD34D"/>
+      </radialGradient>
+      <linearGradient id="ms-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#EA580C"/>
+      </linearGradient>
+      <filter id="ms-clay" x="-22%" y="-22%" width="144%" height="144%">
+        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.15"/>
+      </filter>
+    </defs>
+    <g transform="translate(100, 102)" filter="url(#ms-clay)">
+      
+    <!-- Petal 1: Speak & Story -->
+    <g transform="rotate(0)">
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#ms-p0)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
+    </g>
+  
+    <!-- Petal 2: Move & Dance -->
+    <g transform="rotate(72)">
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#ms-p1)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
+    </g>
+  
+    <!-- Petal 3: Art & Draw -->
+    <g transform="rotate(144)">
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#ms-p2)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
+    </g>
+  
+    <!-- Petal 4: Music & Piano -->
+    <g transform="rotate(216)">
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#ms-p3)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
+    </g>
+  
+    <!-- Petal 5: Wonder & Why -->
+    <g transform="rotate(288)">
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#ms-p4)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
+    </g>
+  
+      <!-- Warm tactile golden star-core medallion -->
+      <circle cx="0" cy="0" r="27" fill="url(#ms-core)" stroke="#FFFDF7" stroke-width="2.5"/>
+      <!-- Soft inner star aura behind face -->
+      
+      
+    <!-- Face-free crisp 4-point golden spark for tiny favicons -->
+    <path d="M 0 -15.5 C 2.4 -3.8 3.8 -2.4 15.5 0 C 3.8 2.4 2.4 3.8 0 15.5 C -2.4 3.8 -3.8 2.4 -15.5 0 C -3.8 -2.4 -2.4 -3.8 0 -15.5 Z" fill="url(#ms-spark)"/>
+  
+    </g>
+  </svg>

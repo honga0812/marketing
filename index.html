@@ -126,20 +126,43 @@
           <!-- Showcase A: KaiSpeak (Visual Stage Left, Compact Pillars + Audio Bar Right) -->
           <article id="kaispeak" class="visual-app-card visual-app-card--speak">
             <div class="visual-stage-col">
-              <div class="badge-strip" style="justify-content:space-between;">
-                <div class="media-mode-tabs" role="tablist" aria-label="KaiSpeak Visual Tabs">
-                  <button type="button" class="mode-tab-btn is-active" data-speak-tab="screen" data-i18n="kaispeak.tabScreen">📱 App 實景畫面</button>
-                  <button type="button" class="mode-tab-btn" data-speak-tab="map" data-i18n="kaispeak.tabMap">🗺️ 五大冒險島地圖</button>
+              <div id="kaispeak-carousel" class="carousel-shell" data-carousel="kaispeak">
+                <div class="badge-strip" style="justify-content:space-between;">
+                  <span id="kaispeak-slide-badge" class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                  <span id="kaispeak-slide-counter" class="carousel-counter">1 / 5</span>
                 </div>
-                <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
-              </div>
 
-              <div id="kaispeak-screen-panel" class="device-frame">
-                <img src="./assets/previews/kaispeak_actual.jpg" alt="KaiSpeak Actual In-App Voice Studio">
-              </div>
+                <div class="carousel-stage-wrap">
+                  <button type="button" class="carousel-arrow carousel-arrow--prev" data-carousel-prev="kaispeak" aria-label="Previous KaiSpeak Slide">‹</button>
+                  <button type="button" class="carousel-arrow carousel-arrow--next" data-carousel-next="kaispeak" aria-label="Next KaiSpeak Slide">›</button>
 
-              <div id="kaispeak-map-panel" class="device-frame" hidden>
-                <img src="./assets/MAP-01.jpeg" alt="KaiSpeak 5 Quest Islands Archipelago Map">
+                  <div class="carousel-slide is-active" data-carousel-slide="kaispeak" data-slide-index="0">
+                    <img src="./assets/previews/kaispeak_actual.jpg" alt="KaiSpeak Actual In-App Voice Studio" class="carousel-slide-img">
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="1">
+                    <img src="./assets/previews/lifestyle_kaispeak_family.jpg" alt="Simulated Family Play Scene Using KaiSpeak on iPad" class="carousel-slide-img">
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="2">
+                    <img src="./assets/previews/kaispeak_screen_vocab.jpg" alt="KaiSpeak Actual 800-Word Categorized Flashcards and Sentence Tiers" class="carousel-slide-img">
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="3">
+                    <img src="./assets/previews/kaispeak_screen_adventure.jpg" alt="KaiSpeak Actual 5-Island Pronunciation Adventure UI" class="carousel-slide-img">
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="4">
+                    <img src="./assets/MAP-01.jpeg" alt="KaiSpeak 5 Quest Islands Archipelago Map" class="carousel-slide-img">
+                  </div>
+                </div>
+
+                <div class="carousel-caption-bar">
+                  <span id="kaispeak-slide-caption" class="carousel-caption-text">📱 每日任務：AI 實境生活對話生成與母語發音跟讀</span>
+                  <div id="kaispeak-slide-dots" class="carousel-dots" role="tablist" aria-label="KaiSpeak Slides">
+                    <button type="button" class="carousel-dot is-active" data-carousel-dot="kaispeak" data-slide-to="0" aria-label="Slide 1"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="3" aria-label="Slide 4"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="4" aria-label="Slide 5"></button>
+                  </div>
+                </div>
               </div>
 
               <div id="kaispeak-islands-strip" class="mini-islands-strip"></div>
@@ -244,49 +267,72 @@
             </div>
 
             <div class="visual-stage-col">
-              <div class="badge-strip" style="justify-content:space-between;">
-                <div class="media-mode-tabs" role="tablist" aria-label="KaiDance Visual Tabs">
-                  <button type="button" class="mode-tab-btn is-active" data-dance-tab="ar" data-i18n="kaidance.tabAr">⚡ AR 彩線挑戰對比</button>
-                  <button type="button" class="mode-tab-btn" data-dance-tab="squad" data-i18n="kaidance.tabSquad">🎬 Kai 戰隊引導動畫</button>
-                  <button type="button" class="mode-tab-btn" data-dance-tab="lobby" data-i18n="kaidance.tabLobby">🪐 3D 星球畫面</button>
+              <div id="kaidance-carousel" class="carousel-shell" data-carousel="kaidance">
+                <div class="badge-strip" style="justify-content:space-between;">
+                  <span id="kaidance-slide-badge" class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+                  <span id="kaidance-slide-counter" class="carousel-counter">1 / 5</span>
                 </div>
-                <div class="badge-strip">
-                  <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
-                  <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
-                </div>
-              </div>
 
-              <!-- Tab 1: AR Challenge Before/After -->
-              <div id="kaidance-ar-panel">
-                <div id="ar-compare" class="ar-compare">
-                  <img src="./assets/boy_dance_coach.jpg" alt="Real Living Room Kid Dancing" class="ar-before-img">
-                  <div id="ar-after-layer" class="ar-after-layer">
-                    <img src="./assets/boy_dance_coach.jpg" alt="" aria-hidden="true" class="ar-after-bg-dim">
-                    <svg id="ar-stickman-svg" class="ar-stickman-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-label="AR Glowing Stickman Challenge Mode"></svg>
+                <div class="carousel-stage-wrap">
+                  <button type="button" class="carousel-arrow carousel-arrow--prev" data-carousel-prev="kaidance" aria-label="Previous KaiDance Slide">‹</button>
+                  <button type="button" class="carousel-arrow carousel-arrow--next" data-carousel-next="kaidance" aria-label="Next KaiDance Slide">›</button>
+
+                  <!-- Slide 1: Real 3D Planet Lobby -->
+                  <div class="carousel-slide is-active" data-carousel-slide="kaidance" data-slide-index="0">
+                    <img src="./assets/previews/kaidance_actual.jpg" alt="KaiDance 3D Planet Lobby Actual Screen" class="carousel-slide-img">
                   </div>
-                  <span class="ar-corner-label ar-corner-label--left" data-i18n="kaidance.beforeLabel">真實客廳（實際畫面）</span>
-                  <span class="ar-corner-label ar-corner-label--right" data-i18n="kaidance.afterLabel">AR 火柴人 × 彩線挑戰（模擬生成）</span>
-                  <div id="ar-drag-handle" class="ar-drag-handle" aria-hidden="true"><span class="ar-knob">⇄</span></div>
-                </div>
-                <div class="ar-range-wrap">
-                  <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;" data-i18n="kaidance.sliderHint">拖曳對比真實畫面 → AR 彩線挑戰</span>
-                  <input id="ar-slider-range" type="range" class="ar-slider-range" min="0" max="100" value="42" aria-label="AR Challenge Slider">
-                </div>
-              </div>
 
-              <!-- Tab 2: Kai Squad 3D Guide Animation (5-Kid Switcher) -->
-              <div id="kaidance-squad-panel" hidden>
-                <div class="squad-video-stage">
-                  <video id="kaidance-squad-video" src="./assets/video/squad_kai.mp4" poster="./assets/coach_team_t1.jpg" muted loop playsinline controls preload="metadata"></video>
-                  <span class="media-badge media-badge--actual squad-video-badge" data-badge-type="actual" data-i18n="badges.actualAnim">實際動畫</span>
-                  <div id="kaidance-squad-caption" class="squad-video-caption">👦 Kai · 托起太陽高高舉</div>
-                </div>
-              </div>
+                  <!-- Slide 2: Sunlit Family Living-Room AR Dance Scene (Simulated) -->
+                  <div class="carousel-slide" data-carousel-slide="kaidance" data-slide-index="1">
+                    <img src="./assets/previews/lifestyle_kaidance_family.jpg" alt="Simulated Family Play Scene Dancing with KaiDance AR on TV" class="carousel-slide-img">
+                  </div>
 
-              <!-- Tab 3: Real 3D Lobby Screen -->
-              <div id="kaidance-lobby-panel" hidden>
-                <div class="device-frame">
-                  <img src="./assets/previews/kaidance_actual.jpg" alt="KaiDance 3D Planet Lobby Actual Screen">
+                  <!-- Slide 3: Interactive AR Challenge Before/After -->
+                  <div class="carousel-slide" data-carousel-slide="kaidance" data-slide-index="2">
+                    <div id="kaidance-ar-panel" style="background:#FFFDF7; padding:6px;">
+                      <div id="ar-compare" class="ar-compare">
+                        <img src="./assets/boy_dance_coach.jpg" alt="Real Living Room Kid Dancing" class="ar-before-img">
+                        <div id="ar-after-layer" class="ar-after-layer">
+                          <img src="./assets/boy_dance_coach.jpg" alt="" aria-hidden="true" class="ar-after-bg-dim">
+                          <svg id="ar-stickman-svg" class="ar-stickman-svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice" aria-label="AR Glowing Stickman Challenge Mode"></svg>
+                        </div>
+                        <span class="ar-corner-label ar-corner-label--left" data-i18n="kaidance.beforeLabel">真實客廳（實際畫面）</span>
+                        <span class="ar-corner-label ar-corner-label--right" data-i18n="kaidance.afterLabel">AR 火柴人 × 彩線挑戰（模擬生成）</span>
+                        <div id="ar-drag-handle" class="ar-drag-handle" aria-hidden="true"><span class="ar-knob">⇄</span></div>
+                      </div>
+                      <div class="ar-range-wrap" style="padding:6px 8px 4px;">
+                        <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;" data-i18n="kaidance.sliderHint">拖曳對比真實畫面 → AR 彩線挑戰</span>
+                        <input id="ar-slider-range" type="range" class="ar-slider-range" min="0" max="100" value="42" aria-label="AR Challenge Slider">
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 4: Kai Squad 3D Guide Animation (5-Kid Switcher) -->
+                  <div class="carousel-slide" data-carousel-slide="kaidance" data-slide-index="3">
+                    <div id="kaidance-squad-panel">
+                      <div class="squad-video-stage">
+                        <video id="kaidance-squad-video" src="./assets/video/squad_kai.mp4" poster="./assets/coach_team_t1.jpg" muted loop playsinline controls preload="metadata"></video>
+                        <span class="media-badge media-badge--actual squad-video-badge" data-badge-type="actual" data-i18n="badges.actualAnim">實際動畫</span>
+                        <div id="kaidance-squad-caption" class="squad-video-caption">👦 Kai · 托起太陽高高舉</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Slide 5: Real 40-Song Vinyl Turntable Screen -->
+                  <div class="carousel-slide" data-carousel-slide="kaidance" data-slide-index="4">
+                    <img src="./assets/previews/kaidance_screen_vinyl.jpg" alt="KaiDance 40-Song Vinyl Turntable Actual Screen" class="carousel-slide-img">
+                  </div>
+                </div>
+
+                <div class="carousel-caption-bar">
+                  <span id="kaidance-slide-caption" class="carousel-caption-text">🪐 3D 晨光星球主舞台：4 大星球 × 40 首品格英文舞曲</span>
+                  <div id="kaidance-slide-dots" class="carousel-dots" role="tablist" aria-label="KaiDance Slides">
+                    <button type="button" class="carousel-dot is-active" data-carousel-dot="kaidance" data-slide-to="0" aria-label="Slide 1"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaidance" data-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaidance" data-slide-to="2" aria-label="Slide 3"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaidance" data-slide-to="3" aria-label="Slide 4"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaidance" data-slide-to="4" aria-label="Slide 5"></button>
+                  </div>
                 </div>
               </div>
 
@@ -441,7 +487,7 @@
         <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
       </div>
       <div class="footer-row">
-        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.2 · Apple Kids Category (Guideline 1.3)</span>
+        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.3 · Apple Kids Category (Guideline 1.3)</span>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <a href="#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
           <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
@@ -507,37 +553,45 @@
               </linearGradient>
             </defs>
             <g transform="rotate(0)">
-              <g class="portal-petal portal-petal--1" data-portal-petal="kaispeak">
-                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#4F46E5"/>
-                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#818CF8" opacity="0.5"/>
+              <g class="portal-petal portal-petal--1" data-portal-petal="speak-story">
+                <path d="M 0 -18 C -24 -30 -31 -68 0 -88 C 31 -68 24 -30 0 -18 Z" fill="#4F46E5"/>
+                <path d="M -6 -28 C -15 -42 -15 -64 0 -78 C 8 -62 6 -42 -6 -28 Z" fill="#A5B4FC" opacity="0.45"/>
               </g>
             </g>
             <g transform="rotate(72)">
-              <g class="portal-petal portal-petal--2" data-portal-petal="kaidance">
-                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#EC4899"/>
-                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#F472B6" opacity="0.5"/>
+              <g class="portal-petal portal-petal--2" data-portal-petal="move-dance">
+                <path d="M 0 -18 C -24 -30 -31 -68 0 -88 C 31 -68 24 -30 0 -18 Z" fill="#EC4899"/>
+                <path d="M -6 -28 C -15 -42 -15 -64 0 -78 C 8 -62 6 -42 -6 -28 Z" fill="#F9A8D4" opacity="0.45"/>
               </g>
             </g>
             <g transform="rotate(144)">
-              <g class="portal-petal portal-petal--3" data-portal-petal="kaidraw">
-                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#FF6B4A"/>
-                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDBA74" opacity="0.5"/>
+              <g class="portal-petal portal-petal--3" data-portal-petal="art-draw">
+                <path d="M 0 -18 C -24 -30 -31 -68 0 -88 C 31 -68 24 -30 0 -18 Z" fill="#FF6B4A"/>
+                <path d="M -6 -28 C -15 -42 -15 -64 0 -78 C 8 -62 6 -42 -6 -28 Z" fill="#FDBA74" opacity="0.45"/>
               </g>
             </g>
             <g transform="rotate(216)">
-              <g class="portal-petal portal-petal--4" data-portal-petal="kaipiano">
-                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#10B981"/>
-                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#6EE7B7" opacity="0.5"/>
+              <g class="portal-petal portal-petal--4" data-portal-petal="music-piano">
+                <path d="M 0 -18 C -24 -30 -31 -68 0 -88 C 31 -68 24 -30 0 -18 Z" fill="#10B981"/>
+                <path d="M -6 -28 C -15 -42 -15 -64 0 -78 C 8 -62 6 -42 -6 -28 Z" fill="#6EE7B7" opacity="0.45"/>
               </g>
             </g>
             <g transform="rotate(288)">
-              <g class="portal-petal portal-petal--5" data-portal-petal="kaimusic">
-                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#F59E0B"/>
-                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDE047" opacity="0.52"/>
+              <g class="portal-petal portal-petal--5" data-portal-petal="wonder-why">
+                <path d="M 0 -18 C -24 -30 -31 -68 0 -88 C 31 -68 24 -30 0 -18 Z" fill="#F59E0B"/>
+                <path d="M -6 -28 C -15 -42 -15 -64 0 -78 C 8 -62 6 -42 -6 -28 Z" fill="#FDE047" opacity="0.48"/>
               </g>
             </g>
-            <circle cx="0" cy="0" r="24" fill="url(#p-core-glow)"/>
-            <path d="M 0 -15.5 C 2.2 -3.8 3.8 -2.2 15.5 0 C 3.8 2.2 2.2 3.8 0 15.5 C -2.2 3.8 -3.8 2.2 -15.5 0 C -3.8 -2.2 -2.2 -3.8 0 -15.5 Z" fill="url(#p-spark-gold)"/>
+            <circle cx="0" cy="0" r="26" fill="url(#p-core-glow)"/>
+            <g class="portal-star-eyes">
+              <circle cx="-7.5" cy="-3" r="2.7" fill="#1E293B"/>
+              <circle cx="7.5" cy="-3" r="2.7" fill="#1E293B"/>
+              <circle cx="-8.4" cy="-4" r="0.9" fill="#FFFFFF"/>
+              <circle cx="6.6" cy="-4" r="0.9" fill="#FFFFFF"/>
+            </g>
+            <path d="M -6.5 4.2 Q 0 10.5 6.5 4.2" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"/>
+            <ellipse cx="-13" cy="2.5" rx="3" ry="1.8" fill="#FB7185" opacity="0.42"/>
+            <ellipse cx="13" cy="2.5" rx="3" ry="1.8" fill="#FB7185" opacity="0.42"/>
           </svg>
 
           <div class="portal-wordmark-wrap">

@@ -1,56 +1,120 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 340" width="420" height="340" role="img" aria-label="KaiQuest Master Brand Logo Stacked">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 350" width="440" height="350" role="img" aria-label="KaiQuest Master Brand Logo Stacked">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@700&amp;display=swap');
-    .kq-word { font-family: 'Fredoka', 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: 82px; letter-spacing: -2px; text-anchor: middle; }
+    .kq-word { font-family: 'Fredoka', 'Nunito', 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 700; font-size: 84px; letter-spacing: -2px; text-anchor: middle; }
   </style>
-  <g transform="translate(110, 14) scale(1.0)">
+  <g transform="translate(120, 12) scale(1.0)">
     
-  <defs>
-    <radialGradient id="kq-core-glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#FFFDF7"/>
-      <stop offset="72%" stop-color="#FEF3C7"/>
-      <stop offset="100%" stop-color="#FDE68A"/>
+    <defs>
+      
+    <radialGradient id="sl-light-p0" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="52%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#3730A3"/>
     </radialGradient>
-    <linearGradient id="kq-spark-gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#F59E0B"/>
-      <stop offset="55%" stop-color="#F97316"/>
+  
+    <radialGradient id="sl-light-p1" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#F9A8D4"/>
+      <stop offset="52%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#BE185D"/>
+    </radialGradient>
+  
+    <radialGradient id="sl-light-p2" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDBA74"/>
+      <stop offset="52%" stop-color="#FF6B4A"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </radialGradient>
+  
+    <radialGradient id="sl-light-p3" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#6EE7B7"/>
+      <stop offset="52%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </radialGradient>
+  
+    <radialGradient id="sl-light-p4" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="52%" stop-color="#F59E0B"/>
       <stop offset="100%" stop-color="#D97706"/>
-    </linearGradient>
-    <filter id="kq-soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1E293B" flood-opacity="0.14"/>
-    </filter>
-  </defs>
-  <g transform="translate(100, 102)" filter="url(#kq-soft-shadow)">
-    <!-- Petal 1: Cosmic Indigo (#4F46E5) — KaiSpeak -->
+    </radialGradient>
+  
+      <radialGradient id="sl-light-core" cx="42%" cy="34%" r="62%">
+        <stop offset="0%" stop-color="#FFFDF7"/>
+        <stop offset="58%" stop-color="#FEF3C7"/>
+        <stop offset="100%" stop-color="#FCD34D"/>
+      </radialGradient>
+      <linearGradient id="sl-light-spark" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#F59E0B"/>
+        <stop offset="100%" stop-color="#EA580C"/>
+      </linearGradient>
+      <filter id="sl-light-clay" x="-22%" y="-22%" width="144%" height="144%">
+        <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#1E293B" flood-opacity="0.15"/>
+      </filter>
+    </defs>
+    <g transform="translate(100, 102)" filter="url(#sl-light-clay)">
+      
+    <!-- Petal 1: Speak & Story -->
     <g transform="rotate(0)">
-      <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#4F46E5"/>
-      <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#818CF8" opacity="0.5"/>
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#sl-light-p0)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
     </g>
-    <!-- Petal 2: Peach Pink (#EC4899) — KaiDance -->
+  
+    <!-- Petal 2: Move & Dance -->
     <g transform="rotate(72)">
-      <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#EC4899"/>
-      <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#F472B6" opacity="0.5"/>
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#sl-light-p1)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
     </g>
-    <!-- Petal 3: Coral Orange (#FF6B4A) — KaiDraw -->
+  
+    <!-- Petal 3: Art & Draw -->
     <g transform="rotate(144)">
-      <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#FF6B4A"/>
-      <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDBA74" opacity="0.5"/>
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#sl-light-p2)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
     </g>
-    <!-- Petal 4: Forest Mint (#10B981) — KaiPiano -->
+  
+    <!-- Petal 4: Music & Piano -->
     <g transform="rotate(216)">
-      <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#10B981"/>
-      <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#6EE7B7" opacity="0.5"/>
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#sl-light-p3)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
     </g>
-    <!-- Petal 5: Trophy Gold (#F59E0B) — KaiMusic -->
+  
+    <!-- Petal 5: Wonder & Why -->
     <g transform="rotate(288)">
-      <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#F59E0B"/>
-      <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDE047" opacity="0.52"/>
+      <!-- Plump soft-clay rounded teardrop petal -->
+      <path d="M 0 -16 C -26 -24 -34 -68 -16 -84 C -6 -92 6 -92 16 -84 C 34 -68 26 -24 0 -16 Z" fill="url(#sl-light-p4)"/>
+      <!-- Soft acrylic inner gloss highlight -->
+      <path d="M -8 -76 C -16 -66 -15 -42 -6 -30 C -9 -44 -8 -62 -2 -74 C -3 -76 -6 -77 -8 -76 Z" fill="#FFFFFF" opacity="0.34"/>
     </g>
-    <!-- Center Luminous Warm Halo + 4-Point Unified KaiQuest Spark -->
-    <circle cx="0" cy="0" r="24" fill="url(#kq-core-glow)"/>
-    <path d="M 0 -15.5 C 2.2 -3.8 3.8 -2.2 15.5 0 C 3.8 2.2 2.2 3.8 0 15.5 C -2.2 3.8 -3.8 2.2 -15.5 0 C -3.8 -2.2 -2.2 -3.8 0 -15.5 Z" fill="url(#kq-spark-gold)"/>
+  
+      <!-- Warm tactile golden star-core medallion -->
+      <circle cx="0" cy="0" r="27" fill="url(#sl-light-core)" stroke="#FFFDF7" stroke-width="2.5"/>
+      <!-- Soft inner star aura behind face -->
+      <path d="M 0 -22 C 3 -6 6 -3 22 0 C 6 3 3 6 0 22 C -3 6 -6 3 -22 0 C -6 -3 -3 -6 0 -22 Z" fill="#FDE68A" opacity="0.55"/>
+      
+    <!-- Adorable minimalist smiling face inside golden star core -->
+    <g>
+      <!-- Soft dark-navy dot eyes with tiny specular catchlights -->
+      <circle cx="-8.5" cy="-2.2" r="3.4" fill="#1E293B"/>
+      <circle cx="-7.4" cy="-3.3" r="1.15" fill="#FFFFFF"/>
+      <circle cx="8.5" cy="-2.2" r="3.4" fill="#1E293B"/>
+      <circle cx="9.6" cy="-3.3" r="1.15" fill="#FFFFFF"/>
+      <!-- Soft rosy cheeks -->
+      <ellipse cx="-14" cy="3.2" rx="3.4" ry="2.0" fill="#FF6B4A" opacity="0.45"/>
+      <ellipse cx="14" cy="3.2" rx="3.4" ry="2.0" fill="#FF6B4A" opacity="0.45"/>
+      <!-- Warm joyful minimalist smile arc -->
+      <path d="M -5.2 4.2 Q 0 9.6 5.2 4.2" fill="none" stroke="#1E293B" stroke-width="2.7" stroke-linecap="round"/>
+    </g>
+  
+    </g>
+  
   </g>
-
-  </g>
-  <text x="210" y="298" class="kq-word"><tspan fill="#1E293B">Kai</tspan><tspan fill="#4F46E5">Quest</tspan></text>
+  <text x="220" y="308" class="kq-word"><tspan fill="#1E293B">Kai</tspan><tspan fill="#4F46E5">Quest</tspan></text>
+  <!-- Tiny playful golden jumping star crowning the 'i' -->
+  <path d="M 161 232 C 162.8 241 164.5 243 173.5 244.5 C 164.5 246 162.8 248 161 257 C 159.2 248 157.5 246 148.5 244.5 C 157.5 243 159.2 241 161 232 Z" fill="#F59E0B"/>
 </svg>

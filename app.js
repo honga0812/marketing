@@ -48,7 +48,9 @@
     speakTab: "screen",
     danceTab: "ar",
     activeSquadId: "kai",
-    activePortalId: "kaispeak",
+    activePortalId: "speak-story",
+    carousel: { kaispeak: 0, kaidance: 0 },
+    carouselPaused: { kaispeak: false, kaidance: false },
     arSplitPct: 42,
     gate: {
       a: 14,
@@ -1021,26 +1023,23 @@
     }
   }
 
+  var brandIntroAudio = null;
+  function stopBrandChime() {
+    if (brandIntroAudio) {
+      try { brandIntroAudio.pause(); brandIntroAudio.currentTime = 0; } catch (_) {}
+    }
+  }
+
   function playBrandChime() {
     try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      var ctx = new AC();
-      var notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
-      notes.forEach(function (freq, i) {
-        var now = ctx.currentTime + 0.12 + i * 0.22;
-        var osc = ctx.createOscillator();
-        var gain = ctx.createGain();
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, now);
-        gain.gain.setValueAtTime(0.0001, now);
-        gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(now);
-        osc.stop(now + 0.6);
-      });
+      stopBrandChime();
+      if (!brandIntroAudio) {
+        brandIntroAudio = new Audio("./assets/audio/kaiquest_intro_5s_audio.mp3");
+        brandIntroAudio.preload = "auto";
+      }
+      brandIntroAudio.currentTime = 0;
+      var p = brandIntroAudio.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
     } catch (_) {}
   }
 
@@ -1061,16 +1060,28 @@
         return (
           '<button type="button" class="' + cls + '" style="--petal-color:' + escHtml(p.color) + ';" data-portal-select="' + escHtml(p.id) + '">' +
           '  <span class="portal-dot" aria-hidden="true"></span>' +
-          "  <span>" + escHtml(p.name) + "</span>" +
+          "  <span>" + escHtml(p.shortName || L(p.name)) + "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    var appsHtml = (active.apps || [])
+      .map(function (app) {
+        return (
+          '<button type="button" class="portal-app-chip" data-portal-go="' + escHtml(app.href) + '">' +
+          "  <span>" + escHtml(app.name) + "</span>" +
+          '  <span class="portal-app-status">' + escHtml(L(app.status)) + "</span>" +
           "</button>"
         );
       })
       .join("");
 
     infoEl.innerHTML =
-      '<div style="flex:1; min-width:200px;">' +
-      '  <strong style="font-size:1rem; color:' + escHtml(active.color) + '; display:block;">' + escHtml(active.name) + "</strong>" +
-      '  <span style="font-size:0.84rem; color:#E2E8F0;">' + escHtml(L(active.desc)) + "</span>" +
+      '<div style="flex:1; min-width:220px; text-align:left;">' +
+      '  <strong style="font-size:1rem; color:' + escHtml(active.color) + '; display:block;">' + escHtml(L(active.name)) + "</strong>" +
+      '  <span style="font-size:0.84rem; color:#E2E8F0; display:block; margin-top:2px;">' + escHtml(L(active.desc)) + "</span>" +
+      '  <div class="portal-domain-apps">' + appsHtml + "</div>" +
       "</div>" +
       '<button type="button" class="btn btn-primary btn-sm" style="background:' + escHtml(active.color) + '; box-shadow:none;" data-portal-go="' + escHtml(active.href) + '">' +
       escHtml(t("portal.enter")) +
@@ -1113,6 +1124,7 @@
       }
       if (introVideo) {
         if (isVideo) {
+          stopBrandChime();
           introVideo.currentTime = 0;
           var p = introVideo.play();
           if (p && typeof p.catch === "function") p.catch(function () {});
@@ -1124,6 +1136,7 @@
 
     function closePortal() {
       modal.hidden = true;
+      stopBrandChime();
       if (introVideo) introVideo.pause();
     }
 
@@ -1173,6 +1186,93 @@
 
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && !modal.hidden) closePortal();
+    });
+  }
+
+  function renderCarousel(appKey) {
+    var slidesData = appKey === "kaispeak" ? DATA.kaispeakSlides : DATA.kaidanceSlides;
+    if (!slidesData || !slidesData.length) return;
+    var total = slidesData.length;
+    var idx = ((STATE.carousel[appKey] || 0) % total + total) % total;
+    STATE.carousel[appKey] = idx;
+
+    document.querySelectorAll('[data-carousel-slide="' + appKey + '"]').forEach(function (el) {
+      el.classList.toggle("is-active", Number(el.getAttribute("data-slide-index")) === idx);
+    });
+
+    document.querySelectorAll('[data-carousel-dot="' + appKey + '"]').forEach(function (dot) {
+      dot.classList.toggle("is-active", Number(dot.getAttribute("data-slide-to")) === idx);
+    });
+
+    var meta = slidesData[idx];
+    var badgeEl = document.getElementById(appKey + "-slide-badge");
+    if (badgeEl && meta) {
+      badgeEl.className = meta.badgeType === "sim" ? "media-badge media-badge--sim" : "media-badge media-badge--actual";
+      badgeEl.setAttribute("data-badge-type", meta.badgeType);
+      badgeEl.textContent = t(meta.badgeKey);
+    }
+
+    var captionEl = document.getElementById(appKey + "-slide-caption");
+    if (captionEl && meta) captionEl.textContent = L(meta.caption);
+
+    var counterEl = document.getElementById(appKey + "-slide-counter");
+    if (counterEl) counterEl.textContent = (idx + 1) + " / " + total;
+
+    if (appKey === "kaidance") {
+      var videoEl = document.getElementById("kaidance-squad-video");
+      if (idx === 3 && videoEl) {
+        var kid = DATA.kaidanceSquad.find(function (m) { return m.id === STATE.activeSquadId; }) || DATA.kaidanceSquad[0];
+        if (kid && videoEl.getAttribute("src") !== kid.videoSrc) {
+          videoEl.setAttribute("src", kid.videoSrc);
+          videoEl.setAttribute("poster", kid.image);
+          videoEl.load();
+        }
+        var p = videoEl.play();
+        if (p && typeof p.catch === "function") p.catch(function () {});
+        renderKaiDanceMusic();
+      } else if (videoEl) {
+        try { videoEl.pause(); } catch (_) {}
+      }
+    }
+  }
+
+  function goToSlide(appKey, idx, pauseAuto) {
+    if (pauseAuto) STATE.carouselPaused[appKey] = true;
+    STATE.carousel[appKey] = idx;
+    renderCarousel(appKey);
+  }
+
+  function initCarousels() {
+    ["kaispeak", "kaidance"].forEach(function (appKey) {
+      var shell = document.getElementById(appKey + "-carousel");
+      if (!shell) return;
+
+      shell.addEventListener("click", function (e) {
+        var prevBtn = e.target.closest('[data-carousel-prev="' + appKey + '"]');
+        if (prevBtn) {
+          goToSlide(appKey, (STATE.carousel[appKey] || 0) - 1, true);
+          return;
+        }
+        var nextBtn = e.target.closest('[data-carousel-next="' + appKey + '"]');
+        if (nextBtn) {
+          goToSlide(appKey, (STATE.carousel[appKey] || 0) + 1, true);
+          return;
+        }
+        var dotBtn = e.target.closest('[data-carousel-dot="' + appKey + '"]');
+        if (dotBtn) {
+          goToSlide(appKey, Number(dotBtn.getAttribute("data-slide-to")), true);
+        }
+      });
+
+      shell.addEventListener("mouseenter", function () { STATE.carouselPaused[appKey] = true; });
+      shell.addEventListener("mouseleave", function () { STATE.carouselPaused[appKey] = false; });
+
+      window.setInterval(function () {
+        if (STATE.carouselPaused[appKey]) return;
+        // Do not auto-advance while user is watching KaiDance squad video on Slide 4
+        if (appKey === "kaidance" && STATE.carousel.kaidance === 3) return;
+        goToSlide(appKey, (STATE.carousel[appKey] || 0) + 1, false);
+      }, 5500);
     });
   }
 
@@ -1236,7 +1336,8 @@
         var btn = e.target.closest("[data-squad-select]");
         if (!btn) return;
         STATE.activeSquadId = btn.getAttribute("data-squad-select");
-        setDanceTab("squad", true);
+        renderKaiDanceMusic();
+        goToSlide("kaidance", 3, true);
       });
     }
 
@@ -1494,6 +1595,8 @@
       renderSafetyShield();
       renderPricing();
       renderBrandPortal();
+      renderCarousel("kaispeak");
+      renderCarousel("kaidance");
     } else if (pageType === "redeem") {
       renderRedeemStatic();
       if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
@@ -1521,6 +1624,7 @@
     var pageType = document.body && document.body.dataset.page;
     if (pageType === "home") {
       initHomeInteractions();
+      initCarousels();
       initBrandPortal();
     } else if (pageType === "redeem") initRedeem();
     else if (pageType === "posters") initPosters();

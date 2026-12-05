@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.2.0",
+      version: "v2.3.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -31,6 +31,7 @@
         "badges.actualAnim": "實際動畫",
         "badges.actualAudio": "實際原聲",
         "badges.simulated": "模擬生成",
+        "badges.familySim": "模擬生成｜親子使用情境示意",
         "badges.previewOnly": "示意畫面｜實際畫面以最終開發完成為準",
         "badges.previewPiano": "示意畫面｜全新介面開發中・實際畫面以最終開發完成為準",
 
@@ -169,7 +170,7 @@
         "gate.error": "答案不正確，請重新計算後再試一次。",
         "gate.unlockedMsg": "家長安全門禁已通過！已解鎖操作：",
 
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.2 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.3 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -192,6 +193,7 @@
         "badges.actualAnim": "Actual App Animation",
         "badges.actualAudio": "Actual App Audio",
         "badges.simulated": "Concept Preview",
+        "badges.familySim": "Simulated · Family Play Scene",
         "badges.previewOnly": "Preview Only · Final UI subject to release",
         "badges.previewPiano": "Preview Only · New UI in dev · Final UI subject to release",
 
@@ -330,7 +332,7 @@
         "gate.error": "Incorrect answer. Please try again.",
         "gate.unlockedMsg": "Parental Gate verified! Unlocked action:",
 
-        "footer.rights": "KaiQuest Universe · Official Website v2.2 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest Universe · Official Website v2.3 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -436,12 +438,180 @@
       }
     ],
 
+    kaispeakSlides: [
+      {
+        id: "ks-1",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "📱 每日任務：AI 實境生活對話生成與母語發音跟讀",
+          "en-US": "📱 Daily Quest: AI Real-Life Dialogue & Native Pronunciation Studio"
+        }
+      },
+      {
+        id: "ks-2",
+        badgeType: "sim",
+        badgeKey: "badges.familySim",
+        caption: {
+          "zh-Hant-TW": "🏡 陽光客廳親子共學：與 Kai 一起自然開口說英語",
+          "en-US": "🏡 Joyful Parent-Child Learning: Speaking English Together with Kai"
+        }
+      },
+      {
+        id: "ks-3",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "📚 800 詞分類字卡庫、錯詞本與三階例句深度診斷",
+          "en-US": "📚 800-Word Categorized Flashcards, Mistake Deck & Tiered Sentences"
+        }
+      },
+      {
+        id: "ks-4",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "🧭 英語發音探險島・星系大航海實際闖關介面",
+          "en-US": "🧭 Pronunciation Quest Islands: Live Interactive Archipelago Map"
+        }
+      },
+      {
+        id: "ks-5",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "🏝️ 五大冒險島嶼全覽：隕石島、台北 101 到亞特蘭提斯",
+          "en-US": "🏝️ Full 5-Island World Map: Meteor Island, Taipei 101 to Atlantis"
+        }
+      }
+    ],
+
+    kaidanceSlides: [
+      {
+        id: "kd-1",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "🪐 3D 晨光星球主舞台：4 大星球 × 40 首品格英文舞曲",
+          "en-US": "🪐 3D Morning Planet Lobby: 4 Planets × 40 Character Dance Songs"
+        }
+      },
+      {
+        id: "kd-2",
+        badgeType: "sim",
+        badgeKey: "badges.familySim",
+        caption: {
+          "zh-Hant-TW": "🏡 全家客廳動起來：大螢幕 AR 發光火柴人彩線互動挑戰",
+          "en-US": "🏡 Family Living-Room Party: Big-Screen Glowing AR Stickman Challenge"
+        }
+      },
+      {
+        id: "kd-3",
+        badgeType: "sim",
+        badgeKey: "badges.simulated",
+        caption: {
+          "zh-Hant-TW": "⚡ AR 彩線掉落挑戰對比：拖曳滑桿感受真實客廳 → 火柴人得分",
+          "en-US": "⚡ Interactive AR Split Preview: Drag Slider from Living Room to AR"
+        }
+      },
+      {
+        id: "kd-4",
+        badgeType: "actual",
+        badgeKey: "badges.actualAnim",
+        caption: {
+          "zh-Hant-TW": "🎬 Kai 戰隊 5 人 3D 引導動畫：點選下方頭像即時切換領舞小隊長",
+          "en-US": "🎬 Kai Squad 5-Kid 3D Guide Animations: Tap Any Portrait Below"
+        }
+      },
+      {
+        id: "kd-5",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "💿 Kai 宇宙唱片機：40 首黑膠 CD 純音樂欣賞廳，不開鏡頭也能聽",
+          "en-US": "💿 Kai Cosmic Turntable: 40-Song Vinyl CD Pure Listening Mode"
+        }
+      }
+    ],
+
     portalPetals: [
-      { id: "kaispeak", name: "KaiSpeak", color: "#4F46E5", angle: 0, href: "#kaispeak", desc: { "zh-Hant-TW": "5–10 歲 · AI 實境生活對話、發音評測與五大冒險島", "en-US": "Ages 5–10 · AI real-life dialogues, pronunciation & 5 islands" } },
-      { id: "kaidance", name: "KaiDance", color: "#EC4899", angle: 72, href: "#kaidance", desc: { "zh-Hant-TW": "4–6 歲 · AR 火柴人彩線挑戰與 40 首品格英文舞曲", "en-US": "Ages 4–6 · AR Stickman falling-line challenge & 40 songs" } },
-      { id: "kaidraw", name: "KaiDraw", color: "#FF6B4A", angle: 144, href: "#universe", desc: { "zh-Hant-TW": "Coming Next · 拍照轉畫風、九宮格臨摹與 AI 塗鴉動畫", "en-US": "Coming Next · Photo-to-Art styles, 3×3 Grid & AI mini-animation" } },
-      { id: "kaipiano", name: "KaiPiano", color: "#10B981", angle: 216, href: "#universe", desc: { "zh-Hant-TW": "即將登場 · 真鋼琴／MIDI／觸控三合一音高辨識冒險", "en-US": "Coming Next · Acoustic, MIDI & touch pitch-detection piano" } },
-      { id: "kaimusic", name: "KaiMusic", color: "#F59E0B", angle: 288, href: "#universe", desc: { "zh-Hant-TW": "Wave 2 · 晨操、收玩具與睡前雙語原創品格兒歌庫", "en-US": "Wave 2 · Original bilingual kids' routine & bedtime songs" } }
+      {
+        id: "speak-story",
+        name: { "zh-Hant-TW": "語言表達 × 故事", "en-US": "Speak & Story" },
+        shortName: "Speak & Story",
+        color: "#4F46E5",
+        angle: 0,
+        href: "#kaispeak",
+        desc: {
+          "zh-Hant-TW": "AI 實境英語口說、發音評測與未來互動繪本宇宙",
+          "en-US": "AI real-life English speaking, pronunciation & interactive storybooks"
+        },
+        apps: [
+          { name: "KaiSpeak", status: { "zh-Hant-TW": "Wave 1 現正登場", "en-US": "Wave 1 Live" }, href: "#kaispeak" },
+          { name: "KaiStory", status: { "zh-Hant-TW": "Wave 3 藍圖", "en-US": "Wave 3" }, href: "#universe" }
+        ]
+      },
+      {
+        id: "move-dance",
+        name: { "zh-Hant-TW": "肢體律動 × 舞蹈", "en-US": "Move & Dance" },
+        shortName: "Move & Dance",
+        color: "#EC4899",
+        angle: 72,
+        href: "#kaidance",
+        desc: {
+          "zh-Hant-TW": "裝置端 AR 發光火柴人彩線挑戰與 40 首品格英文舞曲",
+          "en-US": "On-device AR Stickman falling-line challenge & 40 character songs"
+        },
+        apps: [
+          { name: "KaiDance", status: { "zh-Hant-TW": "Wave 1 現正登場", "en-US": "Wave 1 Live" }, href: "#kaidance" }
+        ]
+      },
+      {
+        id: "art-draw",
+        name: { "zh-Hant-TW": "藝術創作 × 塗鴉", "en-US": "Art & Draw" },
+        shortName: "Art & Draw",
+        color: "#FF6B4A",
+        angle: 144,
+        href: "#universe",
+        desc: {
+          "zh-Hant-TW": "拍照轉多畫風、九宮格臨摹與 AI 塗鴉變 5 秒動畫",
+          "en-US": "Photo-to-Art styles, 3×3 grid tracing & AI 5s doodle animation"
+        },
+        apps: [
+          { name: "KaiDraw", status: { "zh-Hant-TW": "Coming Next #1", "en-US": "Coming Next #1" }, href: "#universe" }
+        ]
+      },
+      {
+        id: "music-piano",
+        name: { "zh-Hant-TW": "音樂節奏 × 鋼琴", "en-US": "Music & Piano" },
+        shortName: "Music & Piano",
+        color: "#10B981",
+        angle: 216,
+        href: "#universe",
+        desc: {
+          "zh-Hant-TW": "真鋼琴／MIDI／觸控音高辨識冒險與雙語原創兒歌庫",
+          "en-US": "Acoustic/MIDI/touch pitch-detection piano & bilingual kids' songs"
+        },
+        apps: [
+          { name: "KaiPiano", status: { "zh-Hant-TW": "即將登場 #2", "en-US": "Coming Next #2" }, href: "#universe" },
+          { name: "KaiMusic", status: { "zh-Hant-TW": "Wave 2 藍圖", "en-US": "Wave 2" }, href: "#universe" }
+        ]
+      },
+      {
+        id: "wonder-why",
+        name: { "zh-Hant-TW": "好奇探索 × 百科", "en-US": "Wonder & Why" },
+        shortName: "Wonder & Why",
+        color: "#F59E0B",
+        angle: 288,
+        href: "#universe",
+        desc: {
+          "zh-Hant-TW": "語音探索百科：貓頭鷹 Nana 用圖卡秒答孩子的十萬個為什麼",
+          "en-US": "Voice-first curiosity encyclopedia guided by Nana the Owl"
+        },
+        apps: [
+          { name: "KaiWhy", status: { "zh-Hant-TW": "Wave 3 藍圖", "en-US": "Wave 3" }, href: "#universe" }
+        ]
+      }
     ],
 
     futureUniverse: [
