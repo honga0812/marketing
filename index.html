@@ -13,9 +13,9 @@
   <!-- Minimal Sticky Header -->
   <header id="site-header" class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand-lockup">
-        <span class="brand-orb" aria-hidden="true">✦</span>
-        <span data-i18n="brand.name">KaiQuest 奇妙星宇宙</span>
+      <a href="#top" class="brand-lockup" aria-label="KaiQuest">
+        <img src="./assets/brand/kaiquest_logo_horizontal_light_1200.png" alt="KaiQuest Official Five-Petal Wonder Flower Logo" class="brand-logo-nav">
+        <span class="sr-only" data-i18n="brand.name">KaiQuest 奇妙星宇宙</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
@@ -54,6 +54,10 @@
             <span class="trust-chip" data-i18n="hero.trust1">🛡️ 100% 零廣告</span>
             <span class="trust-chip" data-i18n="hero.trust2">🔒 0 IDFA · 裝置端 AR</span>
             <span class="trust-chip" data-i18n="hero.trust3">🎁 7 天免費試用</span>
+            <button type="button" id="open-brand-intro-btn" class="brand-intro-trigger">
+              <img src="./assets/brand/kaiquest_mark.svg" alt="" aria-hidden="true">
+              <span data-i18n="hero.brandIntroBtn">5 秒品牌花瓣開場</span>
+            </button>
           </div>
         </div>
 
@@ -433,11 +437,11 @@
   <footer id="site-footer" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-row">
-        <strong data-i18n="brand.name">KaiQuest 奇妙星宇宙</strong>
+        <img src="./assets/brand/kaiquest_logo_horizontal_dark_1200.png" alt="KaiQuest Official Dark Logo" class="brand-logo-footer">
         <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
       </div>
       <div class="footer-row">
-        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)</span>
+        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.2 · Apple Kids Category (Guideline 1.3)</span>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <a href="#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
           <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
@@ -473,6 +477,86 @@
 
       <div style="display:flex; justify-content:flex-end;">
         <button id="download-modal-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5-Petal Wonder Flower Interactive Portal & 5s Brand Intro Modal -->
+  <div id="brand-intro-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="portal-modal-title" hidden>
+    <div id="brand-intro-card" class="portal-modal-card">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;" role="tablist" aria-label="Brand Intro Mode">
+          <button type="button" id="portal-tab-flower" class="btn btn-accent btn-sm" data-portal-mode="flower" data-i18n="portal.tabFlower">🌸 互動花瓣任意門</button>
+          <button type="button" id="portal-tab-video" class="btn btn-soft btn-sm" data-portal-mode="video" data-i18n="portal.tabVideo">🎬 5 秒官方開場影片</button>
+        </div>
+        <button id="brand-intro-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+      </div>
+
+      <div id="portal-flower-pane">
+        <div class="portal-stage">
+          <svg id="portal-flower-svg" class="portal-flower-svg" viewBox="-100 -100 200 200" aria-label="Interactive Five-Petal KaiQuest Portal">
+            <defs>
+              <radialGradient id="p-core-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFFDF7"/>
+                <stop offset="72%" stop-color="#FEF3C7"/>
+                <stop offset="100%" stop-color="#FDE68A"/>
+              </radialGradient>
+              <linearGradient id="p-spark-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(0)">
+              <g class="portal-petal portal-petal--1" data-portal-petal="kaispeak">
+                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#4F46E5"/>
+                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#818CF8" opacity="0.5"/>
+              </g>
+            </g>
+            <g transform="rotate(72)">
+              <g class="portal-petal portal-petal--2" data-portal-petal="kaidance">
+                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#EC4899"/>
+                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#F472B6" opacity="0.5"/>
+              </g>
+            </g>
+            <g transform="rotate(144)">
+              <g class="portal-petal portal-petal--3" data-portal-petal="kaidraw">
+                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#FF6B4A"/>
+                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDBA74" opacity="0.5"/>
+              </g>
+            </g>
+            <g transform="rotate(216)">
+              <g class="portal-petal portal-petal--4" data-portal-petal="kaipiano">
+                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#10B981"/>
+                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#6EE7B7" opacity="0.5"/>
+              </g>
+            </g>
+            <g transform="rotate(288)">
+              <g class="portal-petal portal-petal--5" data-portal-petal="kaimusic">
+                <path d="M 0 -14 C -21 -34 -27 -66 0 -86 C 27 -66 21 -34 0 -14 Z" fill="#F59E0B"/>
+                <path d="M 0 -14 C 21 -34 27 -66 0 -86 C 8 -60 7 -36 0 -14 Z" fill="#FDE047" opacity="0.52"/>
+              </g>
+            </g>
+            <circle cx="0" cy="0" r="24" fill="url(#p-core-glow)"/>
+            <path d="M 0 -15.5 C 2.2 -3.8 3.8 -2.2 15.5 0 C 3.8 2.2 2.2 3.8 0 15.5 C -2.2 3.8 -3.8 2.2 -15.5 0 C -3.8 -2.2 -2.2 -3.8 0 -15.5 Z" fill="url(#p-spark-gold)"/>
+          </svg>
+
+          <div class="portal-wordmark-wrap">
+            <img src="./assets/brand/kaiquest_logo_horizontal_dark_1200.png" alt="KaiQuest Dual-Color Wordmark" style="height:44px; width:auto;">
+            <h2 id="portal-modal-title" style="font-size:1.12rem; color:#FAF8F4;" data-i18n="portal.title">KaiQuest 五瓣奇妙星宇宙</h2>
+            <p style="font-size:0.84rem; color:#CBD5E1;" data-i18n="portal.subtitle">每片花瓣都是一扇探索任意門 — 點選任一花瓣預覽並直達 App</p>
+          </div>
+        </div>
+
+        <div id="portal-pills-row" class="portal-pills-row" style="margin-top:12px;"></div>
+        <div id="portal-info-card" class="portal-info-card" style="margin-top:12px;"></div>
+
+        <div style="display:flex; justify-content:center; gap:10px; margin-top:14px;">
+          <button id="brand-intro-replay" type="button" class="btn btn-accent btn-sm" data-i18n="portal.replay">↺ 重播花瓣綻放</button>
+        </div>
+      </div>
+
+      <div id="portal-video-pane" hidden style="display:none; flex-direction:column; align-items:center; gap:12px;">
+        <video id="brand-intro-video" src="./assets/video/kaiquest_intro_5s.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:16px; background:#0B1120; aspect-ratio:16/9;"></video>
       </div>
     </div>
   </div>

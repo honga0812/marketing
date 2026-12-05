@@ -259,24 +259,191 @@ button, input {
 .brand-lockup {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
   color: var(--text-primary);
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   white-space: nowrap;
 }
 
-.brand-orb {
-  width: 36px;
+.brand-logo-nav {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+
+.brand-logo-footer {
   height: 36px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #4F46E5 0%, #EC4899 55%, #FFB703 100%);
-  display: grid;
-  place-items: center;
-  color: #FFFFFF;
-  font-size: 1.1rem;
+  width: auto;
+  display: block;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.brand-intro-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  border: 1.5px solid rgba(79, 70, 229, 0.25);
+  color: var(--indigo);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.10);
+  transition: transform 150ms ease, box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.brand-intro-trigger:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.18);
+}
+
+.brand-intro-trigger img {
+  width: 22px;
+  height: 22px;
+  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-intro-trigger:hover img {
+  transform: rotate(72deg) scale(1.1);
+}
+
+/* 5-Petal Flower-Star Interactive Portal & Brand Intro Modal */
+.portal-modal-card {
+  width: min(620px, 100%);
+  background: radial-gradient(circle at 50% 24%, #1E293B 0%, #0F172A 100%);
+  color: #FAF8F4;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-xl);
+  padding: 26px;
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+.portal-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0 4px;
+}
+
+.portal-flower-svg {
+  width: 196px;
+  height: 196px;
+  overflow: visible;
+}
+
+.portal-petal {
+  cursor: pointer;
+  transform-origin: 0 0;
+  transition: filter 200ms ease, opacity 200ms ease;
+}
+
+.portal-petal:hover,
+.portal-petal.is-selected {
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.65)) brightness(1.12);
+}
+
+.portal-modal-card.is-blooming .portal-petal {
+  opacity: 0;
+  animation: kq-petal-bloom 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.portal-modal-card.is-blooming .portal-petal--1 { animation-delay: 0.08s; }
+.portal-modal-card.is-blooming .portal-petal--2 { animation-delay: 0.20s; }
+.portal-modal-card.is-blooming .portal-petal--3 { animation-delay: 0.32s; }
+.portal-modal-card.is-blooming .portal-petal--4 { animation-delay: 0.44s; }
+.portal-modal-card.is-blooming .portal-petal--5 { animation-delay: 0.56s; }
+
+@keyframes kq-petal-bloom {
+  0% { opacity: 0; transform: scale(0.22); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.portal-wordmark-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.portal-modal-card.is-blooming .portal-wordmark-wrap {
+  opacity: 0;
+  animation: kq-wordmark-in 0.52s ease-out 0.68s forwards;
+}
+
+@keyframes kq-wordmark-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.portal-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.portal-pill {
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF8F4;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: transform 140ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.portal-pill.is-selected,
+.portal-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--petal-color, #F59E0B);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.portal-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--petal-color, #F59E0B);
+}
+
+.portal-info-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
 }
 
 .header-nav {

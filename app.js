@@ -48,6 +48,7 @@
     speakTab: "screen",
     danceTab: "ar",
     activeSquadId: "kai",
+    activePortalId: "kaispeak",
     arSplitPct: 42,
     gate: {
       a: 14,
@@ -1020,6 +1021,161 @@
     }
   }
 
+  function playBrandChime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      var notes = [523.25, 659.25, 783.99]; // C5 -> E5 -> G5
+      notes.forEach(function (freq, i) {
+        var now = ctx.currentTime + 0.12 + i * 0.22;
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.6);
+      });
+    } catch (_) {}
+  }
+
+  function renderBrandPortal() {
+    var pillsEl = document.getElementById("portal-pills-row");
+    var infoEl = document.getElementById("portal-info-card");
+    if (!pillsEl || !infoEl || !DATA.portalPetals) return;
+
+    var active = DATA.portalPetals.find(function (p) { return p.id === STATE.activePortalId; }) || DATA.portalPetals[0];
+
+    document.querySelectorAll("[data-portal-petal]").forEach(function (g) {
+      g.classList.toggle("is-selected", g.getAttribute("data-portal-petal") === active.id);
+    });
+
+    pillsEl.innerHTML = DATA.portalPetals
+      .map(function (p) {
+        var cls = p.id === active.id ? "portal-pill is-selected" : "portal-pill";
+        return (
+          '<button type="button" class="' + cls + '" style="--petal-color:' + escHtml(p.color) + ';" data-portal-select="' + escHtml(p.id) + '">' +
+          '  <span class="portal-dot" aria-hidden="true"></span>' +
+          "  <span>" + escHtml(p.name) + "</span>" +
+          "</button>"
+        );
+      })
+      .join("");
+
+    infoEl.innerHTML =
+      '<div style="flex:1; min-width:200px;">' +
+      '  <strong style="font-size:1rem; color:' + escHtml(active.color) + '; display:block;">' + escHtml(active.name) + "</strong>" +
+      '  <span style="font-size:0.84rem; color:#E2E8F0;">' + escHtml(L(active.desc)) + "</span>" +
+      "</div>" +
+      '<button type="button" class="btn btn-primary btn-sm" style="background:' + escHtml(active.color) + '; box-shadow:none;" data-portal-go="' + escHtml(active.href) + '">' +
+      escHtml(t("portal.enter")) +
+      "</button>";
+  }
+
+  function triggerPortalBloom() {
+    var card = document.getElementById("brand-intro-card");
+    if (!card) return;
+    card.classList.remove("is-blooming");
+    void card.offsetWidth;
+    card.classList.add("is-blooming");
+    playBrandChime();
+  }
+
+  function initBrandPortal() {
+    var openBtn = document.getElementById("open-brand-intro-btn");
+    var modal = document.getElementById("brand-intro-modal");
+    var closeBtn = document.getElementById("brand-intro-close");
+    var replayBtn = document.getElementById("brand-intro-replay");
+    var flowerPane = document.getElementById("portal-flower-pane");
+    var videoPane = document.getElementById("portal-video-pane");
+    var introVideo = document.getElementById("brand-intro-video");
+    var tabFlower = document.getElementById("portal-tab-flower");
+    var tabVideo = document.getElementById("portal-tab-video");
+    if (!modal) return;
+
+    function setPortalMode(mode) {
+      var isVideo = mode === "video";
+      if (flowerPane) flowerPane.hidden = isVideo;
+      if (videoPane) {
+        videoPane.hidden = !isVideo;
+        videoPane.style.display = isVideo ? "flex" : "none";
+      }
+      if (tabFlower) {
+        tabFlower.className = isVideo ? "btn btn-soft btn-sm" : "btn btn-accent btn-sm";
+      }
+      if (tabVideo) {
+        tabVideo.className = isVideo ? "btn btn-accent btn-sm" : "btn btn-soft btn-sm";
+      }
+      if (introVideo) {
+        if (isVideo) {
+          introVideo.currentTime = 0;
+          var p = introVideo.play();
+          if (p && typeof p.catch === "function") p.catch(function () {});
+        } else {
+          introVideo.pause();
+        }
+      }
+    }
+
+    function closePortal() {
+      modal.hidden = true;
+      if (introVideo) introVideo.pause();
+    }
+
+    function openPortal() {
+      modal.hidden = false;
+      setPortalMode("flower");
+      renderBrandPortal();
+      triggerPortalBloom();
+    }
+
+    if (openBtn) openBtn.addEventListener("click", openPortal);
+    if (closeBtn) closeBtn.addEventListener("click", closePortal);
+    if (replayBtn) replayBtn.addEventListener("click", triggerPortalBloom);
+
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        closePortal();
+        return;
+      }
+      var modeBtn = e.target.closest("[data-portal-mode]");
+      if (modeBtn) {
+        setPortalMode(modeBtn.getAttribute("data-portal-mode"));
+        return;
+      }
+      var petal = e.target.closest("[data-portal-petal]");
+      if (petal) {
+        STATE.activePortalId = petal.getAttribute("data-portal-petal");
+        renderBrandPortal();
+        return;
+      }
+      var pill = e.target.closest("[data-portal-select]");
+      if (pill) {
+        STATE.activePortalId = pill.getAttribute("data-portal-select");
+        renderBrandPortal();
+        return;
+      }
+      var goBtn = e.target.closest("[data-portal-go]");
+      if (goBtn) {
+        var href = goBtn.getAttribute("data-portal-go");
+        closePortal();
+        if (href && href.charAt(0) === "#") {
+          var target = document.getElementById(href.slice(1));
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.hidden) closePortal();
+    });
+  }
+
   function initHomeInteractions() {
     var chipsEl = document.getElementById("kaispeak-sample-chips");
     if (chipsEl) {
@@ -1337,6 +1493,7 @@
       renderFutureUniverse();
       renderSafetyShield();
       renderPricing();
+      renderBrandPortal();
     } else if (pageType === "redeem") {
       renderRedeemStatic();
       if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
@@ -1362,8 +1519,10 @@
     initLangToggle();
     initModalsAndGate();
     var pageType = document.body && document.body.dataset.page;
-    if (pageType === "home") initHomeInteractions();
-    else if (pageType === "redeem") initRedeem();
+    if (pageType === "home") {
+      initHomeInteractions();
+      initBrandPortal();
+    } else if (pageType === "redeem") initRedeem();
     else if (pageType === "posters") initPosters();
     renderAll();
   });

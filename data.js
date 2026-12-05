@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.1.1",
+      version: "v2.2.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -40,6 +40,13 @@
         "hero.trust1": "🛡️ 100% 零廣告",
         "hero.trust2": "🔒 0 IDFA · 裝置端 AR",
         "hero.trust3": "🎁 7 天免費試用",
+        "hero.brandIntroBtn": "5 秒品牌花瓣開場",
+        "portal.title": "KaiQuest 五瓣奇妙星宇宙",
+        "portal.subtitle": "每片花瓣都是一扇探索任意門 — 點選任一花瓣預覽並直達 App",
+        "portal.replay": "↺ 重播花瓣綻放",
+        "portal.tabFlower": "🌸 互動花瓣任意門",
+        "portal.tabVideo": "🎬 5 秒官方開場影片",
+        "portal.enter": "前往探索 →",
         "hero.danceSub": "4–6 歲 · AR 彩線挑戰 × 40 首品格舞曲",
         "hero.speakSub": "5–10 歲 · AI 生活對話 × 發音評測",
         "hero.drawSub": "Coming Next · 拍照轉畫風 AI 畫室",
@@ -162,7 +169,7 @@
         "gate.error": "答案不正確，請重新計算後再試一次。",
         "gate.unlockedMsg": "家長安全門禁已通過！已解鎖操作：",
 
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.2 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -194,6 +201,13 @@
         "hero.trust1": "🛡️ 100% Ad-Free",
         "hero.trust2": "🔒 Zero IDFA · On-Device AR",
         "hero.trust3": "🎁 7-Day Free Trial",
+        "hero.brandIntroBtn": "5s Brand Bloom Intro",
+        "portal.title": "KaiQuest Five-Petal Universe",
+        "portal.subtitle": "Each petal is a portal to a Kai app — tap any petal to preview & jump in",
+        "portal.replay": "↺ Replay Bloom",
+        "portal.tabFlower": "🌸 5-Petal Portal",
+        "portal.tabVideo": "🎬 5s Official Video",
+        "portal.enter": "Explore →",
         "hero.danceSub": "Ages 4–6 · AR Challenge × 40 Songs",
         "hero.speakSub": "Ages 5–10 · AI Dialogues × Speech Scoring",
         "hero.drawSub": "Coming Next · Photo-to-Art AI Studio",
@@ -316,7 +330,7 @@
         "gate.error": "Incorrect answer. Please try again.",
         "gate.unlockedMsg": "Parental Gate verified! Unlocked action:",
 
-        "footer.rights": "KaiQuest Universe · Official Website v2.1 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest Universe · Official Website v2.2 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -420,6 +434,14 @@
         videoSrc: "./assets/video/squad_mimi.mp4",
         action: { "zh-Hant-TW": "整理收納小幫手", "en-US": "Clean Up Little Helpers" }
       }
+    ],
+
+    portalPetals: [
+      { id: "kaispeak", name: "KaiSpeak", color: "#4F46E5", angle: 0, href: "#kaispeak", desc: { "zh-Hant-TW": "5–10 歲 · AI 實境生活對話、發音評測與五大冒險島", "en-US": "Ages 5–10 · AI real-life dialogues, pronunciation & 5 islands" } },
+      { id: "kaidance", name: "KaiDance", color: "#EC4899", angle: 72, href: "#kaidance", desc: { "zh-Hant-TW": "4–6 歲 · AR 火柴人彩線挑戰與 40 首品格英文舞曲", "en-US": "Ages 4–6 · AR Stickman falling-line challenge & 40 songs" } },
+      { id: "kaidraw", name: "KaiDraw", color: "#FF6B4A", angle: 144, href: "#universe", desc: { "zh-Hant-TW": "Coming Next · 拍照轉畫風、九宮格臨摹與 AI 塗鴉動畫", "en-US": "Coming Next · Photo-to-Art styles, 3×3 Grid & AI mini-animation" } },
+      { id: "kaipiano", name: "KaiPiano", color: "#10B981", angle: 216, href: "#universe", desc: { "zh-Hant-TW": "即將登場 · 真鋼琴／MIDI／觸控三合一音高辨識冒險", "en-US": "Coming Next · Acoustic, MIDI & touch pitch-detection piano" } },
+      { id: "kaimusic", name: "KaiMusic", color: "#F59E0B", angle: 288, href: "#universe", desc: { "zh-Hant-TW": "Wave 2 · 晨操、收玩具與睡前雙語原創品格兒歌庫", "en-US": "Wave 2 · Original bilingual kids' routine & bedtime songs" } }
     ],
 
     futureUniverse: [
