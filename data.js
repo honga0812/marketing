@@ -1,11 +1,11 @@
-/* KAIquest Official Website v2.1 — Visual-First Bilingual Data & Universe Catalog */
+/* KaiQuest Official Website v2.1 — Visual-First Bilingual Data & Universe Catalog */
 (function () {
   "use strict";
 
   window.KAIQUEST_DATA = {
     meta: {
-      brand: "KAIquest",
-      version: "v2.1.0",
+      brand: "KaiQuest",
+      version: "v2.1.1",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -13,10 +13,10 @@
 
     i18n: {
       "zh-Hant-TW": {
-        "pageTitle.home": "KAIquest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網",
-        "pageTitle.redeem": "KAIquest 優惠碼兌換中心 — /redeem",
-        "pageTitle.posters": "KAIquest Wave 1 官方視覺海報展 — KaiSpeak × KaiDance",
-        "brand.name": "KAIquest 奇妙星宇宙",
+        "pageTitle.home": "KaiQuest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網",
+        "pageTitle.redeem": "KaiQuest 優惠碼兌換中心 — /redeem",
+        "pageTitle.posters": "KaiQuest Wave 1 官方視覺海報展 — KaiSpeak × KaiDance",
+        "brand.name": "KaiQuest 奇妙星宇宙",
         "brand.masterSlogan": "跟孩子一起，用 AI 探索全世界",
         "brand.valueSubhead": "孩子一眼愛玩，家長一秒放心",
 
@@ -28,8 +28,11 @@
         "nav.download": "免費下載",
 
         "badges.actual": "實際畫面",
+        "badges.actualAnim": "實際動畫",
         "badges.actualAudio": "實際原聲",
         "badges.simulated": "模擬生成",
+        "badges.previewOnly": "示意畫面｜實際畫面以最終開發完成為準",
+        "badges.previewPiano": "示意畫面｜全新介面開發中・實際畫面以最終開發完成為準",
 
         "hero.eyebrow": "Wave 1 首發雙星 · iOS / iPadOS",
         "hero.ctaDownload": "App Store 免費下載",
@@ -63,8 +66,9 @@
         "kaidance.ageBadge": "4–6 歲 · AR 體感律動",
         "kaidance.tagline": "打開鏡頭秒變 AR 發光火柴人，邊放電邊學好品格",
         "kaidance.tabAr": "⚡ AR 彩線挑戰對比",
-        "kaidance.tabVideo": "🎬 8 秒實拍短片",
+        "kaidance.tabSquad": "🎬 Kai 戰隊引導動畫",
         "kaidance.tabLobby": "🪐 3D 星球畫面",
+        "kaidance.squadHint": "👇 點選任一位 Kai 戰隊小隊長，立即播放專屬 3D 舞蹈引導動畫",
         "kaidance.p1Title": "AR 挑戰模式（彩線掉落 × 頭/手/腳得分）",
         "kaidance.p1Desc": "裝置端骨骼追蹤不上傳照片，1–6 人全家同屏爆星搶分",
         "kaidance.p2Title": "40 首品格英文舞曲 ＋ 黑膠純聽模式",
@@ -81,7 +85,7 @@
 
         "universe.eyebrow": "INCLUDED IN FAMILY PASS",
         "universe.title": "即將登場 × 未來探索宇宙",
-        "universe.subtitle": "現在加入 KAIquest Family Pass，未來新 App 上架免加價自動解鎖！",
+        "universe.subtitle": "現在加入 KaiQuest Family Pass，未來新 App 上架免加價自動解鎖！",
         "universe.includedBadge": "Family Pass 免加價解鎖",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI 創意畫室",
@@ -116,7 +120,7 @@
         "redeemBanner.desc": "前往 /redeem 立即生成 Apple App Store 優惠碼深度連結與 QR Code。",
         "redeemBanner.cta": "前往優惠碼兌換 (/redeem) ↗",
 
-        "redeem.title": "KAIquest 優惠碼兌換中心",
+        "redeem.title": "KaiQuest 優惠碼兌換中心",
         "redeem.subtitle": "輸入早鳥碼、親子 KOL 專屬碼或校園體驗碼，立即生成 Apple App Store 專屬兌換連結與 QR Code。",
         "redeem.placeholder": "輸入優惠碼（例：KAIFOUNDER）",
         "redeem.applyBtn": "套用優惠碼",
@@ -130,7 +134,7 @@
         "redeem.qrCaption": "手機掃描立即開啟 App Store 兌換視窗（Apple App ID 上架後自動啟用）",
         "redeem.stepPrefix": "步驟 ",
 
-        "posters.title": "KAIquest Wave 1 官方海報精選展",
+        "posters.title": "KaiQuest Wave 1 官方海報精選展",
         "posters.subtitle": "完整收錄 KaiSpeak 與 KaiDance 雙語官方海報，每張皆透明標註實際畫面與模擬生成元素。",
         "posters.filterAll": "全部海報",
         "posters.ratioAll": "全部尺寸",
@@ -138,11 +142,11 @@
         "posters.ratio9x16": "9:16 直式",
         "posters.viewFull": "放大檢視",
         "posters.downloadJpg": "下載高解析 JPG",
-        "posters.ctaTitle": "喜歡 KAIquest Wave 1 雙星嗎？",
+        "posters.ctaTitle": "喜歡 KaiQuest Wave 1 雙星嗎？",
         "posters.ctaDesc": "回到官網試聽真人母語發音、體驗 AR 彩線挑戰對比，並享 Family Pass 7 天免費試用。",
         "posters.ctaHome": "回到雙星官網 ↗",
 
-        "downloadModal.title": "免費下載 KAIquest Wave 1 雙星 App",
+        "downloadModal.title": "免費下載 KaiQuest Wave 1 雙星 App",
         "downloadModal.subtitle": "免費下載免綁卡，即可體驗免費島嶼與完整舞曲",
         "downloadModal.speakDesc": "5–10 歲 · AI 生活對話、發音評測與五大冒險島",
         "downloadModal.danceDesc": "4–6 歲 · AR 火柴人彩線挑戰與 40 首品格舞曲",
@@ -158,15 +162,15 @@
         "gate.error": "答案不正確，請重新計算後再試一次。",
         "gate.unlockedMsg": "家長安全門禁已通過！已解鎖操作：",
 
-        "footer.rights": "KAIquest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
       "en-US": {
-        "pageTitle.home": "KAIquest Universe — KaiSpeak × KaiDance Kids AI Learning & Dance Apps",
-        "pageTitle.redeem": "KAIquest /redeem — Offer Code Redemption",
-        "pageTitle.posters": "KAIquest Wave 1 Official Poster Gallery — KaiSpeak × KaiDance",
-        "brand.name": "KAIquest Universe",
+        "pageTitle.home": "KaiQuest Universe — KaiSpeak × KaiDance Kids AI Learning & Dance Apps",
+        "pageTitle.redeem": "KaiQuest /redeem — Offer Code Redemption",
+        "pageTitle.posters": "KaiQuest Wave 1 Official Poster Gallery — KaiSpeak × KaiDance",
+        "brand.name": "KaiQuest Universe",
         "brand.masterSlogan": "Explore the World Together with AI Magic",
         "brand.valueSubhead": "Kid-Obsessed Play. Parent-Approved Safety.",
 
@@ -177,9 +181,12 @@
         "nav.redeem": "Redeem Code",
         "nav.download": "Download Free",
 
-        "badges.actual": "Actual Product Asset",
+        "badges.actual": "Actual App Screen",
+        "badges.actualAnim": "Actual App Animation",
         "badges.actualAudio": "Actual App Audio",
-        "badges.simulated": "Simulated Preview",
+        "badges.simulated": "Concept Preview",
+        "badges.previewOnly": "Preview Only · Final UI subject to release",
+        "badges.previewPiano": "Preview Only · New UI in dev · Final UI subject to release",
 
         "hero.eyebrow": "Wave 1 Launch Duo · iOS & iPadOS",
         "hero.ctaDownload": "Download Free on App Store",
@@ -213,8 +220,9 @@
         "kaidance.ageBadge": "Ages 4–6 · AR Motion Dance",
         "kaidance.tagline": "Transform into an AR Glowing Stickman & dance to 40 songs",
         "kaidance.tabAr": "⚡ AR Challenge Before/After",
-        "kaidance.tabVideo": "🎬 8s Real Dance Clip",
+        "kaidance.tabSquad": "🎬 Kai Squad Guide Animation",
         "kaidance.tabLobby": "🪐 3D Planet Lobby",
+        "kaidance.squadHint": "👇 Tap any Kai Dance Squad captain to play their 3D guide animation",
         "kaidance.p1Title": "AR Challenge Mode (Falling Neon Lines × Head/Hand/Foot)",
         "kaidance.p1Desc": "On-device pose tracking (zero uploads) for 1–6P family party scoring",
         "kaidance.p2Title": "40 Character-Building Songs + Vinyl Mode",
@@ -230,8 +238,8 @@
         "kaidance.freeNote": "2 full free songs (Kai & Jessie) + 38 × 30s previews",
 
         "universe.eyebrow": "INCLUDED IN FAMILY PASS",
-        "universe.title": "Coming Next & The Expanding KAIquest Universe",
-        "universe.subtitle": "Join KAIquest Family Pass today—future Kai apps unlock automatically at no extra cost!",
+        "universe.title": "Coming Next & The Expanding KaiQuest Universe",
+        "universe.subtitle": "Join KaiQuest Family Pass today—future Kai apps unlock automatically at no extra cost!",
         "universe.includedBadge": "Included with Family Pass",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI Art Studio",
@@ -250,7 +258,7 @@
         "safety.title": "Parent Trust Shield · Apple Kids Guideline 1.3",
 
         "paywall.eyebrow": "TRANSPARENT PRICING · CANCEL ANYTIME",
-        "paywall.headline": "One Family Pass. Every KAIquest World.",
+        "paywall.headline": "One Family Pass. Every KaiQuest World.",
         "paywall.subheadline": "Pick a single app or unlock the entire universe with a Day-5 friendly reminder.",
         "paywall.currencyTw": "Taiwan / HK (NT$)",
         "paywall.currencyUs": "US / Global (USD $)",
@@ -260,13 +268,13 @@
         "paywall.footer": "100% Ad-Free · Day-5 Reminder · Cancel in 1 tap via Apple ID",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
-        "kaidraw.teaserFull": "Photo-to-Art styles, 3×3 Grid Guide & AI mini-animations—included with KAIquest Family Pass.",
+        "kaidraw.teaserFull": "Photo-to-Art styles, 3×3 Grid Guide & AI mini-animations—included with KaiQuest Family Pass.",
 
         "redeemBanner.title": "Have an Early-Bird, Creator Partner, or School Promo Code?",
         "redeemBanner.desc": "Visit /redeem to generate your Apple App Store Offer Code deep link & QR code.",
         "redeemBanner.cta": "Go to /redeem Center ↗",
 
-        "redeem.title": "KAIquest Offer Code Redemption",
+        "redeem.title": "KaiQuest Offer Code Redemption",
         "redeem.subtitle": "Enter an early-bird, creator partner, or school batch code to generate your Apple App Store offer link & QR code.",
         "redeem.placeholder": "Enter promo code (e.g. KAIFOUNDER)",
         "redeem.applyBtn": "Apply Promo Code",
@@ -280,7 +288,7 @@
         "redeem.qrCaption": "Scan to launch Apple Offer Code sheet (App ID populated at App Store launch)",
         "redeem.stepPrefix": "Step ",
 
-        "posters.title": "KAIquest Wave 1 Official Poster Gallery",
+        "posters.title": "KaiQuest Wave 1 Official Poster Gallery",
         "posters.subtitle": "Explore official bilingual launch posters for KaiSpeak and KaiDance with transparent asset badges.",
         "posters.filterAll": "All Posters",
         "posters.ratioAll": "All Formats",
@@ -292,7 +300,7 @@
         "posters.ctaDesc": "Return to the homepage for native audio samples, AR Challenge previews, and a 7-day Family Pass trial.",
         "posters.ctaHome": "Back to Homepage ↗",
 
-        "downloadModal.title": "Download KAIquest Wave 1 Apps Free",
+        "downloadModal.title": "Download KaiQuest Wave 1 Apps Free",
         "downloadModal.subtitle": "Start free with zero credit card required",
         "downloadModal.speakDesc": "Ages 5–10 · AI dialogues, pronunciation scoring & 5 islands",
         "downloadModal.danceDesc": "Ages 4–6 · AR Stickman falling-line challenge & 40 songs",
@@ -308,7 +316,7 @@
         "gate.error": "Incorrect answer. Please try again.",
         "gate.unlockedMsg": "Parental Gate verified! Unlocked action:",
 
-        "footer.rights": "KAIquest Universe · Official Website v2.1 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest Universe · Official Website v2.1 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -376,11 +384,42 @@
     ],
 
     kaidanceSquad: [
-      { id: "kai", name: "Kai", image: "./assets/coach_team_t1.jpg" },
-      { id: "jessie", name: "Jessie", image: "./assets/coach_team_t2.jpg" },
-      { id: "tim", name: "Tim", image: "./assets/coach_team_t3.jpg" },
-      { id: "mina", name: "Mina", image: "./assets/coach_team_t4.jpg" },
-      { id: "mimi", name: "MiMi", image: "./assets/coach_team_t5.jpg" }
+      {
+        id: "kai",
+        name: "Kai",
+        image: "./assets/coach_team_t1.jpg",
+        videoSrc: "./assets/video/squad_kai.mp4",
+        action: { "zh-Hant-TW": "托起太陽高高舉", "en-US": "Reach for the Morning Sun" }
+      },
+      {
+        id: "jessie",
+        name: "Jessie",
+        image: "./assets/coach_team_t2.jpg",
+        videoSrc: "./assets/video/squad_jessie.mp4",
+        action: { "zh-Hant-TW": "伸指比 1 數蘋果", "en-US": "Count Apples 1 to 10" }
+      },
+      {
+        id: "tim",
+        name: "Tim",
+        image: "./assets/coach_team_t3.jpg",
+        videoSrc: "./assets/video/squad_tim.mp4",
+        imgClass: "squad-img--tim",
+        action: { "zh-Hant-TW": "繽紛彩虹大塗鴉", "en-US": "Rainbow Color Splash" }
+      },
+      {
+        id: "mina",
+        name: "Mina",
+        image: "./assets/coach_team_t4.jpg",
+        videoSrc: "./assets/video/squad_mina.mp4",
+        action: { "zh-Hant-TW": "動物模仿進行曲", "en-US": "Animal Safari March" }
+      },
+      {
+        id: "mimi",
+        name: "MiMi",
+        image: "./assets/coach_team_t5.jpg",
+        videoSrc: "./assets/video/squad_mimi.mp4",
+        action: { "zh-Hant-TW": "整理收納小幫手", "en-US": "Clean Up Little Helpers" }
+      }
     ],
 
     futureUniverse: [
@@ -484,7 +523,7 @@
         {
           id: "family",
           recommended: true,
-          name: { "zh-Hant-TW": "KAIquest Family Pass 全家桶", "en-US": "KAIquest Family Pass" },
+          name: { "zh-Hant-TW": "KaiQuest Family Pass 全家桶", "en-US": "KaiQuest Family Pass" },
           price: {
             TWD: { "zh-Hant-TW": "NT$1,690 / 年", "en-US": "NT$1,690 / yr" },
             USD: { "zh-Hant-TW": "$69.99 / 年", "en-US": "$69.99 / yr" }
@@ -497,12 +536,12 @@
             "zh-Hant-TW": [
               "同時解鎖 KaiSpeak 全 5 島 ＋ KaiDance 全 40 首與 2–6 人派對",
               "未來免加價解鎖 Coming Next: KaiDraw 🎨、KaiPiano 🎹 及後續 App",
-              "最多 5 位孩子檔案 · KAIquest ID 跨 iOS & Android 同步"
+              "最多 5 位孩子檔案 · KaiQuest ID 跨 iOS & Android 同步"
             ],
             "en-US": [
               "Unlocks BOTH KaiSpeak (5 islands) & KaiDance (40 songs + 2–6P party)",
               "Auto-includes Coming Next: KaiDraw 🎨, KaiPiano 🎹 & future Kai apps",
-              "Up to 5 kid profiles · Cross-platform sync via KAIquest ID"
+              "Up to 5 kid profiles · Cross-platform sync via KaiQuest ID"
             ]
           },
           cta: {
@@ -612,7 +651,7 @@
         },
         {
           step: 3,
-          title: { "zh-Hant-TW": "登入 KAIquest ID 跨裝置同步", "en-US": "Sync via KAIquest ID" },
+          title: { "zh-Hant-TW": "登入 KaiQuest ID 跨裝置同步", "en-US": "Sync via KaiQuest ID" },
           desc: { "zh-Hant-TW": "VIP 即時同步至 KaiSpeak、KaiDance 與 5 位孩子。", "en-US": "VIP syncs across KaiSpeak, KaiDance & 5 kids." }
         }
       ]

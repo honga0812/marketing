@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KAIquest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網</title>
+  <title>KaiQuest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網</title>
   <link rel="icon" type="image/png" href="./assets/favicon.png">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./data.js"></script>
@@ -15,7 +15,7 @@
     <div class="container header-inner">
       <a href="#top" class="brand-lockup">
         <span class="brand-orb" aria-hidden="true">✦</span>
-        <span data-i18n="brand.name">KAIquest 奇妙星宇宙</span>
+        <span data-i18n="brand.name">KaiQuest 奇妙星宇宙</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary Navigation">
@@ -93,9 +93,9 @@
 
           <a href="#universe" class="hero-showcase-tile">
             <div class="device-frame">
-              <img src="./assets/previews/kaidraw_actual.jpg" alt="KaiDraw Photo to Art Studio Actual Screen">
+              <img src="./assets/previews/kaidraw_actual.jpg" alt="KaiDraw Photo to Art Studio Preview Concept">
             </div>
-            <div class="hero-tile-bar">
+            <div class="hero-tile-bar" style="flex-direction:column; align-items:flex-start; gap:6px;">
               <div class="hero-tile-brand">
                 <img src="./assets/previews/kaidraw_logo.png" alt="KaiDraw Logo" class="hero-tile-logo" style="border-radius:12px;">
                 <div>
@@ -103,7 +103,7 @@
                   <span class="hero-tile-sub" data-i18n="hero.drawSub">Coming Next · 拍照轉畫風 AI 畫室</span>
                 </div>
               </div>
-              <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+              <span class="media-badge media-badge--preview" data-badge-type="preview" data-i18n="badges.previewOnly">示意畫面｜實際畫面以最終開發完成為準</span>
             </div>
           </a>
         </div>
@@ -243,7 +243,7 @@
               <div class="badge-strip" style="justify-content:space-between;">
                 <div class="media-mode-tabs" role="tablist" aria-label="KaiDance Visual Tabs">
                   <button type="button" class="mode-tab-btn is-active" data-dance-tab="ar" data-i18n="kaidance.tabAr">⚡ AR 彩線挑戰對比</button>
-                  <button type="button" class="mode-tab-btn" data-dance-tab="video" data-i18n="kaidance.tabVideo">🎬 8 秒實拍短片</button>
+                  <button type="button" class="mode-tab-btn" data-dance-tab="squad" data-i18n="kaidance.tabSquad">🎬 Kai 戰隊引導動畫</button>
                   <button type="button" class="mode-tab-btn" data-dance-tab="lobby" data-i18n="kaidance.tabLobby">🪐 3D 星球畫面</button>
                 </div>
                 <div class="badge-strip">
@@ -270,10 +270,12 @@
                 </div>
               </div>
 
-              <!-- Tab 2: Real 8s Video -->
-              <div id="kaidance-video-panel" hidden>
-                <div class="device-frame">
-                  <video id="kaidance-demo-video" src="./assets/video/kaidance_demo.mp4" poster="./assets/boy_dance_coach.jpg" muted loop playsinline controls preload="metadata"></video>
+              <!-- Tab 2: Kai Squad 3D Guide Animation (5-Kid Switcher) -->
+              <div id="kaidance-squad-panel" hidden>
+                <div class="squad-video-stage">
+                  <video id="kaidance-squad-video" src="./assets/video/squad_kai.mp4" poster="./assets/coach_team_t1.jpg" muted loop playsinline controls preload="metadata"></video>
+                  <span class="media-badge media-badge--actual squad-video-badge" data-badge-type="actual" data-i18n="badges.actualAnim">實際動畫</span>
+                  <div id="kaidance-squad-caption" class="squad-video-caption">👦 Kai · 托起太陽高高舉</div>
                 </div>
               </div>
 
@@ -284,8 +286,11 @@
                 </div>
               </div>
 
-              <!-- 5-Kid Squad Visual Strip -->
-              <div id="kaidance-squad-row" class="mini-squad-row"></div>
+              <!-- Interactive 5-Kid Squad Visual Strip -->
+              <div>
+                <p style="font-size:0.78rem; font-weight:800; color:var(--pink-dark); margin-bottom:7px;" data-i18n="kaidance.squadHint">👇 點選任一位 Kai 戰隊小隊長，立即播放專屬 3D 舞蹈引導動畫</p>
+                <div id="kaidance-squad-row" class="mini-squad-row"></div>
+              </div>
             </div>
           </article>
         </div>
@@ -298,14 +303,14 @@
         <div class="section-header section-header--center">
           <span class="eyebrow-pill" style="background:#FFF0E8; color:#E14D2A;" data-i18n="universe.eyebrow">INCLUDED IN FAMILY PASS</span>
           <h2 class="section-title" data-i18n="universe.title">即將登場 × 未來探索宇宙</h2>
-          <p class="section-subtitle" data-i18n="universe.subtitle">現在加入 KAIquest Family Pass，未來新 App 上架免加價自動解鎖！</p>
+          <p class="section-subtitle" data-i18n="universe.subtitle">現在加入 KaiQuest Family Pass，未來新 App 上架免加價自動解鎖！</p>
         </div>
 
-        <!-- Row 1: Real Live App Previews for KaiDraw & KaiPiano (實際畫面) -->
+        <!-- Row 1: Upcoming Previews for KaiDraw & KaiPiano (示意畫面｜實際畫面以最終開發完成為準) -->
         <div class="upcoming-featured-grid">
-          <!-- KaiDraw Actual Preview -->
+          <!-- KaiDraw Preview -->
           <article class="upcoming-card upcoming-card--draw">
-            <div class="upcoming-head">
+            <div class="upcoming-head" style="flex-wrap:wrap;">
               <div class="upcoming-identity">
                 <img src="./assets/previews/kaidraw_logo.png" alt="KaiDraw Official Icon" class="upcoming-icon">
                 <div>
@@ -314,11 +319,11 @@
                   <span style="font-size:0.82rem; color:var(--text-muted);" data-i18n="universe.drawAge">4–9 歲 · 拍照轉畫風 × 物理級水彩</span>
                 </div>
               </div>
-              <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+              <span class="media-badge media-badge--preview" data-badge-type="preview" data-i18n="badges.previewOnly">示意畫面｜實際畫面以最終開發完成為準</span>
             </div>
 
             <div class="device-frame">
-              <img src="./assets/previews/kaidraw_actual.jpg" alt="KaiDraw Photo-to-Art and Sketch Studio Actual Screenshot">
+              <img src="./assets/previews/kaidraw_actual.jpg" alt="KaiDraw Photo-to-Art and Sketch Studio Preview">
             </div>
 
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
@@ -334,9 +339,9 @@
             </div>
           </article>
 
-          <!-- KaiPiano Actual Preview -->
+          <!-- KaiPiano Preview -->
           <article class="upcoming-card upcoming-card--piano">
-            <div class="upcoming-head">
+            <div class="upcoming-head" style="flex-wrap:wrap;">
               <div class="upcoming-identity">
                 <img src="./assets/previews/kaipiano_icon_512.png" alt="KaiPiano Official Icon" class="upcoming-icon">
                 <div>
@@ -345,11 +350,11 @@
                   <span style="font-size:0.82rem; color:var(--text-muted);" data-i18n="universe.pianoAge">4–7 歲 · 三重音高辨識 × 動態樂譜</span>
                 </div>
               </div>
-              <span class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
+              <span class="media-badge media-badge--preview" data-badge-type="preview" data-i18n="badges.previewPiano">示意畫面｜全新介面開發中・實際畫面以最終開發完成為準</span>
             </div>
 
             <div class="device-frame">
-              <img src="./assets/previews/kaipiano_actual.jpg" alt="KaiPiano Real-Time Scale Pitch Detection Actual Screenshot">
+              <img src="./assets/previews/kaipiano_actual.jpg" alt="KaiPiano Adventure Concept Preview">
             </div>
 
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
@@ -428,11 +433,11 @@
   <footer id="site-footer" class="site-footer">
     <div class="container footer-inner">
       <div class="footer-row">
-        <strong data-i18n="brand.name">KAIquest 奇妙星宇宙</strong>
+        <strong data-i18n="brand.name">KaiQuest 奇妙星宇宙</strong>
         <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
       </div>
       <div class="footer-row">
-        <span style="font-size:0.84rem;" data-i18n="footer.rights">KAIquest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)</span>
+        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.1 · Apple Kids Category (Guideline 1.3)</span>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <a href="#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
           <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
@@ -445,7 +450,7 @@
   <!-- App Store Download Selector Modal -->
   <div id="download-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="download-modal-title" hidden>
     <div class="modal-card">
-      <h2 id="download-modal-title" style="font-size:1.25rem;" data-i18n="downloadModal.title">免費下載 KAIquest Wave 1 雙星 App</h2>
+      <h2 id="download-modal-title" style="font-size:1.25rem;" data-i18n="downloadModal.title">免費下載 KaiQuest Wave 1 雙星 App</h2>
       <p style="font-size:0.88rem; color:var(--text-muted);" data-i18n="downloadModal.subtitle">免費下載免綁卡，即可體驗免費島嶼與完整舞曲</p>
 
       <div class="download-option-card">

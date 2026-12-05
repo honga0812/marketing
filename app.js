@@ -1,4 +1,4 @@
-/* KAIquest Official Website v2.1 — Visual-First Controller, Native Audio Engine & Pure-JS QR */
+/* KaiQuest Official Website v2.1 — Visual-First Controller, Native Audio Engine & Pure-JS QR */
 (function () {
   "use strict";
 
@@ -47,6 +47,7 @@
     playingDanceTrackId: null,
     speakTab: "screen",
     danceTab: "ar",
+    activeSquadId: "kai",
     arSplitPct: 42,
     gate: {
       a: 14,
@@ -802,15 +803,59 @@
     if (squadEl) {
       squadEl.innerHTML = DATA.kaidanceSquad
         .map(function (m) {
+          var isActive = STATE.activeSquadId === m.id && STATE.danceTab === "squad";
+          var cls = isActive ? "squad-select-btn is-active" : "squad-select-btn";
+          var imgCls = m.imgClass ? ' class="' + escHtml(m.imgClass) + '"' : "";
+          var pillText = isActive ? (STATE.lang === "zh-Hant-TW" ? "播放中" : "Playing") : "▶";
           return (
-            '<div class="mini-thumb-tile mini-thumb-tile--portrait">' +
-            '  <img src="' + escHtml(m.image) + '" alt="' + escHtml(m.name) + '">' +
-            "  <span>" + escHtml(m.name) + "</span>" +
-            "</div>"
+            '<button type="button" class="' + cls + '" data-squad-select="' + escHtml(m.id) + '" aria-pressed="' + (isActive ? "true" : "false") + '">' +
+            '  <div class="squad-portrait-frame">' +
+            '    <img src="' + escHtml(m.image) + '" alt="' + escHtml(m.name) + '"' + imgCls + ">" +
+            '    <span class="squad-play-pill" aria-hidden="true">' + escHtml(pillText) + "</span>" +
+            "  </div>" +
+            '  <span class="squad-name-label">' + escHtml(m.name) + "</span>" +
+            "</button>"
           );
         })
         .join("");
     }
+
+    var captionEl = document.getElementById("kaidance-squad-caption");
+    var activeKid = DATA.kaidanceSquad.find(function (m) { return m.id === STATE.activeSquadId; }) || DATA.kaidanceSquad[0];
+    if (captionEl && activeKid) {
+      captionEl.textContent = "🎬 " + activeKid.name + " · " + L(activeKid.action);
+    }
+  }
+
+  function setDanceTab(mode, autoPlaySquad) {
+    STATE.danceTab = mode;
+    document.querySelectorAll("[data-dance-tab]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-dance-tab") === mode);
+    });
+    var arPanel = document.getElementById("kaidance-ar-panel");
+    var squadPanel = document.getElementById("kaidance-squad-panel");
+    var lobbyPanel = document.getElementById("kaidance-lobby-panel");
+    var vidEl = document.getElementById("kaidance-squad-video");
+    if (arPanel) arPanel.hidden = mode !== "ar";
+    if (squadPanel) squadPanel.hidden = mode !== "squad";
+    if (lobbyPanel) lobbyPanel.hidden = mode !== "lobby";
+
+    if (vidEl) {
+      if (mode === "squad") {
+        var kid = DATA.kaidanceSquad.find(function (m) { return m.id === STATE.activeSquadId; }) || DATA.kaidanceSquad[0];
+        if (kid && vidEl.getAttribute("src") !== kid.videoSrc) {
+          vidEl.setAttribute("src", kid.videoSrc);
+          vidEl.setAttribute("poster", kid.image);
+          vidEl.load();
+        }
+        if (autoPlaySquad !== false) {
+          vidEl.play().catch(function () {});
+        }
+      } else {
+        vidEl.pause();
+      }
+    }
+    renderKaiDanceMusic();
   }
 
   /* Bespoke Illustrated Storybook SVG Artworks for Future Universe Cards (模擬生成) */
@@ -1025,24 +1070,19 @@
 
     document.querySelectorAll("[data-dance-tab]").forEach(function (tab) {
       tab.addEventListener("click", function () {
-        var mode = tab.getAttribute("data-dance-tab");
-        STATE.danceTab = mode;
-        document.querySelectorAll("[data-dance-tab]").forEach(function (b) {
-          b.classList.toggle("is-active", b.getAttribute("data-dance-tab") === mode);
-        });
-        var arPanel = document.getElementById("kaidance-ar-panel");
-        var vidPanel = document.getElementById("kaidance-video-panel");
-        var lobbyPanel = document.getElementById("kaidance-lobby-panel");
-        var vidEl = document.getElementById("kaidance-demo-video");
-        if (arPanel) arPanel.hidden = mode !== "ar";
-        if (vidPanel) vidPanel.hidden = mode !== "video";
-        if (lobbyPanel) lobbyPanel.hidden = mode !== "lobby";
-        if (vidEl) {
-          if (mode === "video") vidEl.play().catch(function () {});
-          else vidEl.pause();
-        }
+        setDanceTab(tab.getAttribute("data-dance-tab"), true);
       });
     });
+
+    var squadRowEl = document.getElementById("kaidance-squad-row");
+    if (squadRowEl) {
+      squadRowEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-squad-select]");
+        if (!btn) return;
+        STATE.activeSquadId = btn.getAttribute("data-squad-select");
+        setDanceTab("squad", true);
+      });
+    }
 
     var slider = document.getElementById("ar-slider-range");
     if (slider) {

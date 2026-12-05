@@ -1,8 +1,8 @@
-# KAIquest Universe — Official Wave 1 Website (`kaiquest.app`)
+# KaiQuest Universe — Official Wave 1 Website (`kaiquest.app`)
 
 **Live Preview (GitHub Pages):** https://honga0812.github.io/marketing/
 
-Official bilingual (`zh-Hant-TW` / `en-US`) product showcase, offer code redemption center, and Wave 1 visual poster gallery for **KAIquest** — kids' AI learning and active-play apps built for ages 3–10.
+Official bilingual (`zh-Hant-TW` / `en-US`) product showcase, offer code redemption center, and Wave 1 visual poster gallery for **KaiQuest** — kids' AI learning and active-play apps built for ages 3–10.
 
 ## Wave 1 Launch Apps
 
