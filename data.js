@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.4.0",
+      version: "v2.5.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -34,6 +34,7 @@
         "badges.familySim": "模擬生成｜親子使用情境示意",
         "badges.drawStudioSim": "模擬生成｜裝置使用情境示意",
         "badges.pianoSensingSim": "模擬生成｜親子彈琴即時感應示意",
+        "badges.futureSim": "模擬生成｜示意畫面・實際畫面以未來開發完成為準",
         "badges.previewOnly": "示意畫面｜實際畫面以最終開發完成為準",
         "badges.previewPiano": "示意畫面｜全新介面開發中・實際畫面以最終開發完成為準",
 
@@ -177,7 +178,27 @@
         "roadmap.subtitle": "對應品牌五瓣天分花星，一眼看懂每款 App 培養的孩子核心能力，點擊即可直達介紹。",
         "roadmap.fpBanner": "🌟 一個 Family Pass 全家桶，現有與未來全系列上線皆自動免費解鎖",
         "roadmap.fpBtn": "查看 Family Pass ↗",
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.4 · Apple Kids Category (Guideline 1.3)",
+        "radar.title": "五瓣美麗人生 × 五維核心能力雷達花圖",
+        "radar.hint": "點選花瓣或能力軸，立即探索該領域的實際畫面與培養亮點",
+        "radar.jumpBtn": "前往體驗區塊 →",
+        "pricingViz.chartTitle": "📊 年度花費與省錢幅度視覺對比",
+        "pricingViz.chartSub": "一次看懂為何 85% 家庭直接選擇 Family Pass 全家桶",
+        "pricingViz.calcTitle": "⚡ 3 秒找出最適合我們家的方案",
+        "pricingViz.qKids": "家裡有幾位孩子會玩？",
+        "pricingViz.qApps": "想讓孩子體驗幾款 App？",
+        "pricingViz.k1": "👶 1 位孩子",
+        "pricingViz.k2": "👧👦 2+ 位孩子",
+        "pricingViz.a1": "📱 先玩 1 款",
+        "pricingViz.aAll": "🌸 全系列 7 款宇宙",
+        "pricingViz.colFeature": "權益項目",
+        "pricingViz.colMonthly": "單品月費",
+        "pricingViz.colAnnual": "單品年費",
+        "pricingViz.colFamily": "Family Pass",
+        "pricingViz.rowApps": "解鎖 App 數量",
+        "pricingViz.rowKids": "孩子獨立檔案",
+        "pricingViz.rowFuture": "未來新 App 免費解鎖",
+        "pricingViz.rowTrial": "7 天免費試用",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.5 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -203,6 +224,7 @@
         "badges.familySim": "Simulated · Family Play Scene",
         "badges.drawStudioSim": "Simulated · iPad Studio Scene",
         "badges.pianoSensingSim": "Simulated · Real-Time Piano Play Scene",
+        "badges.futureSim": "Simulated Preview · Final UI subject to future development",
         "badges.previewOnly": "Preview Only · Final UI subject to release",
         "badges.previewPiano": "Preview Only · New UI in dev · Final UI subject to release",
 
@@ -346,7 +368,27 @@
         "roadmap.subtitle": "Mapped to our 5 Fixed Talent Domains — see the core skill each app builds and tap any app to jump straight in.",
         "roadmap.fpBanner": "🌟 One Family Pass unlocks every current & upcoming KaiQuest app automatically.",
         "roadmap.fpBtn": "View Family Pass ↗",
-        "footer.rights": "KaiQuest Universe · Official Website v2.4 · Apple Kids Category (Guideline 1.3)",
+        "radar.title": "5-Petal Blossoming Talent Radar",
+        "radar.hint": "Tap any petal or skill axis to preview real screens & child growth highlights",
+        "radar.jumpBtn": "Jump to Showcase →",
+        "pricingViz.chartTitle": "📊 Annual Cost & Savings Visual Comparison",
+        "pricingViz.chartSub": "See why 85% of families pick Family Pass on Day 1",
+        "pricingViz.calcTitle": "⚡ Find Your Best Plan in 3 Seconds",
+        "pricingViz.qKids": "How many kids will play?",
+        "pricingViz.qApps": "How many apps do you want?",
+        "pricingViz.k1": "👶 1 Child",
+        "pricingViz.k2": "👧👦 2+ Kids",
+        "pricingViz.a1": "📱 1 App Only",
+        "pricingViz.aAll": "🌸 Full 7-App Universe",
+        "pricingViz.colFeature": "Included",
+        "pricingViz.colMonthly": "Monthly",
+        "pricingViz.colAnnual": "Annual",
+        "pricingViz.colFamily": "Family Pass",
+        "pricingViz.rowApps": "Unlocked Apps",
+        "pricingViz.rowKids": "Child Profiles",
+        "pricingViz.rowFuture": "Future Apps Free",
+        "pricingViz.rowTrial": "7-Day Free Trial",
+        "footer.rights": "KaiQuest Universe · Official Website v2.5 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -648,6 +690,8 @@
       {
         id: "speak-story",
         color: "#4F46E5",
+        dimension: { "zh-Hant-TW": "語言表達", "en-US": "Speaking" },
+        thumb: "./assets/previews/lifestyle_kaispeak_family.jpg",
         title: { "zh-Hant-TW": "語言與故事", "en-US": "Speak & Story" },
         apps: [
           {
@@ -671,6 +715,8 @@
       {
         id: "move-dance",
         color: "#EC4899",
+        dimension: { "zh-Hant-TW": "體能協調", "en-US": "Movement" },
+        thumb: "./assets/previews/lifestyle_kaidance_family.jpg",
         title: { "zh-Hant-TW": "體能與律動", "en-US": "Move & Dance" },
         apps: [
           {
@@ -686,6 +732,8 @@
       {
         id: "art-draw",
         color: "#FF6B4A",
+        dimension: { "zh-Hant-TW": "美感創造", "en-US": "Creativity" },
+        thumb: "./assets/previews/lifestyle_kaidraw_family.jpg",
         title: { "zh-Hant-TW": "藝術與創造", "en-US": "Art & Draw" },
         apps: [
           {
@@ -701,6 +749,8 @@
       {
         id: "music-piano",
         color: "#10B981",
+        dimension: { "zh-Hant-TW": "音樂律動", "en-US": "Music" },
+        thumb: "./assets/previews/lifestyle_kaipiano_family.jpg",
         title: { "zh-Hant-TW": "音樂與旋律", "en-US": "Music & Piano" },
         apps: [
           {
@@ -724,6 +774,8 @@
       {
         id: "wonder-why",
         color: "#F59E0B",
+        dimension: { "zh-Hant-TW": "好奇思辨", "en-US": "Curiosity" },
+        thumb: "./assets/previews/concept_kaiwhy_ui.jpg",
         title: { "zh-Hant-TW": "好奇與探索", "en-US": "Wonder & Why" },
         apps: [
           {

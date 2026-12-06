@@ -49,6 +49,9 @@
     danceTab: "ar",
     activeSquadId: "kai",
     activePortalId: "speak-story",
+    activeRadarDomain: "speak-story",
+    calcKids: 2,
+    calcApps: "all",
     carousel: { kaispeak: 0, kaidance: 0, kaidraw: 0, kaipiano: 0 },
     carouselPaused: { kaispeak: false, kaidance: false, kaidraw: false, kaipiano: false },
     arSplitPct: 42,
@@ -919,13 +922,19 @@
   function renderFutureUniverse() {
     var grid = document.getElementById("future-universe-grid");
     if (!grid || !DATA.futureUniverse) return;
+    var imgMap = {
+      kaimusic: "./assets/previews/concept_kaimusic_ui.jpg",
+      kaiwhy: "./assets/previews/concept_kaiwhy_ui.jpg",
+      kaistory: "./assets/previews/concept_kaistory_ui.jpg"
+    };
     grid.innerHTML = DATA.futureUniverse
       .map(function (item) {
+        var imgSrc = imgMap[item.id] || "";
         return (
           '<article class="future-card">' +
           '  <div class="future-art-banner">' +
-          getFutureBannerSvg(item.id) +
-          '    <span class="media-badge media-badge--sim" data-badge-type="sim" style="position:absolute; top:10px; right:10px;">' + escHtml(t("badges.simulated")) + "</span>" +
+          '    <img src="' + escHtml(imgSrc) + '" alt="' + escHtml(item.name) + ' Concept UI Preview">' +
+          '    <span class="media-badge media-badge--sim" data-badge-type="sim" style="position:absolute; top:10px; right:10px; max-width:90%;">' + escHtml(t("badges.futureSim")) + "</span>" +
           "  </div>" +
           '  <div class="future-card-body">' +
           '    <div class="badge-strip" style="justify-content:space-between;">' +
@@ -1189,6 +1198,154 @@
     });
   }
 
+  function renderTalentRadar() {
+    var wrap = document.getElementById("talent-radar-wrap");
+    if (!wrap || !DATA.roadmapDomains) return;
+    var domains = DATA.roadmapDomains;
+    var active = domains.find(function (d) { return d.id === STATE.activeRadarDomain; }) || domains[0];
+
+    var cx = 175, cy = 165, R = 108;
+    var angles = [-90, -18, 54, 126, 198];
+    var ringSvg = [0.35, 0.65, 0.95].map(function (ratio) {
+      var pts = angles.map(function (deg) {
+        var rad = (deg * Math.PI) / 180;
+        return (cx + Math.cos(rad) * R * ratio).toFixed(1) + "," + (cy + Math.sin(rad) * R * ratio).toFixed(1);
+      }).join(" ");
+      return '<polygon points="' + pts + '" fill="none" stroke="rgba(79,70,229,0.16)" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    }).join("");
+
+    var petalSvg = domains.map(function (d, i) {
+      var deg = angles[i];
+      var rad = (deg * Math.PI) / 180;
+      var ex = cx + Math.cos(rad) * R;
+      var ey = cy + Math.sin(rad) * R;
+      var lx = cx + Math.cos(rad) * (R + 30);
+      var ly = cy + Math.sin(rad) * (R + 26);
+      var isAct = d.id === active.id;
+      var rot = deg + 90;
+      return (
+        '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="' + escHtml(d.color) + '" stroke-opacity="' + (isAct ? "0.85" : "0.28") + '" stroke-width="' + (isAct ? "3" : "1.6") + '"/>' +
+        '<g class="radar-axis-node' + (isAct ? " is-active" : "") + '" data-radar-select="' + escHtml(d.id) + '">' +
+        '  <g transform="translate(' + cx + ',' + cy + ') rotate(' + rot + ')">' +
+        '    <path d="M 0 -16 C -18 -34 -24 -76 0 -98 C 24 -76 18 -34 0 -16 Z" fill="' + escHtml(d.color) + '" fill-opacity="' + (isAct ? "0.34" : "0.14") + '" stroke="' + escHtml(d.color) + '" stroke-width="' + (isAct ? "2.4" : "1.2") + '"/>' +
+        "  </g>" +
+        '  <circle cx="' + ex.toFixed(1) + '" cy="' + ey.toFixed(1) + '" r="' + (isAct ? "11" : "8") + '" fill="' + escHtml(d.color) + '" stroke="#FFF" stroke-width="2.5"/>' +
+        '  <text x="' + lx.toFixed(1) + '" y="' + (ly + 4).toFixed(1) + '" text-anchor="middle" font-size="13" font-weight="900" fill="' + (isAct ? escHtml(d.color) : "#1E293B") + '">' + escHtml(L(d.dimension)) + "</text>" +
+        "</g>"
+      );
+    }).join("");
+
+    var primaryApp = active.apps[0];
+    var appChips = active.apps.map(function (a) {
+      return '<a href="' + escHtml(a.href) + '" class="feature-pill" style="text-decoration:none; border-color:' + escHtml(active.color) + '; color:#1E293B;"><strong>' + escHtml(a.name) + "</strong> · " + escHtml(L(a.status)) + "</a>";
+    }).join("");
+
+    wrap.innerHTML =
+      '<div class="radar-svg-wrap">' +
+      '  <strong style="font-size:0.96rem; color:var(--text-ink);">' + escHtml(t("radar.title")) + "</strong>" +
+      '  <svg class="talent-radar-svg" viewBox="0 0 350 325" aria-label="Five-Petal Talent Radar">' +
+      ringSvg +
+      petalSvg +
+      '    <circle cx="' + cx + '" cy="' + cy + '" r="22" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>' +
+      '    <circle cx="' + (cx - 6) + '" cy="' + (cy - 2) + '" r="2.3" fill="#1E293B"/><circle cx="' + (cx + 6) + '" cy="' + (cy - 2) + '" r="2.3" fill="#1E293B"/>' +
+      '    <path d="M ' + (cx - 5) + " " + (cy + 4) + " Q " + cx + " " + (cy + 9) + " " + (cx + 5) + " " + (cy + 4) + '" stroke="#1E293B" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      "  </svg>" +
+      '  <span style="font-size:0.76rem; color:var(--text-muted); text-align:center;">' + escHtml(t("radar.hint")) + "</span>" +
+      "</div>" +
+      '<div class="radar-preview-card" style="--domain-color:' + escHtml(active.color) + ';">' +
+      '  <div class="badge-strip" style="justify-content:space-between;">' +
+      '    <strong style="font-size:1.08rem; color:' + escHtml(active.color) + ';">● ' + escHtml(L(active.title)) + " · " + escHtml(L(active.dimension)) + "</strong>" +
+      '    <a href="' + escHtml(primaryApp.href) + '" class="btn btn-primary btn-sm" style="background:' + escHtml(active.color) + '; box-shadow:none;">' + escHtml(t("radar.jumpBtn")) + "</a>" +
+      "  </div>" +
+      '  <img src="' + escHtml(active.thumb) + '" alt="' + escHtml(L(active.title)) + ' Visual Preview" class="radar-preview-thumb">' +
+      '  <div class="feature-pill-row">' + appChips + "</div>" +
+      '  <p style="font-size:0.84rem; color:#334155; font-weight:700;">' + escHtml(L(primaryApp.ability)) + "</p>" +
+      "</div>";
+  }
+
+  function renderPricingDecisionHub() {
+    var hub = document.getElementById("pricing-decision-hub");
+    if (!hub) return;
+    var isUsd = STATE.currency === "USD";
+    var mYr = isUsd ? 119.88 : 3480;
+    var aYr = isUsd ? 49.99 : 1190;
+    var fYr = isUsd ? 69.99 : 1690;
+    var fmt = function (v) { return isUsd ? "$" + v.toFixed(2) : "NT$" + Math.round(v).toLocaleString(); };
+    var perDay = isUsd ? "$0.19 / day" : "不到 NT$4.6 / 天";
+    var saveSinglePct = Math.round((1 - aYr / mYr) * 100);
+
+    // Recommendation logic based on toggles
+    var recFamily = STATE.calcApps === "all" || STATE.calcKids >= 2;
+    var recPlanName = recFamily ? "Family Pass" : (STATE.lang === "en-US" ? "Single App Annual" : "單品年費 VIP");
+    var recPrice = recFamily ? (isUsd ? "$69.99 / yr" : "NT$1,690 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,190 / 年");
+    var recReason = recFamily
+      ? (STATE.lang === "en-US"
+          ? "Best value! Unlocks all 7 current & upcoming apps for up to 5 kids (" + perDay + ") — saves over " + fmt(mYr * 2 - fYr) + "/yr vs monthly."
+          : "最超值首選！一次解鎖現有＋未來全系列 7 款 App、支援 5 位孩子（" + perDay + "），比雙 App 月付年省超過 " + fmt(mYr * 2 - fYr) + "！")
+      : (STATE.lang === "en-US"
+          ? "Smart choice for trying 1 app with 1 child — saves " + saveSinglePct + "% (" + fmt(mYr - aYr) + "/yr) vs monthly billing!"
+          : "單寶專攻 1 款 App 的省錢首選！比月費現省 " + saveSinglePct + "%（年省 " + fmt(mYr - aYr) + "），隨時可升級全家桶。");
+
+    var bar1Label = STATE.lang === "en-US" ? "Single App Monthly (×12 mo)" : "單品月費（12 個月累計）";
+    var bar2Label = STATE.lang === "en-US" ? "Single App Annual (Save " + saveSinglePct + "%)" : "單品年費（現省 " + saveSinglePct + "%）";
+    var bar3Label = STATE.lang === "en-US" ? "Family Pass (7 Apps × 5 Kids · " + perDay + ")" : "Family Pass 全家桶（7 款 × 5 孩 · " + perDay + "）";
+
+    hub.innerHTML =
+      '<div class="decision-card">' +
+      '  <div>' +
+      '    <strong style="font-size:1.05rem; display:block;">' + escHtml(t("pricingViz.chartTitle")) + "</strong>" +
+      '    <span style="font-size:0.82rem; color:var(--text-muted);">' + escHtml(t("pricingViz.chartSub")) + "</span>" +
+      "  </div>" +
+      '  <div class="savings-bar-list">' +
+      '    <div class="savings-bar-item">' +
+      '      <div class="savings-bar-head"><span>' + escHtml(bar1Label) + '</span><span style="color:#64748B;">' + escHtml(fmt(mYr)) + "</span></div>" +
+      '      <div class="savings-bar-track"><div class="savings-bar-fill" style="width:100%; background:#94A3B8;">100%</div></div>' +
+      "    </div>" +
+      '    <div class="savings-bar-item">' +
+      '      <div class="savings-bar-head"><span>' + escHtml(bar2Label) + '</span><span style="color:#059669;">' + escHtml(fmt(aYr)) + "</span></div>" +
+      '      <div class="savings-bar-track"><div class="savings-bar-fill" style="width:' + Math.round((aYr / mYr) * 100) + '%; background:#10B981;">-' + saveSinglePct + "%</div></div>" +
+      "    </div>" +
+      '    <div class="savings-bar-item">' +
+      '      <div class="savings-bar-head"><span style="color:var(--indigo);">★ ' + escHtml(bar3Label) + '</span><span style="color:var(--indigo);">' + escHtml(fmt(fYr)) + "</span></div>" +
+      '      <div class="savings-bar-track"><div class="savings-bar-fill" style="width:' + Math.round((fYr / mYr) * 100) + '%; background:linear-gradient(90deg,#4F46E5,#EC4899);">7 Apps ★</div></div>' +
+      "    </div>" +
+      "  </div>" +
+      '  <table class="compare-mini-table">' +
+      "    <thead><tr><th>" + escHtml(t("pricingViz.colFeature")) + "</th><th>" + escHtml(t("pricingViz.colMonthly")) + "</th><th>" + escHtml(t("pricingViz.colAnnual")) + '</th><th style="color:var(--indigo);">' + escHtml(t("pricingViz.colFamily")) + "</th></tr></thead>" +
+      "    <tbody>" +
+      "      <tr><td>" + escHtml(t("pricingViz.rowApps")) + "</td><td>1</td><td>1</td><td><strong>7 (All)</strong></td></tr>" +
+      "      <tr><td>" + escHtml(t("pricingViz.rowKids")) + "</td><td>5</td><td>5</td><td><strong>5</strong></td></tr>" +
+      "      <tr><td>" + escHtml(t("pricingViz.rowFuture")) + "</td><td>—</td><td>—</td><td><strong>✅</strong></td></tr>" +
+      "      <tr><td>" + escHtml(t("pricingViz.rowTrial")) + "</td><td>—</td><td>✅</td><td><strong>✅</strong></td></tr>" +
+      "    </tbody>" +
+      "  </table>" +
+      "</div>" +
+      '<div class="decision-card">' +
+      '  <strong style="font-size:1.05rem;">' + escHtml(t("pricingViz.calcTitle")) + "</strong>" +
+      '  <div>' +
+      '    <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">' + escHtml(t("pricingViz.qKids")) + "</span>" +
+      '    <div class="calc-toggle-group">' +
+      '      <button type="button" class="calc-pill' + (STATE.calcKids === 1 ? " is-active" : "") + '" data-calc-kids="1">' + escHtml(t("pricingViz.k1")) + "</button>" +
+      '      <button type="button" class="calc-pill' + (STATE.calcKids === 2 ? " is-active" : "") + '" data-calc-kids="2">' + escHtml(t("pricingViz.k2")) + "</button>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div>' +
+      '    <span style="font-size:0.8rem; font-weight:800; color:var(--text-muted); display:block; margin-bottom:6px;">' + escHtml(t("pricingViz.qApps")) + "</span>" +
+      '    <div class="calc-toggle-group">' +
+      '      <button type="button" class="calc-pill' + (STATE.calcApps === "one" ? " is-active" : "") + '" data-calc-apps="one">' + escHtml(t("pricingViz.a1")) + "</button>" +
+      '      <button type="button" class="calc-pill' + (STATE.calcApps === "all" ? " is-active" : "") + '" data-calc-apps="all">' + escHtml(t("pricingViz.aAll")) + "</button>" +
+      "    </div>" +
+      "  </div>" +
+      '  <div id="calc-result-box" class="calc-result-box">' +
+      '    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">' +
+      '      <strong style="font-size:1.06rem; color:var(--indigo);">✨ ' + escHtml(recPlanName) + "</strong>" +
+      '      <span class="status-pill status-pill--live">' + escHtml(recPrice) + "</span>" +
+      "    </div>" +
+      '    <p style="font-size:0.84rem; color:#334155; font-weight:700; line-height:1.5;">' + escHtml(recReason) + "</p>" +
+      "  </div>" +
+      "</div>";
+  }
+
   function renderRoadmapGuide() {
     var grid = document.getElementById("roadmap-matrix-grid");
     if (!grid || !DATA.roadmapDomains) return;
@@ -1220,6 +1377,7 @@
           '    <span class="domain-petal-dot" aria-hidden="true"></span>' +
           "    <span>" + escHtml(L(domain.title)) + "</span>" +
           "  </div>" +
+          '  <div class="domain-thumb-wrap"><img src="' + escHtml(domain.thumb) + '" alt="' + escHtml(L(domain.title)) + ' Visual" class="domain-thumb-img"></div>' +
           appsHtml +
           "</div>"
         );
@@ -1415,8 +1573,36 @@
       btn.addEventListener("click", function () {
         STATE.currency = btn.getAttribute("data-currency");
         renderPricing();
+        renderPricingDecisionHub();
       });
     });
+
+    var radarWrap = document.getElementById("talent-radar-wrap");
+    if (radarWrap) {
+      radarWrap.addEventListener("click", function (e) {
+        var node = e.target.closest("[data-radar-select]");
+        if (!node) return;
+        STATE.activeRadarDomain = node.getAttribute("data-radar-select");
+        renderTalentRadar();
+      });
+    }
+
+    var decisionHub = document.getElementById("pricing-decision-hub");
+    if (decisionHub) {
+      decisionHub.addEventListener("click", function (e) {
+        var kBtn = e.target.closest("[data-calc-kids]");
+        if (kBtn) {
+          STATE.calcKids = Number(kBtn.getAttribute("data-calc-kids"));
+          renderPricingDecisionHub();
+          return;
+        }
+        var aBtn = e.target.closest("[data-calc-apps]");
+        if (aBtn) {
+          STATE.calcApps = aBtn.getAttribute("data-calc-apps");
+          renderPricingDecisionHub();
+        }
+      });
+    }
   }
 
   /* =========================================================
@@ -1643,6 +1829,8 @@
       renderFutureUniverse();
       renderSafetyShield();
       renderPricing();
+      renderPricingDecisionHub();
+      renderTalentRadar();
       renderRoadmapGuide();
       renderBrandPortal();
       renderCarousel("kaispeak");
