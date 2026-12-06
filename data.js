@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.3.0",
+      version: "v2.4.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -32,6 +32,8 @@
         "badges.actualAudio": "實際原聲",
         "badges.simulated": "模擬生成",
         "badges.familySim": "模擬生成｜親子使用情境示意",
+        "badges.drawStudioSim": "模擬生成｜裝置使用情境示意",
+        "badges.pianoSensingSim": "模擬生成｜親子彈琴即時感應示意",
         "badges.previewOnly": "示意畫面｜實際畫面以最終開發完成為準",
         "badges.previewPiano": "示意畫面｜全新介面開發中・實際畫面以最終開發完成為準",
 
@@ -170,7 +172,12 @@
         "gate.error": "答案不正確，請重新計算後再試一次。",
         "gate.unlockedMsg": "家長安全門禁已通過！已解鎖操作：",
 
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.3 · Apple Kids Category (Guideline 1.3)",
+        "roadmap.eyebrow": "FIVE-PETAL UNIVERSE MAP",
+        "roadmap.title": "KaiQuest 全系列探索總表與能力導引",
+        "roadmap.subtitle": "對應品牌五瓣天分花星，一眼看懂每款 App 培養的孩子核心能力，點擊即可直達介紹。",
+        "roadmap.fpBanner": "🌟 一個 Family Pass 全家桶，現有與未來全系列上線皆自動免費解鎖",
+        "roadmap.fpBtn": "查看 Family Pass ↗",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.4 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -194,6 +201,8 @@
         "badges.actualAudio": "Actual App Audio",
         "badges.simulated": "Concept Preview",
         "badges.familySim": "Simulated · Family Play Scene",
+        "badges.drawStudioSim": "Simulated · iPad Studio Scene",
+        "badges.pianoSensingSim": "Simulated · Real-Time Piano Play Scene",
         "badges.previewOnly": "Preview Only · Final UI subject to release",
         "badges.previewPiano": "Preview Only · New UI in dev · Final UI subject to release",
 
@@ -332,7 +341,12 @@
         "gate.error": "Incorrect answer. Please try again.",
         "gate.unlockedMsg": "Parental Gate verified! Unlocked action:",
 
-        "footer.rights": "KaiQuest Universe · Official Website v2.3 · Apple Kids Category (Guideline 1.3)",
+        "roadmap.eyebrow": "FIVE-PETAL UNIVERSE MAP",
+        "roadmap.title": "KaiQuest Universe Capability & Roadmap Guide",
+        "roadmap.subtitle": "Mapped to our 5 Fixed Talent Domains — see the core skill each app builds and tap any app to jump straight in.",
+        "roadmap.fpBanner": "🌟 One Family Pass unlocks every current & upcoming KaiQuest app automatically.",
+        "roadmap.fpBtn": "View Family Pass ↗",
+        "footer.rights": "KaiQuest Universe · Official Website v2.4 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -531,6 +545,196 @@
           "zh-Hant-TW": "💿 Kai 宇宙唱片機：40 首黑膠 CD 純音樂欣賞廳，不開鏡頭也能聽",
           "en-US": "💿 Kai Cosmic Turntable: 40-Song Vinyl CD Pure Listening Mode"
         }
+      }
+    ],
+
+    kaidrawSlides: [
+      {
+        id: "dr-1",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "🎨 畫具與畫風工坊：水彩、蠟筆、雙頭馬克筆 12 色擬真切換",
+          "en-US": "🎨 Brush & Medium Studio: Realistic Watercolor, Crayon & 12-Color Markers"
+        }
+      },
+      {
+        id: "dr-2",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "📸 相片智慧轉畫風與黑白描摹草稿實驗室（16 大啟蒙主題）",
+          "en-US": "📸 Photo-to-Lineart & Color Reference Lab (16 Starter Themes)"
+        }
+      },
+      {
+        id: "dr-3",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "⊞ 3×3 九宮格構圖輔助線 × 智慧壓感與多圖層擬真筆觸",
+          "en-US": "⊞ 3×3 Composition Grid × Smart Pressure & Multi-Layer Brushstrokes"
+        }
+      },
+      {
+        id: "dr-4",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "✨ AI 魔法畫室：保留童趣筆觸優化光影，一鍵讓畫作變 2 秒動畫",
+          "en-US": "✨ AI Magic Studio: Preserve Kids' Strokes, Enhance Lighting & 2s Animation"
+        }
+      },
+      {
+        id: "dr-5",
+        badgeType: "sim",
+        badgeKey: "badges.drawStudioSim",
+        caption: {
+          "zh-Hant-TW": "🏡 陽光書桌 iPad 創作情境：拿起觸控筆隨時展開藝術啟蒙",
+          "en-US": "🏡 Sunlit Desk iPad Studio: Pick Up Apple Pencil & Create Anytime"
+        }
+      }
+    ],
+
+    kaipianoSlides: [
+      {
+        id: "pi-1",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "🗺️ 闖關地圖（躍升節奏島）：Do 到高音 Do 與恐龍、海豚夥伴冒險",
+          "en-US": "🗺️ Quest Adventure Map: Do-to-High-Do Stepping Stones & Animal Friends"
+        }
+      },
+      {
+        id: "pi-2",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "⚡ 遊戲模式（節奏捕捉）：支援真鋼琴麥克風、MIDI 與觸控敲擊",
+          "en-US": "⚡ Rhythm Catch Game Mode: Real Piano Mic, USB/BT MIDI & Touch Input"
+        }
+      },
+      {
+        id: "pi-3",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "🌈 練習與即時感應模式：C 大調發光音階階梯與 -50¢~+50¢ 即時調音感應",
+          "en-US": "🌈 Practice & Real-Time Pitch Sensing: Live Illuminated Scale & Concert Keys"
+        }
+      },
+      {
+        id: "pi-4",
+        badgeType: "preview",
+        badgeKey: "badges.previewOnly",
+        caption: {
+          "zh-Hant-TW": "🎼 教學挑戰模式（魔法樂理劇場）：互動大譜表 × 中央 C 彩虹橋",
+          "en-US": "🎼 Guided Music Theory Theater: Interactive Grand Staff & Middle-C Bridge"
+        }
+      },
+      {
+        id: "pi-5",
+        badgeType: "sim",
+        badgeKey: "badges.pianoSensingSim",
+        caption: {
+          "zh-Hant-TW": "🏡 親子彈琴即時感應情境：把 iPad 放上琴譜架，邊彈真鋼琴邊即時辨音",
+          "en-US": "🏡 Real-Time Family Piano Session: Place iPad on Music Stand & Play Live"
+        }
+      }
+    ],
+
+    roadmapDomains: [
+      {
+        id: "speak-story",
+        color: "#4F46E5",
+        title: { "zh-Hant-TW": "語言與故事", "en-US": "Speak & Story" },
+        apps: [
+          {
+            name: "KaiSpeak",
+            statusType: "live",
+            status: { "zh-Hant-TW": "已推出", "en-US": "Live" },
+            age: { "zh-Hant-TW": "5–10 歲", "en-US": "Ages 5–10" },
+            ability: { "zh-Hant-TW": "生活口說表達 × AI 發音自信", "en-US": "Daily English speaking & AI pronunciation confidence" },
+            href: "#kaispeak"
+          },
+          {
+            name: "KaiStory",
+            statusType: "planned",
+            status: { "zh-Hant-TW": "未來計畫", "en-US": "Planned" },
+            age: { "zh-Hant-TW": "3–8 歲", "en-US": "Ages 3–8" },
+            ability: { "zh-Hant-TW": "親子共讀想像力 × 品格故事力", "en-US": "Bedtime imagination & character storytelling" },
+            href: "#upcoming"
+          }
+        ]
+      },
+      {
+        id: "move-dance",
+        color: "#EC4899",
+        title: { "zh-Hant-TW": "體能與律動", "en-US": "Move & Dance" },
+        apps: [
+          {
+            name: "KaiDance",
+            statusType: "live",
+            status: { "zh-Hant-TW": "已推出", "en-US": "Live" },
+            age: { "zh-Hant-TW": "4–6 歲", "en-US": "Ages 4–6" },
+            ability: { "zh-Hant-TW": "大肌肉協調 × 英語品格律動感", "en-US": "Gross-motor coordination & rhythmic character songs" },
+            href: "#kaidance"
+          }
+        ]
+      },
+      {
+        id: "art-draw",
+        color: "#FF6B4A",
+        title: { "zh-Hant-TW": "藝術與創造", "en-US": "Art & Draw" },
+        apps: [
+          {
+            name: "KaiDraw",
+            statusType: "next",
+            status: { "zh-Hant-TW": "即將登場", "en-US": "Coming Next" },
+            age: { "zh-Hant-TW": "4–9 歲", "en-US": "Ages 4–9" },
+            ability: { "zh-Hant-TW": "觀察構圖美感 × 物理混色與 AI 創作力", "en-US": "Visual composition, realistic color mixing & AI art" },
+            href: "#kaidraw-card"
+          }
+        ]
+      },
+      {
+        id: "music-piano",
+        color: "#10B981",
+        title: { "zh-Hant-TW": "音樂與旋律", "en-US": "Music & Piano" },
+        apps: [
+          {
+            name: "KaiPiano",
+            statusType: "next",
+            status: { "zh-Hant-TW": "即將登場", "en-US": "Coming Next" },
+            age: { "zh-Hant-TW": "4–7 歲", "en-US": "Ages 4–7" },
+            ability: { "zh-Hant-TW": "真實聽音辨譜 × 雙手節奏與樂理力", "en-US": "Real-time pitch sensing, rhythm & music theory" },
+            href: "#kaipiano-card"
+          },
+          {
+            name: "KaiMusic",
+            statusType: "planned",
+            status: { "zh-Hant-TW": "未來計畫", "en-US": "Planned" },
+            age: { "zh-Hant-TW": "3–7 歲", "en-US": "Ages 3–7" },
+            ability: { "zh-Hant-TW": "雙語韻律磨耳朵 × 日常儀式音樂力", "en-US": "Bilingual ear-training & daily routine songs" },
+            href: "#upcoming"
+          }
+        ]
+      },
+      {
+        id: "wonder-why",
+        color: "#F59E0B",
+        title: { "zh-Hant-TW": "好奇與探索", "en-US": "Wonder & Why" },
+        apps: [
+          {
+            name: "KaiWhy",
+            statusType: "planned",
+            status: { "zh-Hant-TW": "未來計畫", "en-US": "Planned" },
+            age: { "zh-Hant-TW": "4–8 歲", "en-US": "Ages 4–8" },
+            ability: { "zh-Hant-TW": "十萬個為什麼好奇心 × 雙語科普思辨", "en-US": "Voice-first curiosity & bilingual science thinking" },
+            href: "#upcoming"
+          }
+        ]
       }
     ],
 

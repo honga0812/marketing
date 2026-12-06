@@ -49,8 +49,8 @@
     danceTab: "ar",
     activeSquadId: "kai",
     activePortalId: "speak-story",
-    carousel: { kaispeak: 0, kaidance: 0 },
-    carouselPaused: { kaispeak: false, kaidance: false },
+    carousel: { kaispeak: 0, kaidance: 0, kaidraw: 0, kaipiano: 0 },
+    carouselPaused: { kaispeak: false, kaidance: false, kaidraw: false, kaipiano: false },
     arSplitPct: 42,
     gate: {
       a: 14,
@@ -1189,8 +1189,52 @@
     });
   }
 
+  function renderRoadmapGuide() {
+    var grid = document.getElementById("roadmap-matrix-grid");
+    if (!grid || !DATA.roadmapDomains) return;
+    grid.innerHTML = DATA.roadmapDomains
+      .map(function (domain) {
+        var appsHtml = domain.apps
+          .map(function (app) {
+            var pillCls =
+              app.statusType === "live"
+                ? "status-pill status-pill--live"
+                : app.statusType === "next"
+                ? "status-pill status-pill--next"
+                : "status-pill status-pill--planned";
+            return (
+              '<a href="' + escHtml(app.href) + '" class="domain-app-link">' +
+              '  <div class="domain-app-top">' +
+              '    <span class="domain-app-name">' + escHtml(app.name) + "</span>" +
+              '    <span class="' + pillCls + '">' + escHtml(L(app.status)) + "</span>" +
+              "  </div>" +
+              '  <span class="domain-app-age">' + escHtml(L(app.age)) + "</span>" +
+              '  <span class="domain-app-ability">' + escHtml(L(app.ability)) + "</span>" +
+              "</a>"
+            );
+          })
+          .join("");
+        return (
+          '<div class="domain-col-card" style="--domain-color:' + escHtml(domain.color) + ';">' +
+          '  <div class="domain-col-head">' +
+          '    <span class="domain-petal-dot" aria-hidden="true"></span>' +
+          "    <span>" + escHtml(L(domain.title)) + "</span>" +
+          "  </div>" +
+          appsHtml +
+          "</div>"
+        );
+      })
+      .join("");
+  }
+
   function renderCarousel(appKey) {
-    var slidesData = appKey === "kaispeak" ? DATA.kaispeakSlides : DATA.kaidanceSlides;
+    var map = {
+      kaispeak: DATA.kaispeakSlides,
+      kaidance: DATA.kaidanceSlides,
+      kaidraw: DATA.kaidrawSlides,
+      kaipiano: DATA.kaipianoSlides
+    };
+    var slidesData = map[appKey];
     if (!slidesData || !slidesData.length) return;
     var total = slidesData.length;
     var idx = ((STATE.carousel[appKey] || 0) % total + total) % total;
@@ -1207,7 +1251,12 @@
     var meta = slidesData[idx];
     var badgeEl = document.getElementById(appKey + "-slide-badge");
     if (badgeEl && meta) {
-      badgeEl.className = meta.badgeType === "sim" ? "media-badge media-badge--sim" : "media-badge media-badge--actual";
+      badgeEl.className =
+        meta.badgeType === "sim"
+          ? "media-badge media-badge--sim"
+          : meta.badgeType === "preview"
+          ? "media-badge media-badge--preview"
+          : "media-badge media-badge--actual";
       badgeEl.setAttribute("data-badge-type", meta.badgeType);
       badgeEl.textContent = t(meta.badgeKey);
     }
@@ -1243,7 +1292,7 @@
   }
 
   function initCarousels() {
-    ["kaispeak", "kaidance"].forEach(function (appKey) {
+    ["kaispeak", "kaidance", "kaidraw", "kaipiano"].forEach(function (appKey) {
       var shell = document.getElementById(appKey + "-carousel");
       if (!shell) return;
 
@@ -1594,9 +1643,12 @@
       renderFutureUniverse();
       renderSafetyShield();
       renderPricing();
+      renderRoadmapGuide();
       renderBrandPortal();
       renderCarousel("kaispeak");
       renderCarousel("kaidance");
+      renderCarousel("kaidraw");
+      renderCarousel("kaipiano");
     } else if (pageType === "redeem") {
       renderRedeemStatic();
       if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
