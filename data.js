@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.5.0",
+      version: "v2.6.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -16,6 +16,7 @@
         "pageTitle.home": "KaiQuest 奇妙星宇宙 — KaiSpeak × KaiDance 兒童 AI 學習與律動 App 官網",
         "pageTitle.redeem": "KaiQuest 優惠碼兌換中心 — /redeem",
         "pageTitle.posters": "KaiQuest Wave 1 官方視覺海報展 — KaiSpeak × KaiDance",
+        "pageTitle.tutorials": "KaiQuest 操作教學中心 — KaiDance × KaiSpeak 實機導覽短片",
         "brand.name": "KaiQuest 奇妙星宇宙",
         "brand.masterSlogan": "跟孩子一起，用 AI 探索全世界",
         "brand.valueSubhead": "孩子一眼愛玩，家長一秒放心",
@@ -23,6 +24,7 @@
         "nav.apps": "Wave 1 雙星",
         "nav.universe": "即將登場",
         "nav.pricing": "Family Pass",
+        "nav.tutorials": "操作教學",
         "nav.posters": "官方海報",
         "nav.redeem": "優惠碼兌換",
         "nav.download": "免費下載",
@@ -198,7 +200,36 @@
         "pricingViz.rowKids": "孩子獨立檔案",
         "pricingViz.rowFuture": "未來新 App 免費解鎖",
         "pricingViz.rowTrial": "7 天免費試用",
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.5 · Apple Kids Category (Guideline 1.3)",
+        "tutStrip.speakTitle": "▶ 觀看 KaiSpeak 操作教學短片（9 支 9:16 實機導覽）",
+        "tutStrip.speakAll": "查看全部 9 支教學 →",
+        "tutStrip.speakP1": "▶ 學員打卡",
+        "tutStrip.speakP2": "▶ AI 情境→動態字庫",
+        "tutStrip.speakP3": "▶ 5 大冒險島",
+        "tutStrip.speakP4": "▶ 榮譽殿堂",
+        "tutStrip.danceTitle": "▶ 觀看 KaiDance 操作教學短片（4 支 16:9 實機導覽）",
+        "tutStrip.danceAll": "查看全部 4 支教學 →",
+        "tutStrip.danceP1": "▶ 4 大星球",
+        "tutStrip.danceP2": "▶ ⚡ 挑戰模式",
+        "tutStrip.danceP3": "▶ 5 人戰隊＋排行榜",
+        "tutStrip.danceP4": "▶ 黑膠雙語歌詞",
+        "tutorials.eyebrow": "INTERACTIVE STEP-BY-STEP GUIDES",
+        "tutorials.title": "KaiQuest 操作教學中心",
+        "tutorials.subtitle": "13 支實機操作教學短片，完整帶你與孩子上手 KaiDance（16:9 橫式 4 支）與 KaiSpeak（9:16 直式 9 支）。",
+        "tutorials.filterAll": "全部教學 (13)",
+        "tutorials.filterDance": "🕺 KaiDance 16:9 (4)",
+        "tutorials.filterSpeak": "🎙️ KaiSpeak 9:16 (9)",
+        "tutorials.subAll": "全部 KaiSpeak (9)",
+        "tutorials.subCore": "核心與 AI 動態字庫 (3)",
+        "tutorials.subIslands": "五大冒險島 (5)",
+        "tutorials.subHonor": "榮譽殿堂 (1)",
+        "tutorials.danceHeading": "🕺 KaiDance 奇妙星律動（4 支 16:9 橫式導覽）",
+        "tutorials.speakCoreHeading": "🎙️ KaiSpeak 核心成長閉環：打卡 × AI 情境 × 動態成長字庫 (3)",
+        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 五大互動英語冒險島 (5)",
+        "tutorials.speakHonorHeading": "🏆 KaiSpeak 榮譽殿堂與獎盃收集 (1)",
+        "tutorials.stepsTitle": "本支影片操作重點",
+        "tutorials.prevEp": "← 上一支教學",
+        "tutorials.nextEp": "下一支教學 →",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.6 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -206,6 +237,7 @@
         "pageTitle.home": "KaiQuest Universe — KaiSpeak × KaiDance Kids AI Learning & Dance Apps",
         "pageTitle.redeem": "KaiQuest /redeem — Offer Code Redemption",
         "pageTitle.posters": "KaiQuest Wave 1 Official Poster Gallery — KaiSpeak × KaiDance",
+        "pageTitle.tutorials": "KaiQuest Video Tutorials — KaiDance × KaiSpeak Step-by-Step Guides",
         "brand.name": "KaiQuest Universe",
         "brand.masterSlogan": "Explore the World Together with AI Magic",
         "brand.valueSubhead": "Kid-Obsessed Play. Parent-Approved Safety.",
@@ -213,6 +245,7 @@
         "nav.apps": "Wave 1 Apps",
         "nav.universe": "Coming Next",
         "nav.pricing": "Family Pass",
+        "nav.tutorials": "Tutorials",
         "nav.posters": "Posters",
         "nav.redeem": "Redeem Code",
         "nav.download": "Download Free",
@@ -388,7 +421,36 @@
         "pricingViz.rowKids": "Child Profiles",
         "pricingViz.rowFuture": "Future Apps Free",
         "pricingViz.rowTrial": "7-Day Free Trial",
-        "footer.rights": "KaiQuest Universe · Official Website v2.5 · Apple Kids Category (Guideline 1.3)",
+        "tutStrip.speakTitle": "▶ Watch KaiSpeak Video Tutorials (9 Portrait 9:16 Guides)",
+        "tutStrip.speakAll": "View all 9 tutorials →",
+        "tutStrip.speakP1": "▶ Profile & Check-in",
+        "tutStrip.speakP2": "▶ AI Scenario → Living DB",
+        "tutStrip.speakP3": "▶ 5 Quest Islands",
+        "tutStrip.speakP4": "▶ Hall of Honor",
+        "tutStrip.danceTitle": "▶ Watch KaiDance Video Tutorials (4 Widescreen 16:9 Guides)",
+        "tutStrip.danceAll": "View all 4 tutorials →",
+        "tutStrip.danceP1": "▶ 4 Planets",
+        "tutStrip.danceP2": "▶ ⚡ Challenge Mode",
+        "tutStrip.danceP3": "▶ 5-Kid Squad & Rank",
+        "tutStrip.danceP4": "▶ Vinyl Bilingual Lyrics",
+        "tutorials.eyebrow": "INTERACTIVE STEP-BY-STEP GUIDES",
+        "tutorials.title": "KaiQuest Video Tutorial Center",
+        "tutorials.subtitle": "13 real-UI walkthrough clips helping families master KaiDance (4 landscape 16:9 guides) and KaiSpeak (9 portrait 9:16 guides).",
+        "tutorials.filterAll": "All Guides (13)",
+        "tutorials.filterDance": "🕺 KaiDance 16:9 (4)",
+        "tutorials.filterSpeak": "🎙️ KaiSpeak 9:16 (9)",
+        "tutorials.subAll": "All KaiSpeak (9)",
+        "tutorials.subCore": "Core & Living AI DB (3)",
+        "tutorials.subIslands": "5 Quest Islands (5)",
+        "tutorials.subHonor": "Hall of Honor (1)",
+        "tutorials.danceHeading": "🕺 KaiDance Guides (4 Landscape 16:9 Walkthroughs)",
+        "tutorials.speakCoreHeading": "🎙️ KaiSpeak Core Growth Loop: Check-in × AI Scenarios × Living DB (3)",
+        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 5 Interactive English Quest Islands (5)",
+        "tutorials.speakHonorHeading": "🏆 KaiSpeak Hall of Honor & Trophy Animations (1)",
+        "tutorials.stepsTitle": "Step-by-Step Highlights",
+        "tutorials.prevEp": "← Previous Guide",
+        "tutorials.nextEp": "Next Guide →",
+        "footer.rights": "KaiQuest Universe · Official Website v2.6 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -683,6 +745,230 @@
           "zh-Hant-TW": "🏡 親子彈琴即時感應情境：把 iPad 放上琴譜架，邊彈真鋼琴邊即時辨音",
           "en-US": "🏡 Real-Time Family Piano Session: Place iPad on Music Stand & Play Live"
         }
+      }
+    ],
+
+    TUTORIAL_VIDEOS: [
+      {
+        id: "kd-01",
+        app: "kaidance",
+        category: "dance",
+        aspect: "16:9",
+        video: "./assets/tutorials/kd-01.mp4",
+        poster: "./assets/tutorials/kd-01.jpg",
+        duration: "0:16",
+        badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
+        title: { "zh-Hant-TW": "探索 4 大主題星球開跳", "en-US": "Explore 4 Themed Planets & Dance" },
+        subtitle: { "zh-Hant-TW": "滑動切換晨光、派對、櫻花、日落 4 大星球，挑選舞曲即刻開跳。", "en-US": "Swipe across 4 themed planets, pick a song card, and enter the dance stage." },
+        steps: [
+          { "zh-Hant-TW": "左右切換 4 大主題 3D 星球（40 首原創品格舞曲）", "en-US": "Browse 4 themed 3D planets (40 original songs)" },
+          { "zh-Hant-TW": "點選任一關卡歌曲卡片檢視舞步與主題", "en-US": "Tap any song card to preview its routine & theme" },
+          { "zh-Hant-TW": "進入主舞台跟著 Kai 戰隊 120 BPM 快樂律動", "en-US": "Enter the stage and dance along with Kai Squad" }
+        ]
+      },
+      {
+        id: "kd-02",
+        app: "kaidance",
+        category: "dance",
+        aspect: "16:9",
+        video: "./assets/tutorials/kd-02.mp4",
+        poster: "./assets/tutorials/kd-02.jpg",
+        duration: "0:16",
+        badge: { "zh-Hant-TW": "操作示意｜實機將啟用鏡頭偵測", "en-US": "Demo · Live Camera AR on Device" },
+        title: { "zh-Hant-TW": "開啟 ⚡ 挑戰模式彩條互動", "en-US": "Challenge Mode: Camera × Falling Color Bars" },
+        subtitle: { "zh-Hant-TW": "一鍵切換 ⚡ 挑戰模式，化身 AR 發光火柴人頭手腳接彩線爆星得分。", "en-US": "Switch to ⚡ Challenge Mode to hit 6-lane neon bars as a glowing AR stickman." },
+        steps: [
+          { "zh-Hant-TW": "從引導模式一鍵切換至「⚡ 挑戰模式」", "en-US": "Toggle from Guide Mode to ⚡ Challenge Mode" },
+          { "zh-Hant-TW": "裝置端骨骼偵測化身發光火柴人，不上傳任何影像", "en-US": "On-device pose sensing turns kids into glowing AR stickmen" },
+          { "zh-Hant-TW": "頭、手、腳觸碰 6 軌掉落彩條累積連擊爆星得分", "en-US": "Hit 6-lane falling neon bars with head, hands & feet for combos" }
+        ]
+      },
+      {
+        id: "kd-03",
+        app: "kaidance",
+        category: "dance",
+        aspect: "16:9",
+        video: "./assets/tutorials/kd-03.mp4",
+        poster: "./assets/tutorials/kd-03.jpg",
+        duration: "0:16",
+        badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
+        title: { "zh-Hant-TW": "5 人戰隊單獨練舞＋排行榜成就", "en-US": "5-Kid Squad Solo + Leaderboard & Achievements" },
+        subtitle: { "zh-Hant-TW": "挑選喜愛的小隊長單獨練舞，累積 9 位數總分挑戰排行榜與勳章。", "en-US": "Pick your favorite squad leader for solo tracks and climb the global leaderboard." },
+        steps: [
+          { "zh-Hant-TW": "從 Kai / Jessie / Tim / Mina / MiMi 挑選專屬領舞小隊長", "en-US": "Choose Kai, Jessie, Tim, Mina, or MiMi as solo coach" },
+          { "zh-Hant-TW": "完成獨舞關卡累積 9 位數宇宙總分", "en-US": "Complete solo routines to rack up 9-digit cumulative points" },
+          { "zh-Hant-TW": "查看全球 20 強排行榜並解鎖品格律動成就徽章", "en-US": "Check the top-20 leaderboard & unlock achievement badges" }
+        ]
+      },
+      {
+        id: "kd-04",
+        app: "kaidance",
+        category: "dance",
+        aspect: "16:9",
+        video: "./assets/tutorials/kd-04.mp4",
+        poster: "./assets/tutorials/kd-04.jpg",
+        duration: "0:16",
+        badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
+        title: { "zh-Hant-TW": "4 張專輯黑膠純聽＋雙語品格歌詞", "en-US": "4-Album Vinyl Listening + Bilingual Lyrics" },
+        subtitle: { "zh-Hant-TW": "不開鏡頭也能開黑膠唱片機，40 首原創英文品格歌同步中英歌詞。", "en-US": "Open standalone Vinyl Turntable Mode to stream 40 songs with synced bilingual lyrics." },
+        steps: [
+          { "zh-Hant-TW": "點開「Kai 宇宙唱片機」進入無鏡頭黑膠純聽廳", "en-US": "Launch Kai Cosmic Turntable for screen-light audio play" },
+          { "zh-Hant-TW": "自由切換 4 張主題專輯共 40 首原創英文舞曲", "en-US": "Switch seamlessly across 4 albums & 40 original tracks" },
+          { "zh-Hant-TW": "同步顯示繁中／英文雙語品格歌詞，車上睡前都能磨耳朵", "en-US": "Follow synced bilingual character lyrics anywhere" }
+        ]
+      },
+      {
+        id: "ks-01",
+        app: "kaispeak",
+        category: "core",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-01.mp4",
+        poster: "./assets/tutorials/ks-01.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "KaiSpeak · 核心閉環", "en-US": "KaiSpeak · Core Loop" },
+        title: { "zh-Hant-TW": "新增學員檔案＋每日打卡", "en-US": "Add Child Profile & Daily Check-in" },
+        subtitle: { "zh-Hant-TW": "支援多寶獨立學員檔案，每天 5 分鐘輕鬆完成任務打卡拿連勝獎勵。", "en-US": "Create multi-child profiles and complete 5-minute daily quests for streak rewards." },
+        steps: [
+          { "zh-Hant-TW": "建立或切換孩子獨立檔案（最多支援 5 位孩童）", "en-US": "Create or switch child profiles (up to 5 kids)" },
+          { "zh-Hant-TW": "點選「今日任務」跟讀 10 個動態精選詞句", "en-US": "Start Today's Quest with 10 adaptive words & phrases" },
+          { "zh-Hant-TW": "完成打卡點亮連勝天數並領取能量獎勵", "en-US": "Finish check-in to extend streaks & earn energy points" }
+        ]
+      },
+      {
+        id: "ks-02",
+        app: "kaispeak",
+        category: "core",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-02.mp4",
+        poster: "./assets/tutorials/ks-02.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "KaiSpeak · 核心閉環", "en-US": "KaiSpeak · Core Loop" },
+        title: { "zh-Hant-TW": "AI 情境對話生成＋數據分析", "en-US": "AI Scenario Dialogue & Learning Analytics" },
+        subtitle: { "zh-Hant-TW": "輸入生活話題秒生全家英文對話，即時發音評分並回饋學習分析。", "en-US": "Type any daily topic to generate family English dialogues with instant pronunciation analytics." },
+        steps: [
+          { "zh-Hant-TW": "輸入今天發生的生活話題（如逛超市、去動物園）", "en-US": "Enter any real-life topic (e.g., supermarket or zoo)" },
+          { "zh-Hant-TW": "AI 秒生 Mom / Dad / 爺奶 / Kai 角色實境對話", "en-US": "AI generates Mom / Dad / Grandparents / Kai dialogues" },
+          { "zh-Hant-TW": "即時發音評測打分，自動產出強弱項分析與複習建議", "en-US": "Real-time speech scoring feeds into adaptive learning analytics" }
+        ]
+      },
+      {
+        id: "ks-03",
+        app: "kaispeak",
+        category: "core",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-03.mp4",
+        poster: "./assets/tutorials/ks-03.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "KaiSpeak · 動態成長字庫", "en-US": "KaiSpeak · Living Curriculum" },
+        title: { "zh-Hant-TW": "AI 情境自動長進自由練習／字卡資料庫", "en-US": "AI Scenarios Grow Your Living Flashcard DB" },
+        subtitle: { "zh-Hant-TW": "孩子在 AI 對話學到的每個新詞句，都會自動沉澱進專屬字卡庫持續長大！", "en-US": "Words from AI voice scenarios flow straight into your child's ever-growing flashcard library." },
+        steps: [
+          { "zh-Hant-TW": "每次 AI 語音情境聊完，系統自動萃取重點生活詞句", "en-US": "Key words & phrases are extracted after each AI chat" },
+          { "zh-Hant-TW": "新字卡自動匯入「自由練習／個人字卡資料庫」", "en-US": "New cards flow directly into Free Practice & Flashcard DB" },
+          { "zh-Hant-TW": "告別死板靜態題庫，打造越用越懂孩子的活教材", "en-US": "A living, growing curriculum tailored to your child's life" }
+        ]
+      },
+      {
+        id: "ks-04",
+        app: "kaispeak",
+        category: "islands",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-04.mp4",
+        poster: "./assets/tutorials/ks-04.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "冒險島 ① · 免費開放", "en-US": "Island 1 · Free Included" },
+        title: { "zh-Hant-TW": "冒險島 ① 隕石語音擊墜島", "en-US": "Island 1: Meteor Voice Strike" },
+        subtitle: { "zh-Hant-TW": "大聲唸出目標英文單字發射能量光束，精準擊碎來襲隕石！", "en-US": "Speak target English words clearly to fire energy beams and blast incoming meteors." },
+        steps: [
+          { "zh-Hant-TW": "登陸第一島「隕石語音擊墜島」查看目標單字", "en-US": "Land on Island 1 and spot incoming word meteors" },
+          { "zh-Hant-TW": "對麥克風大聲唸出單字，即時觸發雷射光束", "en-US": "Speak into the mic to trigger voice-powered energy beams" },
+          { "zh-Hant-TW": "精準發音擊墜隕石，累積高分點亮島嶼星星", "en-US": "Blast meteors with accurate pronunciation to win stars" }
+        ]
+      },
+      {
+        id: "ks-05",
+        app: "kaispeak",
+        category: "islands",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-05.mp4",
+        poster: "./assets/tutorials/ks-05.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "冒險島 ② · 台北 101", "en-US": "Island 2 · Taipei 101" },
+        title: { "zh-Hant-TW": "冒險島 ② 摩天大樓建造島", "en-US": "Island 2: Skyscraper Builder 101" },
+        subtitle: { "zh-Hant-TW": "唸對一句就疊高一層樓，用流利英文一步步蓋出夢幻台北 101！", "en-US": "Each accurate sentence stacks a new floor as kids build Taipei 101 to the sky." },
+        steps: [
+          { "zh-Hant-TW": "進入第二島「摩天大樓建造島」挑戰主題例句", "en-US": "Enter Island 2 and take on themed sentence prompts" },
+          { "zh-Hant-TW": "發音達標立即吊掛並穩穩疊上一層大樓", "en-US": "Accurate pronunciation cranes and stacks the next floor" },
+          { "zh-Hant-TW": "連續通關點亮整座台北 101 摩天塔煙火", "en-US": "Complete the tower to light up Taipei 101 fireworks" }
+        ]
+      },
+      {
+        id: "ks-06",
+        app: "kaispeak",
+        category: "islands",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-06.mp4",
+        poster: "./assets/tutorials/ks-06.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "冒險島 ③ · 連擊 Boss", "en-US": "Island 3 · Boss Combo" },
+        title: { "zh-Hant-TW": "冒險島 ③ 巨獸語音連擊島", "en-US": "Island 3: Monster Voice Combo" },
+        subtitle: { "zh-Hant-TW": "快速連續開口集氣 Combo，擊破綠角幼龍 Boss 護盾！", "en-US": "Chain rapid voice combos to shatter the green-horned dragon boss shield." },
+        steps: [
+          { "zh-Hant-TW": "挑戰第三島綠角幼龍 Boss，觀察護盾詞組", "en-US": "Face the green-horned dragon boss on Island 3" },
+          { "zh-Hant-TW": "快速連唸觸發 3x / 5x 語音連擊特效", "en-US": "Speak fluently to build 3x / 5x voice combo streaks" },
+          { "zh-Hant-TW": "擊碎護盾贏得巨獸馴服徽章與寶箱", "en-US": "Break the shield to claim boss badges & treasure" }
+        ]
+      },
+      {
+        id: "ks-07",
+        app: "kaispeak",
+        category: "islands",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-07.mp4",
+        poster: "./assets/tutorials/ks-07.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "冒險島 ④ · 聽力迷宮", "en-US": "Island 4 · Audio Maze" },
+        title: { "zh-Hant-TW": "冒險島 ④ 糖果聽音尋寶迷宮島", "en-US": "Island 4: Candy Audio Treasure Maze" },
+        subtitle: { "zh-Hant-TW": "仔細聆聽母語音檔線索，選出正確糖果路徑直達終點寶箱！", "en-US": "Listen closely to native audio clues and pick the right candy path to the treasure chest." },
+        steps: [
+          { "zh-Hant-TW": "進入第四島糖果迷宮，聆聽母語線索題目", "en-US": "Enter the Candy Maze and listen to native voice prompts" },
+          { "zh-Hant-TW": "點擊正確對應的糖果路標卡片向前探索", "en-US": "Tap the matching candy path card to advance" },
+          { "zh-Hant-TW": "一路闖關抵達終點打開閃耀糖果大寶箱", "en-US": "Navigate the maze to unlock the grand treasure chest" }
+        ]
+      },
+      {
+        id: "ks-08",
+        app: "kaispeak",
+        category: "islands",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-08.mp4",
+        poster: "./assets/tutorials/ks-08.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "冒險島 ⑤ · AI 口語面試", "en-US": "Island 5 · AI Interview" },
+        title: { "zh-Hant-TW": "冒險島 ⑤ 亞特蘭提斯海底城", "en-US": "Island 5: Atlantis Underwater City" },
+        subtitle: { "zh-Hant-TW": "水晶海豚引導挑戰海皇 AI 口語面試，解鎖五維口語雷達報告。", "en-US": "Follow Crystal Dolphin to the Sea King AI Oral Interview & 5-dimension radar report." },
+        steps: [
+          { "zh-Hant-TW": "由水晶海豚領航潛入亞特蘭提斯珊瑚神殿", "en-US": "Dive into Atlantis Coral Temple with Crystal Dolphin" },
+          { "zh-Hant-TW": "與海皇進行全英文 AI 實戰口語問答面試", "en-US": "Complete the live Sea King AI English oral interview" },
+          { "zh-Hant-TW": "獲得專屬 5 維度口語能力雷達圖與星等認證", "en-US": "Receive a 5-dimension speaking radar chart & stars" }
+        ]
+      },
+      {
+        id: "ks-09",
+        app: "kaispeak",
+        category: "honor",
+        aspect: "9:16",
+        video: "./assets/tutorials/ks-09.mp4",
+        poster: "./assets/tutorials/ks-09.jpg",
+        duration: "0:15",
+        badge: { "zh-Hant-TW": "KaiSpeak · 成就激勵", "en-US": "KaiSpeak · Rewards" },
+        title: { "zh-Hant-TW": "榮譽殿堂獎盃與收集動畫", "en-US": "Hall of Honor: Trophies & Unlock Animations" },
+        subtitle: { "zh-Hant-TW": "珍藏每一座連勝獎盃與寶藏全景，滿滿成就感讓孩子每天主動想開口。", "en-US": "Browse collected trophies & trigger celebratory unlock animations that keep kids motivated." },
+        steps: [
+          { "zh-Hant-TW": "進入「連續守護榮譽殿堂」一覽專屬寶藏牆", "en-US": "Open the Hall of Honor trophy & treasure panorama" },
+          { "zh-Hant-TW": "點選已收集的島嶼獎盃與進化寵物勳章", "en-US": "Inspect unlocked island trophies & pet badges" },
+          { "zh-Hant-TW": "觸發華麗獎盃解鎖慶祝動畫，成就感爆棚", "en-US": "Trigger celebratory trophy unlock animations" }
+        ]
       }
     ],
 

@@ -52,6 +52,9 @@
     activeRadarDomain: "speak-story",
     calcKids: 2,
     calcApps: "all",
+    tutFilterApp: "all",
+    tutFilterSub: "all",
+    activeTutorialId: null,
     carousel: { kaispeak: 0, kaidance: 0, kaidraw: 0, kaipiano: 0 },
     carouselPaused: { kaispeak: false, kaidance: false, kaidraw: false, kaipiano: false },
     arSplitPct: 42,
@@ -1818,6 +1821,211 @@
   /* =========================================================
      6. Global Language Switcher & Bootstrap
      ========================================================= */
+  /* =========================================================
+     6. Tutorials Center & Adaptive 16:9 / 9:16 Video Lightbox (v2.6.0)
+     ========================================================= */
+  function getTutorialList() {
+    return DATA.TUTORIAL_VIDEOS || [];
+  }
+
+  function renderTutorialModalContent(item) {
+    var list = getTutorialList();
+    var idx = list.findIndex(function (x) { return x.id === item.id; });
+    var isPortrait = item.aspect === "9:16";
+    var bodyEl = document.getElementById("tut-modal-body");
+    var stageEl = document.getElementById("tut-video-stage");
+    var videoEl = document.getElementById("tut-modal-video");
+    var badgeEl = document.getElementById("tut-modal-badge");
+    var titleEl = document.getElementById("tut-modal-title");
+    var subEl = document.getElementById("tut-modal-subtitle");
+    var stepsEl = document.getElementById("tut-modal-steps");
+    var counterEl = document.getElementById("tut-modal-counter");
+
+    if (bodyEl) bodyEl.className = isPortrait ? "tut-modal-body--9x16" : "tut-modal-body--16x9";
+    if (stageEl) stageEl.className = isPortrait ? "tut-video-stage tut-video-stage--9x16" : "tut-video-stage tut-video-stage--16x9";
+    if (badgeEl) badgeEl.textContent = L(item.badge);
+    if (titleEl) titleEl.textContent = L(item.title);
+    if (subEl) subEl.textContent = L(item.subtitle);
+    if (counterEl) counterEl.textContent = (idx + 1) + " / " + list.length;
+    if (stepsEl) {
+      stepsEl.innerHTML = (item.steps || [])
+        .map(function (st, i) {
+          return '<li><span class="tut-step-num">' + (i + 1) + "</span><span>" + escHtml(L(st)) + "</span></li>";
+        })
+        .join("");
+    }
+    if (videoEl) {
+      try { videoEl.pause(); } catch (_) {}
+      videoEl.setAttribute("poster", item.poster);
+      if (videoEl.getAttribute("src") !== item.video) {
+        videoEl.setAttribute("src", item.video);
+        videoEl.load();
+      }
+      var p = videoEl.play();
+      if (p && typeof p.catch === "function") p.catch(function () {});
+    }
+  }
+
+  function openTutorialModal(id) {
+    var modal = document.getElementById("tutorial-lightbox-modal");
+    var list = getTutorialList();
+    var item = list.find(function (x) { return x.id === id; }) || list[0];
+    if (!modal || !item) return;
+    stopAllAudio(true);
+    STATE.activeTutorialId = item.id;
+    modal.hidden = false;
+    renderTutorialModalContent(item);
+  }
+
+  function closeTutorialModal() {
+    var modal = document.getElementById("tutorial-lightbox-modal");
+    var videoEl = document.getElementById("tut-modal-video");
+    if (videoEl) {
+      try { videoEl.pause(); } catch (_) {}
+    }
+    if (modal) modal.hidden = true;
+    STATE.activeTutorialId = null;
+  }
+
+  function stepTutorialModal(delta) {
+    var list = getTutorialList();
+    if (!list.length) return;
+    var cur = list.findIndex(function (x) { return x.id === STATE.activeTutorialId; });
+    var nextIdx = ((cur < 0 ? 0 : cur) + delta + list.length) % list.length;
+    STATE.activeTutorialId = list[nextIdx].id;
+    renderTutorialModalContent(list[nextIdx]);
+  }
+
+  function initTutorialLightbox() {
+    var modal = document.getElementById("tutorial-lightbox-modal");
+    if (!modal) return;
+    document.addEventListener("click", function (e) {
+      var trigger = e.target.closest("[data-open-tutorial]");
+      if (trigger) {
+        openTutorialModal(trigger.getAttribute("data-open-tutorial"));
+      }
+    });
+    var closeBtn = document.getElementById("tut-modal-close");
+    var prevBtn = document.getElementById("tut-modal-prev");
+    var nextBtn = document.getElementById("tut-modal-next");
+    if (closeBtn) closeBtn.addEventListener("click", closeTutorialModal);
+    if (prevBtn) prevBtn.addEventListener("click", function () { stepTutorialModal(-1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { stepTutorialModal(1); });
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) closeTutorialModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (modal.hidden) return;
+      if (e.key === "Escape") closeTutorialModal();
+      else if (e.key === "ArrowLeft") stepTutorialModal(-1);
+      else if (e.key === "ArrowRight") stepTutorialModal(1);
+    });
+  }
+
+  function buildTutorialCardHtml(item) {
+    var isPortrait = item.aspect === "9:16";
+    var cardCls = item.app === "kaidance" ? "tutorial-card tutorial-card--dance" : "tutorial-card";
+    var wrapCls = isPortrait ? "tutorial-poster-wrap tutorial-poster-wrap--9x16" : "tutorial-poster-wrap tutorial-poster-wrap--16x9";
+    var stepsHtml = (item.steps || [])
+      .map(function (st, i) { return "<li>" + (i + 1) + ". " + escHtml(L(st)) + "</li>"; })
+      .join("");
+    return (
+      '<button type="button" class="' + cardCls + '" data-open-tutorial="' + escHtml(item.id) + '">' +
+      '  <div class="' + wrapCls + '">' +
+      '    <img src="' + escHtml(item.poster) + '" alt="' + escHtml(L(item.title)) + '" class="tutorial-poster-img" loading="lazy">' +
+      '    <span class="tutorial-aspect-pill">' + escHtml(item.aspect) + "</span>" +
+      '    <span class="tutorial-play-fab" aria-hidden="true">▶</span>' +
+      '    <span class="tutorial-duration-pill">' + escHtml(item.duration) + "</span>" +
+      "  </div>" +
+      '  <div class="tutorial-card-body">' +
+      '    <span class="media-badge" style="align-self:flex-start; background:#F1F5F9; color:#334155;">' + escHtml(L(item.badge)) + "</span>" +
+      '    <strong class="tutorial-card-title">' + escHtml(L(item.title)) + "</strong>" +
+      '    <p class="tutorial-card-sub">' + escHtml(L(item.subtitle)) + "</p>" +
+      '    <ul class="tutorial-steps-mini">' + stepsHtml + "</ul>" +
+      "  </div>" +
+      "</button>"
+    );
+  }
+
+  function renderTutorialsPage() {
+    var root = document.getElementById("tutorials-sections-root");
+    if (!root) return;
+    var list = getTutorialList();
+    var subBar = document.getElementById("tut-sub-filters");
+    if (subBar) subBar.hidden = STATE.tutFilterApp === "kaidance";
+
+    document.querySelectorAll("[data-tut-app]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-tut-app") === STATE.tutFilterApp);
+    });
+    document.querySelectorAll("[data-tut-sub]").forEach(function (b) {
+      b.classList.toggle("is-active", b.getAttribute("data-tut-sub") === STATE.tutFilterSub);
+    });
+
+    var html = "";
+    if (STATE.tutFilterApp === "all" || STATE.tutFilterApp === "kaidance") {
+      var danceItems = list.filter(function (x) { return x.app === "kaidance"; });
+      html +=
+        '<section id="kaidance" class="tutorials-group-block">' +
+        '  <div class="tutorials-group-head">' +
+        '    <h2 style="font-size:1.28rem;">' + escHtml(t("tutorials.danceHeading")) + "</h2>" +
+        '    <span class="media-badge" style="background:#FCE7F3; color:#BE185D;">16:9 Widescreen</span>' +
+        "  </div>" +
+        '  <div class="tutorials-grid--16x9">' + danceItems.map(buildTutorialCardHtml).join("") + "</div>" +
+        "</section>";
+    }
+
+    if (STATE.tutFilterApp === "all" || STATE.tutFilterApp === "kaispeak") {
+      var groups = [
+        { key: "core", heading: t("tutorials.speakCoreHeading") },
+        { key: "islands", heading: t("tutorials.speakIslandsHeading") },
+        { key: "honor", heading: t("tutorials.speakHonorHeading") }
+      ];
+      html += '<section id="kaispeak">';
+      groups.forEach(function (g) {
+        if (STATE.tutFilterSub !== "all" && STATE.tutFilterSub !== g.key) return;
+        var items = list.filter(function (x) { return x.app === "kaispeak" && x.category === g.key; });
+        if (!items.length) return;
+        html +=
+          '<div class="tutorials-group-block">' +
+          '  <div class="tutorials-group-head">' +
+          '    <h2 style="font-size:1.22rem;">' + escHtml(g.heading) + "</h2>" +
+          '    <span class="media-badge" style="background:#EEF2FF; color:#4338CA;">9:16 Portrait</span>' +
+          "  </div>" +
+          '  <div class="tutorials-grid--9x16">' + items.map(buildTutorialCardHtml).join("") + "</div>" +
+          "</div>";
+      });
+      html += "</section>";
+    }
+
+    root.innerHTML = html;
+
+    if (STATE.activeTutorialId) {
+      var activeItem = list.find(function (x) { return x.id === STATE.activeTutorialId; });
+      if (activeItem) renderTutorialModalContent(activeItem);
+    }
+  }
+
+  function initTutorialsPage() {
+    var appFilters = document.getElementById("tut-app-filters");
+    if (appFilters) {
+      appFilters.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-tut-app]");
+        if (!b) return;
+        STATE.tutFilterApp = b.getAttribute("data-tut-app");
+        renderTutorialsPage();
+      });
+    }
+    var subFilters = document.getElementById("tut-sub-filters");
+    if (subFilters) {
+      subFilters.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-tut-sub]");
+        if (!b) return;
+        STATE.tutFilterSub = b.getAttribute("data-tut-sub");
+        renderTutorialsPage();
+      });
+    }
+  }
+
   function renderAll() {
     applyI18n();
     var pageType = document.body && document.body.dataset.page;
@@ -1842,6 +2050,9 @@
       if (STATE.redeem.code) applyPromoCode(STATE.redeem.code);
     } else if (pageType === "posters") {
       renderPostersGallery();
+    } else if (pageType === "tutorials") {
+      document.title = t("pageTitle.tutorials");
+      renderTutorialsPage();
     }
   }
 
@@ -1866,8 +2077,13 @@
       initHomeInteractions();
       initCarousels();
       initBrandPortal();
+      initTutorialLightbox();
     } else if (pageType === "redeem") initRedeem();
     else if (pageType === "posters") initPosters();
+    else if (pageType === "tutorials") {
+      initTutorialsPage();
+      initTutorialLightbox();
+    }
     renderAll();
   });
 

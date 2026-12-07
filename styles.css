@@ -900,6 +900,396 @@ button, input {
   }
 }
 
+/* =========================================================
+   TUTORIALS CENTER & ADAPTIVE 16:9 / 9:16 LIGHTBOX (v2.6.0)
+   ========================================================= */
+.tutorial-quick-strip {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.06) 0%, rgba(245, 158, 11, 0.08) 100%);
+  border: 1.5px solid rgba(79, 70, 229, 0.18);
+  border-radius: 18px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tutorial-quick-strip--dance {
+  background: linear-gradient(135deg, rgba(236, 72, 153, 0.06) 0%, rgba(245, 158, 11, 0.08) 100%);
+  border-color: rgba(236, 72, 153, 0.22);
+}
+
+.tutorial-quick-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tutorial-quick-title {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: var(--text-ink);
+}
+
+.tutorial-quick-all {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--indigo);
+  text-decoration: none;
+}
+
+.tutorial-quick-strip--dance .tutorial-quick-all {
+  color: var(--pink-dark);
+}
+
+.tutorial-quick-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.tut-quick-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(79, 70, 229, 0.24);
+  background: #FFFFFF;
+  color: var(--text-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 140ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.tut-quick-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--indigo);
+  background: #EEF2FF;
+}
+
+.tutorial-quick-strip--dance .tut-quick-pill {
+  border-color: rgba(236, 72, 153, 0.28);
+}
+
+.tutorial-quick-strip--dance .tut-quick-pill:hover {
+  border-color: var(--pink);
+  background: #FDF2F8;
+}
+
+.tutorials-filter-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.tutorials-group-block {
+  margin-bottom: 36px;
+}
+
+.tutorials-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-soft);
+}
+
+.tutorials-grid--16x9 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.tutorials-grid--9x16 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.tutorial-card {
+  background: #FFFFFF;
+  border-radius: var(--radius-xl);
+  border: 2px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.tutorial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px rgba(30, 41, 59, 0.12);
+  border-color: var(--indigo);
+}
+
+.tutorial-card--dance:hover {
+  border-color: var(--pink);
+}
+
+.tutorial-poster-wrap {
+  position: relative;
+  width: 100%;
+  background: #0F172A;
+  overflow: hidden;
+}
+
+.tutorial-poster-wrap--16x9 {
+  aspect-ratio: 16 / 9;
+}
+
+.tutorial-poster-wrap--9x16 {
+  aspect-ratio: 9 / 16;
+}
+
+.tutorial-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms ease;
+}
+
+.tutorial-card:hover .tutorial-poster-img {
+  transform: scale(1.03);
+}
+
+.tutorial-play-fab {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.78);
+  border: 2.5px solid rgba(255, 255, 255, 0.92);
+  color: #FFFFFF;
+  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 3px;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.45);
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.tutorial-card:hover .tutorial-play-fab {
+  transform: translate(-50%, -50%) scale(1.09);
+  background: var(--indigo);
+}
+
+.tutorial-card--dance:hover .tutorial-play-fab {
+  background: var(--pink);
+}
+
+.tutorial-duration-pill {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  color: #FAF8F4;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.tutorial-aspect-pill {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #1E293B;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.tutorial-card-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.tutorial-card-title {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--text-ink);
+  line-height: 1.35;
+}
+
+.tutorial-card-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.tutorial-steps-mini {
+  list-style: none;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: #334155;
+  font-weight: 700;
+}
+
+/* Adaptive 16:9 / 9:16 Lightbox Video Modal */
+.tut-modal-card {
+  width: min(920px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: radial-gradient(circle at 18% 12%, #1E293B 0%, #0F172A 100%);
+  color: #FAF8F4;
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: 0 30px 70px rgba(15, 23, 42, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tut-modal-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.tut-modal-body--16x9 {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tut-modal-body--9x16 {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.tut-video-stage {
+  background: #020617;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tut-video-stage--16x9 {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+}
+
+.tut-video-stage--9x16 {
+  width: min(300px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
+  border-radius: 28px;
+  border: 6px solid #334155;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.tut-video-stage video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.tut-modal-guide {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tut-modal-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.86rem;
+  color: #E2E8F0;
+}
+
+.tut-modal-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.tut-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--indigo);
+  color: #FFF;
+  font-size: 0.72rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tut-modal-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+@media (max-width: 1080px) {
+  .tutorials-grid--9x16 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .tutorials-grid--16x9,
+  .tut-modal-body--9x16 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tut-video-stage--9x16 {
+    width: min(260px, 78vw);
+  }
+}
+
+@media (max-width: 480px) {
+  .tutorials-grid--9x16 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 @media (max-width: 1120px) {
   .roadmap-matrix-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

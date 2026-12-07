@@ -22,6 +22,7 @@
         <a href="#apps" class="nav-link" data-i18n="nav.apps">Wave 1 雙星</a>
         <a href="#universe" class="nav-link" data-i18n="nav.universe">即將登場</a>
         <a href="#pricing" class="nav-link" data-i18n="nav.pricing">Family Pass</a>
+        <a href="./tutorials.html" class="nav-link" data-i18n="nav.tutorials">操作教學</a>
         <a href="./posters.html" class="nav-link" data-i18n="nav.posters">官方海報</a>
         <a id="nav-redeem-link" href="./redeem.html" class="nav-link" data-i18n="nav.redeem">優惠碼兌換</a>
       </nav>
@@ -236,6 +237,20 @@
                 <div id="kaispeak-sample-card" class="audio-quote-row"></div>
               </div>
 
+              <!-- Inline KaiSpeak Tutorial Quick-Launch Strip (9 Portrait 9:16 Guides) -->
+              <div class="tutorial-quick-strip">
+                <div class="tutorial-quick-head">
+                  <span class="tutorial-quick-title" data-i18n="tutStrip.speakTitle">▶ 觀看 KaiSpeak 操作教學短片（9 支 9:16 實機導覽）</span>
+                  <a href="./tutorials.html#kaispeak" class="tutorial-quick-all" data-i18n="tutStrip.speakAll">查看全部 9 支教學 →</a>
+                </div>
+                <div class="tutorial-quick-pills">
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="ks-01" data-i18n="tutStrip.speakP1">▶ 學員打卡</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="ks-03" data-i18n="tutStrip.speakP2">▶ AI 情境→動態字庫</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="ks-04" data-i18n="tutStrip.speakP3">▶ 5 大冒險島</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="ks-09" data-i18n="tutStrip.speakP4">▶ 榮譽殿堂</button>
+                </div>
+              </div>
+
               <div>
                 <button type="button" class="btn btn-primary" style="width:100%;" data-open-download="kaispeak" data-i18n="kaispeak.downloadBtn">免費下載 KaiSpeak</button>
                 <p style="font-size:0.8rem; color:var(--text-muted); margin-top:6px; text-align:center;" data-i18n="kaispeak.freeNote">第 1 島完整免費 ＋ 3 張終身 AI 魔法體驗券</p>
@@ -288,6 +303,20 @@
 
               <!-- Compact 2-Track Real 15s MP3 Music Bar -->
               <div id="kaidance-music-sampler" class="music-sampler-list"></div>
+
+              <!-- Inline KaiDance Tutorial Quick-Launch Strip (4 Widescreen 16:9 Guides) -->
+              <div class="tutorial-quick-strip tutorial-quick-strip--dance">
+                <div class="tutorial-quick-head">
+                  <span class="tutorial-quick-title" data-i18n="tutStrip.danceTitle">▶ 觀看 KaiDance 操作教學短片（4 支 16:9 實機導覽）</span>
+                  <a href="./tutorials.html#kaidance" class="tutorial-quick-all" data-i18n="tutStrip.danceAll">查看全部 4 支教學 →</a>
+                </div>
+                <div class="tutorial-quick-pills">
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="kd-01" data-i18n="tutStrip.danceP1">▶ 4 大星球</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="kd-02" data-i18n="tutStrip.danceP2">▶ ⚡ 挑戰模式</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="kd-03" data-i18n="tutStrip.danceP3">▶ 5 人戰隊＋排行榜</button>
+                  <button type="button" class="tut-quick-pill" data-open-tutorial="kd-04" data-i18n="tutStrip.danceP4">▶ 黑膠雙語歌詞</button>
+                </div>
+              </div>
 
               <div>
                 <button type="button" class="btn btn-pink" style="width:100%;" data-open-download="kaidance" data-i18n="kaidance.downloadBtn">免費下載 KaiDance</button>
@@ -581,9 +610,10 @@
         <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
       </div>
       <div class="footer-row">
-        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.5 · Apple Kids Category (Guideline 1.3)</span>
+        <span style="font-size:0.84rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.6 · Apple Kids Category (Guideline 1.3)</span>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <a href="#safety" class="btn btn-soft btn-sm" data-gated-action="external-privacy" data-i18n="footer.privacyLink">隱私與家長安全說明</a>
+          <a href="./tutorials.html" class="btn btn-soft btn-sm" data-i18n="nav.tutorials">操作教學</a>
           <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
           <a href="./redeem.html" class="btn btn-soft btn-sm" data-i18n="nav.redeem">優惠碼兌換</a>
         </div>
@@ -705,6 +735,34 @@
 
       <div id="portal-video-pane" hidden style="display:none; flex-direction:column; align-items:center; gap:12px;">
         <video id="brand-intro-video" src="./assets/video/kaiquest_intro_5s.mp4" controls playsinline preload="metadata" style="width:100%; border-radius:16px; background:#0B1120; aspect-ratio:16/9;"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- Adaptive 16:9 / 9:16 Tutorial Lightbox Modal -->
+  <div id="tutorial-lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tut-modal-title" hidden>
+    <div class="tut-modal-card">
+      <div class="tut-modal-head">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <span id="tut-modal-badge" class="media-badge" style="background:rgba(255,255,255,0.14); color:#FDE68A;">KaiDance · 16:9</span>
+          <strong id="tut-modal-title" style="font-size:1.12rem; color:#FAF8F4;"></strong>
+        </div>
+        <button id="tut-modal-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+      </div>
+      <div id="tut-modal-body" class="tut-modal-body--16x9">
+        <div id="tut-video-stage" class="tut-video-stage tut-video-stage--16x9">
+          <video id="tut-modal-video" controls playsinline preload="none"></video>
+        </div>
+        <div class="tut-modal-guide">
+          <p id="tut-modal-subtitle" style="font-size:0.9rem; color:#CBD5E1; line-height:1.5;"></p>
+          <strong style="font-size:0.84rem; color:#FDE68A;" data-i18n="tutorials.stepsTitle">本支影片操作重點</strong>
+          <ol id="tut-modal-steps" class="tut-modal-steps"></ol>
+        </div>
+      </div>
+      <div class="tut-modal-nav">
+        <button id="tut-modal-prev" type="button" class="btn btn-soft btn-sm" data-i18n="tutorials.prevEp">← 上一支教學</button>
+        <span id="tut-modal-counter" style="font-size:0.82rem; font-weight:800; color:#94A3B8;">1 / 13</span>
+        <button id="tut-modal-next" type="button" class="btn btn-accent btn-sm" data-i18n="tutorials.nextEp">下一支教學 →</button>
       </div>
     </div>
   </div>
