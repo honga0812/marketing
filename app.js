@@ -990,9 +990,9 @@
         var ctaText = L(tier.cta);
         if (tier.id === "family") {
           if (STATE.lang === "zh-Hant-TW") {
-            ctaText = STATE.currency === "USD" ? "免費體驗 7 天（今日 $0，之後 $69.99/年）" : "免費體驗 7 天（今日 NT$0，之後 NT$1,690/年）";
+            ctaText = STATE.currency === "USD" ? "免費體驗 7 天（今日 $0，之後 $69.99/年）" : "免費體驗 7 天（今日 NT$0，之後 NT$2,190/年）";
           } else {
-            ctaText = STATE.currency === "TWD" ? "Start 7-Day Free Trial (NT$0 Today, Then NT$1,690/yr)" : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
+            ctaText = STATE.currency === "TWD" ? "Start 7-Day Free Trial (NT$0 Today, Then NT$2,190/yr)" : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
           }
         }
         var priceObj = tier.price[STATE.currency] || tier.price.TWD;
@@ -1270,17 +1270,17 @@
     var hub = document.getElementById("pricing-decision-hub");
     if (!hub) return;
     var isUsd = STATE.currency === "USD";
-    var mYr = isUsd ? 119.88 : 3480;
-    var aYr = isUsd ? 49.99 : 1190;
-    var fYr = isUsd ? 69.99 : 1690;
+    var mYr = isUsd ? 119.88 : 3840;
+    var aYr = isUsd ? 49.99 : 1590;
+    var fYr = isUsd ? 69.99 : 2190;
     var fmt = function (v) { return isUsd ? "$" + v.toFixed(2) : "NT$" + Math.round(v).toLocaleString(); };
-    var perDay = isUsd ? "$0.19 / day" : "不到 NT$4.6 / 天";
+    var perDay = isUsd ? "$0.19 / day" : "平均 NT$6 / 天";
     var saveSinglePct = Math.round((1 - aYr / mYr) * 100);
 
     // Recommendation logic based on toggles
     var recFamily = STATE.calcApps === "all" || STATE.calcKids >= 2;
     var recPlanName = recFamily ? "Family Pass" : (STATE.lang === "en-US" ? "Single App Annual" : "單品年費 VIP");
-    var recPrice = recFamily ? (isUsd ? "$69.99 / yr" : "NT$1,690 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,190 / 年");
+    var recPrice = recFamily ? (isUsd ? "$69.99 / yr" : "NT$2,190 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,590 / 年");
     var recReason = recFamily
       ? (STATE.lang === "en-US"
           ? "Best value! Unlocks all 7 current & upcoming apps for up to 5 kids (" + perDay + ") — saves over " + fmt(mYr * 2 - fYr) + "/yr vs monthly."

@@ -119,7 +119,7 @@
         "paywall.eyebrow": "透明定價 · 隨時可取消",
         "paywall.headline": "一個 Family Pass，解鎖全宇宙",
         "paywall.subheadline": "單品訂閱或超值全家桶年費，第 5 天主動提醒，絕不偷偷扣款。",
-        "paywall.currencyTw": "台灣 / 港幣 (NT$)",
+        "paywall.currencyTw": "台灣 (NT$)",
         "paywall.currencyUs": "北美 / 全球 (USD $)",
         "paywall.freeBannerTitle": "Free 免費永久體驗版（NT$0 / $0）",
         "paywall.freeBannerDesc": "KaiSpeak 第 1 島＋3 張 AI 券 ｜ KaiDance 2 首全曲＋38 首 30 秒試聽",
@@ -340,7 +340,7 @@
         "paywall.eyebrow": "TRANSPARENT PRICING · CANCEL ANYTIME",
         "paywall.headline": "One Family Pass. Every KaiQuest World.",
         "paywall.subheadline": "Pick a single app or unlock the entire universe with a Day-5 friendly reminder.",
-        "paywall.currencyTw": "Taiwan / HK (NT$)",
+        "paywall.currencyTw": "Taiwan (NT$)",
         "paywall.currencyUs": "US / Global (USD $)",
         "paywall.freeBannerTitle": "Free Forever Starter Tier ($0 / NT$0)",
         "paywall.freeBannerDesc": "KaiSpeak Island 1 + 3 AI Passes | KaiDance 2 full songs + 38 × 30s previews",
@@ -1223,7 +1223,7 @@
           recommended: false,
           name: { "zh-Hant-TW": "單品月費 VIP", "en-US": "Single App Monthly VIP" },
           price: {
-            TWD: { "zh-Hant-TW": "NT$290 / 月", "en-US": "NT$290 / mo" },
+            TWD: { "zh-Hant-TW": "NT$320 / 月", "en-US": "NT$320 / mo" },
             USD: { "zh-Hant-TW": "$9.99 / 月", "en-US": "$9.99 / mo" }
           },
           subtext: {
@@ -1241,11 +1241,11 @@
           recommended: false,
           name: { "zh-Hant-TW": "單品年費 VIP", "en-US": "Single App Annual VIP" },
           price: {
-            TWD: { "zh-Hant-TW": "NT$1,190 / 年", "en-US": "NT$1,190 / yr" },
+            TWD: { "zh-Hant-TW": "NT$1,590 / 年", "en-US": "NT$1,590 / yr" },
             USD: { "zh-Hant-TW": "$49.99 / 年", "en-US": "$49.99 / yr" }
           },
           subtext: {
-            TWD: { "zh-Hant-TW": "折合 NT$99/月（省 65%）· 含 7 天試用", "en-US": "~NT$99/mo (Save 65%) · 7-day trial" },
+            TWD: { "zh-Hant-TW": "折合 NT$133/月（省 59%）· 含 7 天試用", "en-US": "~NT$133/mo (Save 59%) · 7-day trial" },
             USD: { "zh-Hant-TW": "折合 $4.16/月（省 58%）· 含 7 天試用", "en-US": "$4.16/mo (Save 58%) · 7-day trial" }
           },
           features: {
@@ -1259,11 +1259,11 @@
           recommended: true,
           name: { "zh-Hant-TW": "KaiQuest Family Pass 全家桶", "en-US": "KaiQuest Family Pass" },
           price: {
-            TWD: { "zh-Hant-TW": "NT$1,690 / 年", "en-US": "NT$1,690 / yr" },
+            TWD: { "zh-Hant-TW": "NT$2,190 / 年", "en-US": "NT$2,190 / yr" },
             USD: { "zh-Hant-TW": "$69.99 / 年", "en-US": "$69.99 / yr" }
           },
           subtext: {
-            TWD: { "zh-Hant-TW": "每天不到 NT$5 · 含 7 天免費試用", "en-US": "Under NT$5/day · 7-day free trial" },
+            TWD: { "zh-Hant-TW": "平均 NT$6/天 · 含 7 天免費試用", "en-US": "~NT$6/day · 7-day free trial" },
             USD: { "zh-Hant-TW": "平均 $5.83/月 · 含 7 天免費試用", "en-US": "$5.83/mo · 7-day free trial" }
           },
           features: {
@@ -1279,7 +1279,7 @@
             ]
           },
           cta: {
-            "zh-Hant-TW": "免費體驗 7 天（今日 NT$0，之後 NT$1,690/年）",
+            "zh-Hant-TW": "免費體驗 7 天（今日 NT$0，之後 NT$2,190/年）",
             "en-US": "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)"
           }
         }
