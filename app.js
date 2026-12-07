@@ -54,6 +54,7 @@
     calcApps: "all",
     tutFilterApp: "all",
     tutFilterSub: "all",
+    danceDevice: "ipad",
     activeTutorialId: null,
     carousel: { kaispeak: 0, kaidance: 0, kaidraw: 0, kaipiano: 0 },
     carouselPaused: { kaispeak: false, kaidance: false, kaidraw: false, kaipiano: false },
@@ -1831,7 +1832,13 @@
   function renderTutorialModalContent(item) {
     var list = getTutorialList();
     var idx = list.findIndex(function (x) { return x.id === item.id; });
-    var isPortrait = item.aspect === "9:16";
+    var isIpadPortrait = item.aspect === "3:4";
+    var isPhonePortrait = item.aspect === "9:16";
+    var isDance = item.app === "kaidance";
+    var useIphone = isDance && STATE.danceDevice === "iphone" && item.iphoneVideo;
+    var videoSrc = useIphone ? item.iphoneVideo : item.video;
+    var posterSrc = useIphone ? item.iphonePoster : item.poster;
+
     var bodyEl = document.getElementById("tut-modal-body");
     var stageEl = document.getElementById("tut-video-stage");
     var videoEl = document.getElementById("tut-modal-video");
@@ -1840,10 +1847,25 @@
     var subEl = document.getElementById("tut-modal-subtitle");
     var stepsEl = document.getElementById("tut-modal-steps");
     var counterEl = document.getElementById("tut-modal-counter");
+    var devToggle = document.getElementById("tut-modal-device-toggle");
 
-    if (bodyEl) bodyEl.className = isPortrait ? "tut-modal-body--9x16" : "tut-modal-body--16x9";
-    if (stageEl) stageEl.className = isPortrait ? "tut-video-stage tut-video-stage--9x16" : "tut-video-stage tut-video-stage--16x9";
-    if (badgeEl) badgeEl.textContent = L(item.badge);
+    if (bodyEl) {
+      bodyEl.className = isIpadPortrait ? "tut-modal-body--3x4" : isPhonePortrait ? "tut-modal-body--9x16" : "tut-modal-body--16x9";
+    }
+    if (stageEl) {
+      stageEl.className = isIpadPortrait ? "tut-video-stage tut-video-stage--3x4" : isPhonePortrait ? "tut-video-stage tut-video-stage--9x16" : "tut-video-stage tut-video-stage--16x9";
+    }
+    if (devToggle) {
+      devToggle.hidden = !isDance;
+      devToggle.querySelectorAll("[data-dance-device]").forEach(function (b) {
+        b.classList.toggle("is-active", b.getAttribute("data-dance-device") === STATE.danceDevice);
+      });
+    }
+    if (badgeEl) {
+      badgeEl.textContent = isDance
+        ? L(item.badge) + " · " + (useIphone ? t("tutorials.deviceIphone") : t("tutorials.deviceIpad"))
+        : L(item.badge) + " · " + t("tutorials.speakDevicePill");
+    }
     if (titleEl) titleEl.textContent = L(item.title);
     if (subEl) subEl.textContent = L(item.subtitle);
     if (counterEl) counterEl.textContent = (idx + 1) + " / " + list.length;
@@ -1856,9 +1878,9 @@
     }
     if (videoEl) {
       try { videoEl.pause(); } catch (_) {}
-      videoEl.setAttribute("poster", item.poster);
-      if (videoEl.getAttribute("src") !== item.video) {
-        videoEl.setAttribute("src", item.video);
+      videoEl.setAttribute("poster", posterSrc);
+      if (videoEl.getAttribute("src") !== videoSrc) {
+        videoEl.setAttribute("src", videoSrc);
         videoEl.load();
       }
       var p = videoEl.play();
@@ -1903,6 +1925,18 @@
       var trigger = e.target.closest("[data-open-tutorial]");
       if (trigger) {
         openTutorialModal(trigger.getAttribute("data-open-tutorial"));
+        return;
+      }
+      var devBtn = e.target.closest("[data-dance-device]");
+      if (devBtn) {
+        STATE.danceDevice = devBtn.getAttribute("data-dance-device");
+        if (document.body && document.body.dataset.page === "tutorials") {
+          renderTutorialsPage();
+        }
+        if (STATE.activeTutorialId) {
+          var activeItem = getTutorialList().find(function (x) { return x.id === STATE.activeTutorialId; });
+          if (activeItem) renderTutorialModalContent(activeItem);
+        }
       }
     });
     var closeBtn = document.getElementById("tut-modal-close");
@@ -1923,17 +1957,23 @@
   }
 
   function buildTutorialCardHtml(item) {
-    var isPortrait = item.aspect === "9:16";
-    var cardCls = item.app === "kaidance" ? "tutorial-card tutorial-card--dance" : "tutorial-card";
-    var wrapCls = isPortrait ? "tutorial-poster-wrap tutorial-poster-wrap--9x16" : "tutorial-poster-wrap tutorial-poster-wrap--16x9";
+    var isIpadPortrait = item.aspect === "3:4";
+    var isDance = item.app === "kaidance";
+    var useIphone = isDance && STATE.danceDevice === "iphone" && item.iphonePoster;
+    var posterSrc = useIphone ? item.iphonePoster : item.poster;
+    var cardCls = isDance ? "tutorial-card tutorial-card--dance" : "tutorial-card";
+    var wrapCls = isIpadPortrait ? "tutorial-poster-wrap tutorial-poster-wrap--3x4" : "tutorial-poster-wrap tutorial-poster-wrap--16x9";
+    var aspectLabel = isIpadPortrait
+      ? t("tutorials.speakDevicePill")
+      : (useIphone ? t("tutorials.deviceIphone") : t("tutorials.deviceIpad")) + " · 16:9";
     var stepsHtml = (item.steps || [])
       .map(function (st, i) { return "<li>" + (i + 1) + ". " + escHtml(L(st)) + "</li>"; })
       .join("");
     return (
       '<button type="button" class="' + cardCls + '" data-open-tutorial="' + escHtml(item.id) + '">' +
       '  <div class="' + wrapCls + '">' +
-      '    <img src="' + escHtml(item.poster) + '" alt="' + escHtml(L(item.title)) + '" class="tutorial-poster-img" loading="lazy">' +
-      '    <span class="tutorial-aspect-pill">' + escHtml(item.aspect) + "</span>" +
+      '    <img src="' + escHtml(posterSrc) + '" alt="' + escHtml(L(item.title)) + '" class="tutorial-poster-img" loading="lazy">' +
+      '    <span class="tutorial-aspect-pill">' + escHtml(aspectLabel) + "</span>" +
       '    <span class="tutorial-play-fab" aria-hidden="true">▶</span>' +
       '    <span class="tutorial-duration-pill">' + escHtml(item.duration) + "</span>" +
       "  </div>" +
@@ -1947,12 +1987,27 @@
     );
   }
 
+  function buildUpcomingPreviewCardHtml(item) {
+    return (
+      '<article class="tutorial-card tutorial-card--upcoming">' +
+      '  <div class="tutorial-poster-wrap tutorial-poster-wrap--16x9">' +
+      '    <img src="' + escHtml(item.image) + '" alt="' + escHtml(L(item.title)) + '" class="tutorial-poster-img" loading="lazy">' +
+      '    <span class="tutorial-aspect-pill" style="background:#FEF3C7; color:#B45309;">' + escHtml(t("tutorials.comingSoonBadge")) + "</span>" +
+      "  </div>" +
+      '  <div class="tutorial-card-body">' +
+      '    <strong class="tutorial-card-title">' + escHtml(L(item.title)) + "</strong>" +
+      '    <p class="tutorial-card-sub">' + escHtml(L(item.desc)) + "</p>" +
+      "  </div>" +
+      "</article>"
+    );
+  }
+
   function renderTutorialsPage() {
     var root = document.getElementById("tutorials-sections-root");
     if (!root) return;
     var list = getTutorialList();
     var subBar = document.getElementById("tut-sub-filters");
-    if (subBar) subBar.hidden = STATE.tutFilterApp === "kaidance";
+    if (subBar) subBar.hidden = STATE.tutFilterApp !== "all" && STATE.tutFilterApp !== "kaispeak";
 
     document.querySelectorAll("[data-tut-app]").forEach(function (b) {
       b.classList.toggle("is-active", b.getAttribute("data-tut-app") === STATE.tutFilterApp);
@@ -1968,7 +2023,10 @@
         '<section id="kaidance" class="tutorials-group-block">' +
         '  <div class="tutorials-group-head">' +
         '    <h2 style="font-size:1.28rem;">' + escHtml(t("tutorials.danceHeading")) + "</h2>" +
-        '    <span class="media-badge" style="background:#FCE7F3; color:#BE185D;">16:9 Widescreen</span>' +
+        '    <div class="device-switch-bar" role="group" aria-label="KaiDance Device Switcher">' +
+        '      <button type="button" class="device-switch-btn' + (STATE.danceDevice === "ipad" ? " is-active" : "") + '" data-dance-device="ipad">' + escHtml(t("tutorials.deviceIpad")) + "</button>" +
+        '      <button type="button" class="device-switch-btn' + (STATE.danceDevice === "iphone" ? " is-active" : "") + '" data-dance-device="iphone">' + escHtml(t("tutorials.deviceIphone")) + "</button>" +
+        "    </div>" +
         "  </div>" +
         '  <div class="tutorials-grid--16x9">' + danceItems.map(buildTutorialCardHtml).join("") + "</div>" +
         "</section>";
@@ -1989,12 +2047,41 @@
           '<div class="tutorials-group-block">' +
           '  <div class="tutorials-group-head">' +
           '    <h2 style="font-size:1.22rem;">' + escHtml(g.heading) + "</h2>" +
-          '    <span class="media-badge" style="background:#EEF2FF; color:#4338CA;">9:16 Portrait</span>' +
+          '    <span class="media-badge" style="background:#EEF2FF; color:#4338CA;">' + escHtml(t("tutorials.speakDevicePill")) + "</span>" +
           "  </div>" +
-          '  <div class="tutorials-grid--9x16">' + items.map(buildTutorialCardHtml).join("") + "</div>" +
+          '  <div class="tutorials-grid--3x4">' + items.map(buildTutorialCardHtml).join("") + "</div>" +
           "</div>";
       });
       html += "</section>";
+    }
+
+    var previews = DATA.UPCOMING_TUTORIAL_PREVIEWS || {};
+    if ((STATE.tutFilterApp === "all" || STATE.tutFilterApp === "kaidraw") && previews.kaidraw) {
+      html +=
+        '<section id="kaidraw" class="tutorials-group-block">' +
+        '  <div class="tutorials-group-head">' +
+        '    <div style="display:flex; align-items:center; gap:10px;">' +
+        '      <img src="./assets/previews/kaidraw_logo.png" alt="KaiDraw Logo" style="width:40px; height:40px; border-radius:10px; object-fit:contain;">' +
+        '      <h2 style="font-size:1.22rem;">' + escHtml(t("tutorials.drawHeading")) + "</h2>" +
+        "    </div>" +
+        '    <span class="media-badge" style="background:#FFEDD5; color:#C2410C;">' + escHtml(t("tutorials.comingSoonBadge")) + "</span>" +
+        "  </div>" +
+        '  <div class="tutorials-grid--16x9">' + previews.kaidraw.map(buildUpcomingPreviewCardHtml).join("") + "</div>" +
+        "</section>";
+    }
+
+    if ((STATE.tutFilterApp === "all" || STATE.tutFilterApp === "kaipiano") && previews.kaipiano) {
+      html +=
+        '<section id="kaipiano" class="tutorials-group-block">' +
+        '  <div class="tutorials-group-head">' +
+        '    <div style="display:flex; align-items:center; gap:10px;">' +
+        '      <img src="./assets/previews/kaipiano_logo.png" alt="KaiPiano Logo" style="width:40px; height:40px; border-radius:10px; object-fit:contain; background:#0F172A; padding:3px;">' +
+        '      <h2 style="font-size:1.22rem;">' + escHtml(t("tutorials.pianoHeading")) + "</h2>" +
+        "    </div>" +
+        '    <span class="media-badge" style="background:#D1FAE5; color:#047857;">' + escHtml(t("tutorials.comingSoonBadge")) + "</span>" +
+        "  </div>" +
+        '  <div class="tutorials-grid--16x9">' + previews.kaipiano.map(buildUpcomingPreviewCardHtml).join("") + "</div>" +
+        "</section>";
     }
 
     root.innerHTML = html;

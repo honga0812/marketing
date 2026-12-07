@@ -5,7 +5,7 @@
   window.KAIQUEST_DATA = {
     meta: {
       brand: "KaiQuest",
-      version: "v2.6.0",
+      version: "v2.7.0",
       defaultLang: "zh-Hant-TW",
       appleAppIdPlaceholder: "0000000000",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
@@ -55,7 +55,7 @@
         "portal.enter": "前往探索 →",
         "hero.danceSub": "4–6 歲 · AR 彩線挑戰 × 40 首品格舞曲",
         "hero.speakSub": "5–10 歲 · AI 生活對話 × 發音評測",
-        "hero.drawSub": "Coming Next · 拍照轉畫風 AI 畫室",
+        "hero.drawSub": "Coming Next · 拍照轉線圖 × 擬真畫筆 AI 畫室",
 
         "apps.sectionTitle": "動靜雙修，打開 iPad 就能玩的 AI 雙星",
         "apps.sectionSubtitle": "看實景畫面、聽真人原聲，免費下載即可開玩。",
@@ -102,10 +102,10 @@
         "universe.includedBadge": "Family Pass 免加價解鎖",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI 創意畫室",
-        "universe.drawAge": "4–9 歲 · 拍照轉畫風 × 物理級水彩",
-        "universe.drawP1": "📸 拍照轉 4 大畫風",
-        "universe.drawP2": "⊞ 3×3 九宮格臨摹",
-        "universe.drawP3": "✨ AI 塗鴉變 3 秒動畫",
+        "universe.drawAge": "4–9 歲 · 拍照轉線圖 × 擬真畫筆 × AI 著色",
+        "universe.drawP1": "📸 拍照秒轉著色線圖",
+        "universe.drawP2": "🖌️ 多款擬真畫筆觸感",
+        "universe.drawP3": "✨ AI 優化線圖／著色 × 2 秒動畫",
         "universe.pianoTag": "即將登場 #2 · KaiPiano 🎹",
         "universe.pianoTitle": "KaiPiano 鋼琴大冒險",
         "universe.pianoAge": "4–7 歲 · 三重音高辨識 × 動態樂譜",
@@ -127,7 +127,7 @@
         "paywall.footer": "100% 零廣告 · 第 5 天主動提醒 · 隨時於 Apple ID 一鍵取消",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
-        "kaidraw.teaserFull": "拍照轉 4 大藝術畫風＋九宮格臨摹＋AI 魔法動畫，Family Pass 會員免加價解鎖。",
+        "kaidraw.teaserFull": "拍照秒轉著色線圖＋多款擬真畫筆觸感＋AI 優化線圖與智能著色＋2 秒塗鴉動畫，Family Pass 會員免加價解鎖。",
 
         "redeemBanner.title": "已有早鳥碼、親子 KOL 專屬碼或校園碼？",
         "redeemBanner.desc": "前往 /redeem 立即生成 Apple App Store 優惠碼深度連結與 QR Code。",
@@ -200,13 +200,13 @@
         "pricingViz.rowKids": "孩子獨立檔案",
         "pricingViz.rowFuture": "未來新 App 免費解鎖",
         "pricingViz.rowTrial": "7 天免費試用",
-        "tutStrip.speakTitle": "▶ 觀看 KaiSpeak 操作教學短片（9 支 9:16 實機導覽）",
+        "tutStrip.speakTitle": "▶ 觀看 KaiSpeak 操作教學短片（9 支 iPad 直式實機導覽）",
         "tutStrip.speakAll": "查看全部 9 支教學 →",
         "tutStrip.speakP1": "▶ 學員打卡",
         "tutStrip.speakP2": "▶ AI 情境→動態字庫",
         "tutStrip.speakP3": "▶ 5 大冒險島",
         "tutStrip.speakP4": "▶ 榮譽殿堂",
-        "tutStrip.danceTitle": "▶ 觀看 KaiDance 操作教學短片（4 支 16:9 實機導覽）",
+        "tutStrip.danceTitle": "▶ 觀看 KaiDance 操作教學短片（iPad / iPhone 實機導覽）",
         "tutStrip.danceAll": "查看全部 4 支教學 →",
         "tutStrip.danceP1": "▶ 4 大星球",
         "tutStrip.danceP2": "▶ ⚡ 挑戰模式",
@@ -214,22 +214,30 @@
         "tutStrip.danceP4": "▶ 黑膠雙語歌詞",
         "tutorials.eyebrow": "INTERACTIVE STEP-BY-STEP GUIDES",
         "tutorials.title": "KaiQuest 操作教學中心",
-        "tutorials.subtitle": "13 支實機操作教學短片，完整帶你與孩子上手 KaiDance（16:9 橫式 4 支）與 KaiSpeak（9:16 直式 9 支）。",
-        "tutorials.filterAll": "全部教學 (13)",
-        "tutorials.filterDance": "🕺 KaiDance 16:9 (4)",
-        "tutorials.filterSpeak": "🎙️ KaiSpeak 9:16 (9)",
+        "tutorials.subtitle": "涵蓋 KaiDance（iPad / iPhone 雙版本 16:9）、KaiSpeak（iPad 直式 3:4 全貌導覽），以及即將登場的 KaiDraw 與 KaiPiano 教學預告。",
+        "tutorials.filterAll": "全部教學",
+        "tutorials.filterDance": "🕺 KaiDance 動感星球",
+        "tutorials.filterSpeak": "🎙️ KaiSpeak 口說冒險",
+        "tutorials.filterDraw": "🎨 KaiDraw AI 畫室 (即將登場)",
+        "tutorials.filterPiano": "🎹 KaiPiano 鋼琴冒險 (即將登場)",
+        "tutorials.deviceIpad": "📱 iPad 平板版",
+        "tutorials.deviceIphone": "📱 iPhone 手機版",
+        "tutorials.speakDevicePill": "iPad 直式版 (3:4)",
         "tutorials.subAll": "全部 KaiSpeak (9)",
         "tutorials.subCore": "核心與 AI 動態字庫 (3)",
         "tutorials.subIslands": "五大冒險島 (5)",
         "tutorials.subHonor": "榮譽殿堂 (1)",
-        "tutorials.danceHeading": "🕺 KaiDance 奇妙星律動（4 支 16:9 橫式導覽）",
+        "tutorials.danceHeading": "🕺 KaiDance 奇妙星律動（iPad / iPhone 雙裝置實機導覽）",
         "tutorials.speakCoreHeading": "🎙️ KaiSpeak 核心成長閉環：打卡 × AI 情境 × 動態成長字庫 (3)",
-        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 五大互動英語冒險島 (5)",
+        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 五大互動英語冒險島實機玩法 (5)",
         "tutorials.speakHonorHeading": "🏆 KaiSpeak 榮譽殿堂與獎盃收集 (1)",
+        "tutorials.drawHeading": "🎨 KaiDraw AI 創意畫室（教學預告 · 即將登場）",
+        "tutorials.pianoHeading": "🎹 KaiPiano 鋼琴大冒險（教學預告 · 即將登場）",
+        "tutorials.comingSoonBadge": "即將上線 · Coming Soon",
         "tutorials.stepsTitle": "本支影片操作重點",
         "tutorials.prevEp": "← 上一支教學",
         "tutorials.nextEp": "下一支教學 →",
-        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.6 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest 奇妙星宇宙 · 官方網站 v2.7 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "隱私與家長安全說明"
       },
 
@@ -276,7 +284,7 @@
         "portal.enter": "Explore →",
         "hero.danceSub": "Ages 4–6 · AR Challenge × 40 Songs",
         "hero.speakSub": "Ages 5–10 · AI Dialogues × Speech Scoring",
-        "hero.drawSub": "Coming Next · Photo-to-Art AI Studio",
+        "hero.drawSub": "Coming Next · Photo-to-Line-Art & AI Studio",
 
         "apps.sectionTitle": "Two AI Growth Apps Kids Love—Ready on iPad & iPhone",
         "apps.sectionSubtitle": "See real app screens, hear authentic audio, and download free.",
@@ -323,10 +331,10 @@
         "universe.includedBadge": "Included with Family Pass",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI Art Studio",
-        "universe.drawAge": "Ages 4–9 · Photo-to-Art & Realistic Watercolor",
-        "universe.drawP1": "📸 Photo to 4 Art Styles",
-        "universe.drawP2": "⊞ 3×3 Grid Guide",
-        "universe.drawP3": "✨ AI Drawing Mini-Animation",
+        "universe.drawAge": "Ages 4–9 · Photo-to-Line-Art & Realistic Brushes",
+        "universe.drawP1": "📸 Photo-to-Line-Art",
+        "universe.drawP2": "🖌️ Realistic Brushes & Tactile Strokes",
+        "universe.drawP3": "✨ AI Line/Coloring & 2s Doodle Animation",
         "universe.pianoTag": "Coming Next #2 · KaiPiano 🎹",
         "universe.pianoTitle": "KaiPiano Adventure",
         "universe.pianoAge": "Ages 4–7 · Triple Pitch Detection & Dynamic Staff",
@@ -348,7 +356,7 @@
         "paywall.footer": "100% Ad-Free · Day-5 Reminder · Cancel in 1 tap via Apple ID",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
-        "kaidraw.teaserFull": "Photo-to-Art styles, 3×3 Grid Guide & AI mini-animations—included with KaiQuest Family Pass.",
+        "kaidraw.teaserFull": "Photo-to-Line-Art, realistic brushes & tactile strokes, AI line refinement & smart coloring, and 2-second doodle animation—included with KaiQuest Family Pass.",
 
         "redeemBanner.title": "Have an Early-Bird, Creator Partner, or School Promo Code?",
         "redeemBanner.desc": "Visit /redeem to generate your Apple App Store Offer Code deep link & QR code.",
@@ -421,13 +429,13 @@
         "pricingViz.rowKids": "Child Profiles",
         "pricingViz.rowFuture": "Future Apps Free",
         "pricingViz.rowTrial": "7-Day Free Trial",
-        "tutStrip.speakTitle": "▶ Watch KaiSpeak Video Tutorials (9 Portrait 9:16 Guides)",
+        "tutStrip.speakTitle": "▶ Watch KaiSpeak Video Tutorials (9 iPad Portrait Guides)",
         "tutStrip.speakAll": "View all 9 tutorials →",
         "tutStrip.speakP1": "▶ Profile & Check-in",
         "tutStrip.speakP2": "▶ AI Scenario → Living DB",
         "tutStrip.speakP3": "▶ 5 Quest Islands",
         "tutStrip.speakP4": "▶ Hall of Honor",
-        "tutStrip.danceTitle": "▶ Watch KaiDance Video Tutorials (4 Widescreen 16:9 Guides)",
+        "tutStrip.danceTitle": "▶ Watch KaiDance Video Tutorials (iPad / iPhone Guides)",
         "tutStrip.danceAll": "View all 4 tutorials →",
         "tutStrip.danceP1": "▶ 4 Planets",
         "tutStrip.danceP2": "▶ ⚡ Challenge Mode",
@@ -435,22 +443,30 @@
         "tutStrip.danceP4": "▶ Vinyl Bilingual Lyrics",
         "tutorials.eyebrow": "INTERACTIVE STEP-BY-STEP GUIDES",
         "tutorials.title": "KaiQuest Video Tutorial Center",
-        "tutorials.subtitle": "13 real-UI walkthrough clips helping families master KaiDance (4 landscape 16:9 guides) and KaiSpeak (9 portrait 9:16 guides).",
-        "tutorials.filterAll": "All Guides (13)",
-        "tutorials.filterDance": "🕺 KaiDance 16:9 (4)",
-        "tutorials.filterSpeak": "🎙️ KaiSpeak 9:16 (9)",
+        "tutorials.subtitle": "Step-by-step walkthroughs for KaiDance (iPad & iPhone 16:9), KaiSpeak (iPad Portrait 3:4 full-view gameplay), plus upcoming KaiDraw & KaiPiano previews.",
+        "tutorials.filterAll": "All Guides",
+        "tutorials.filterDance": "🕺 KaiDance",
+        "tutorials.filterSpeak": "🎙️ KaiSpeak",
+        "tutorials.filterDraw": "🎨 KaiDraw (Coming Next)",
+        "tutorials.filterPiano": "🎹 KaiPiano (Coming Next)",
+        "tutorials.deviceIpad": "📱 iPad Version",
+        "tutorials.deviceIphone": "📱 iPhone Version",
+        "tutorials.speakDevicePill": "iPad Portrait (3:4)",
         "tutorials.subAll": "All KaiSpeak (9)",
         "tutorials.subCore": "Core & Living AI DB (3)",
         "tutorials.subIslands": "5 Quest Islands (5)",
         "tutorials.subHonor": "Hall of Honor (1)",
-        "tutorials.danceHeading": "🕺 KaiDance Guides (4 Landscape 16:9 Walkthroughs)",
+        "tutorials.danceHeading": "🕺 KaiDance Guides (iPad & iPhone Walkthroughs)",
         "tutorials.speakCoreHeading": "🎙️ KaiSpeak Core Growth Loop: Check-in × AI Scenarios × Living DB (3)",
-        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 5 Interactive English Quest Islands (5)",
+        "tutorials.speakIslandsHeading": "🏝️ KaiSpeak 5 Interactive English Quest Islands Gameplay (5)",
         "tutorials.speakHonorHeading": "🏆 KaiSpeak Hall of Honor & Trophy Animations (1)",
+        "tutorials.drawHeading": "🎨 KaiDraw AI Creative Studio (Upcoming Tutorial Preview)",
+        "tutorials.pianoHeading": "🎹 KaiPiano Adventure (Upcoming Tutorial Preview)",
+        "tutorials.comingSoonBadge": "Coming Soon",
         "tutorials.stepsTitle": "Step-by-Step Highlights",
         "tutorials.prevEp": "← Previous Guide",
         "tutorials.nextEp": "Next Guide →",
-        "footer.rights": "KaiQuest Universe · Official Website v2.6 · Apple Kids Category (Guideline 1.3)",
+        "footer.rights": "KaiQuest Universe · Official Website v2.7 · Apple Kids Category (Guideline 1.3)",
         "footer.privacyLink": "Parent Privacy & Safety Info"
       }
     },
@@ -667,8 +683,8 @@
         badgeType: "preview",
         badgeKey: "badges.previewOnly",
         caption: {
-          "zh-Hant-TW": "📸 相片智慧轉畫風與黑白描摹草稿實驗室（16 大啟蒙主題）",
-          "en-US": "📸 Photo-to-Lineart & Color Reference Lab (16 Starter Themes)"
+          "zh-Hant-TW": "📸 拍照秒轉著色線圖與黑白描摹草稿實驗室（16 大啟蒙主題）",
+          "en-US": "📸 Photo-to-Line-Art & Coloring Outline Lab (16 Starter Themes)"
         }
       },
       {
@@ -685,8 +701,8 @@
         badgeType: "preview",
         badgeKey: "badges.previewOnly",
         caption: {
-          "zh-Hant-TW": "✨ AI 魔法畫室：保留童趣筆觸優化光影，一鍵讓畫作變 2 秒動畫",
-          "en-US": "✨ AI Magic Studio: Preserve Kids' Strokes, Enhance Lighting & 2s Animation"
+          "zh-Hant-TW": "✨ AI 優化線圖與智能著色：保留童趣筆觸，一鍵讓塗鴉變 2 秒鐘動畫",
+          "en-US": "✨ AI Line Refinement & Smart Coloring: Preserve Strokes & 2-Second Doodle Animation"
         }
       },
       {
@@ -756,6 +772,8 @@
         aspect: "16:9",
         video: "./assets/tutorials/kd-01.mp4",
         poster: "./assets/tutorials/kd-01.jpg",
+        iphoneVideo: "./assets/tutorials/kd-iphone-01.mp4",
+        iphonePoster: "./assets/tutorials/kd-iphone-01.jpg",
         duration: "0:16",
         badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
         title: { "zh-Hant-TW": "探索 4 大主題星球開跳", "en-US": "Explore 4 Themed Planets & Dance" },
@@ -773,6 +791,8 @@
         aspect: "16:9",
         video: "./assets/tutorials/kd-02.mp4",
         poster: "./assets/tutorials/kd-02.jpg",
+        iphoneVideo: "./assets/tutorials/kd-iphone-02.mp4",
+        iphonePoster: "./assets/tutorials/kd-iphone-02.jpg",
         duration: "0:16",
         badge: { "zh-Hant-TW": "操作示意｜實機將啟用鏡頭偵測", "en-US": "Demo · Live Camera AR on Device" },
         title: { "zh-Hant-TW": "開啟 ⚡ 挑戰模式彩條互動", "en-US": "Challenge Mode: Camera × Falling Color Bars" },
@@ -790,6 +810,8 @@
         aspect: "16:9",
         video: "./assets/tutorials/kd-03.mp4",
         poster: "./assets/tutorials/kd-03.jpg",
+        iphoneVideo: "./assets/tutorials/kd-iphone-03.mp4",
+        iphonePoster: "./assets/tutorials/kd-iphone-03.jpg",
         duration: "0:16",
         badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
         title: { "zh-Hant-TW": "5 人戰隊單獨練舞＋排行榜成就", "en-US": "5-Kid Squad Solo + Leaderboard & Achievements" },
@@ -807,6 +829,8 @@
         aspect: "16:9",
         video: "./assets/tutorials/kd-04.mp4",
         poster: "./assets/tutorials/kd-04.jpg",
+        iphoneVideo: "./assets/tutorials/kd-iphone-04.mp4",
+        iphonePoster: "./assets/tutorials/kd-iphone-04.jpg",
         duration: "0:16",
         badge: { "zh-Hant-TW": "KaiDance · 16:9 實機導覽", "en-US": "KaiDance · 16:9 Guide" },
         title: { "zh-Hant-TW": "4 張專輯黑膠純聽＋雙語品格歌詞", "en-US": "4-Album Vinyl Listening + Bilingual Lyrics" },
@@ -821,7 +845,7 @@
         id: "ks-01",
         app: "kaispeak",
         category: "core",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-01.mp4",
         poster: "./assets/tutorials/ks-01.jpg",
         duration: "0:15",
@@ -838,7 +862,7 @@
         id: "ks-02",
         app: "kaispeak",
         category: "core",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-02.mp4",
         poster: "./assets/tutorials/ks-02.jpg",
         duration: "0:15",
@@ -855,7 +879,7 @@
         id: "ks-03",
         app: "kaispeak",
         category: "core",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-03.mp4",
         poster: "./assets/tutorials/ks-03.jpg",
         duration: "0:15",
@@ -872,7 +896,7 @@
         id: "ks-04",
         app: "kaispeak",
         category: "islands",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-04.mp4",
         poster: "./assets/tutorials/ks-04.jpg",
         duration: "0:15",
@@ -889,7 +913,7 @@
         id: "ks-05",
         app: "kaispeak",
         category: "islands",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-05.mp4",
         poster: "./assets/tutorials/ks-05.jpg",
         duration: "0:15",
@@ -906,7 +930,7 @@
         id: "ks-06",
         app: "kaispeak",
         category: "islands",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-06.mp4",
         poster: "./assets/tutorials/ks-06.jpg",
         duration: "0:15",
@@ -923,7 +947,7 @@
         id: "ks-07",
         app: "kaispeak",
         category: "islands",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-07.mp4",
         poster: "./assets/tutorials/ks-07.jpg",
         duration: "0:15",
@@ -940,7 +964,7 @@
         id: "ks-08",
         app: "kaispeak",
         category: "islands",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-08.mp4",
         poster: "./assets/tutorials/ks-08.jpg",
         duration: "0:15",
@@ -957,7 +981,7 @@
         id: "ks-09",
         app: "kaispeak",
         category: "honor",
-        aspect: "9:16",
+        aspect: "3:4",
         video: "./assets/tutorials/ks-09.mp4",
         poster: "./assets/tutorials/ks-09.jpg",
         duration: "0:15",
@@ -971,6 +995,48 @@
         ]
       }
     ],
+
+    UPCOMING_TUTORIAL_PREVIEWS: {
+      kaidraw: [
+        {
+          image: "./assets/previews/kaidraw_s1_brushes.jpg",
+          title: { "zh-Hant-TW": "多款擬真畫筆與筆觸觸感", "en-US": "Realistic Brushes & Tactile Strokes" },
+          desc: { "zh-Hant-TW": "水彩、蠟筆、12 色雙頭馬克筆與智慧壓感，模擬真實紙面混色觸感。", "en-US": "Watercolor, crayon, 12-color markers & pressure sensitivity on real paper grain." }
+        },
+        {
+          image: "./assets/previews/kaidraw_s2_photo_lineart.jpg",
+          title: { "zh-Hant-TW": "拍照秒轉著色線圖（拍照轉線稿）", "en-US": "Photo-to-Line-Art Coloring Lab" },
+          desc: { "zh-Hant-TW": "拍下生活小物或挑選 16 大啟蒙主題，一秒生成乾淨黑白線稿底圖。", "en-US": "Snap any everyday object or pick 16 themes to generate clean coloring outlines." }
+        },
+        {
+          image: "./assets/previews/kaidraw_s3_brushstrokes.jpg",
+          title: { "zh-Hant-TW": "AI 優化線圖與智能著色", "en-US": "AI Line Refinement & Smart Coloring" },
+          desc: { "zh-Hant-TW": "智慧平滑抖動線條並提供配色建議，完整保留孩子的原創構圖。", "en-US": "Smooth shaky strokes and guide harmonious coloring while keeping kids' creativity." }
+        },
+        {
+          image: "./assets/previews/kaidraw_s4_ai_animate.jpg",
+          title: { "zh-Hant-TW": "AI 塗鴉秒變 2 秒鐘動畫", "en-US": "AI 2-Second Doodle Animation" },
+          desc: { "zh-Hant-TW": "畫完一鍵施展 AI 魔法，讓孩子親手畫出的角色活起來動 2 秒鐘！", "en-US": "Tap once to bring your child's finished doodle to life in a joyful 2-second animation." }
+        }
+      ],
+      kaipiano: [
+        {
+          image: "./assets/previews/kaipiano_s3_practice.jpg",
+          title: { "zh-Hant-TW": "互動琴鍵與真鋼琴即時感應", "en-US": "Interactive Keys & Real-Time Pitch Sensing" },
+          desc: { "zh-Hant-TW": "支援真鋼琴麥克風收音、MIDI 連線與觸控琴鍵，彈對音符即刻發光！", "en-US": "Supports acoustic piano mic, USB/BT MIDI & touch keys with live pitch feedback." }
+        },
+        {
+          image: "./assets/previews/kaipiano_s1_map.jpg",
+          title: { "zh-Hant-TW": "4–7 歲分齡闖關冒險地圖", "en-US": "Ages 4–7 Adventure Quest Map" },
+          desc: { "zh-Hant-TW": "跟著小狐狸 Kai 與恐龍海豚夥伴，從 Do 到高音 Do 循序解鎖兒歌關卡。", "en-US": "Follow Kai the Fox across stepping-stone islands from Middle C to full songs." }
+        },
+        {
+          image: "./assets/previews/kaipiano_s2_game.jpg",
+          title: { "zh-Hant-TW": "節奏捕捉遊戲 × 魔法樂理大譜表", "en-US": "Rhythm Catch Game & Interactive Grand Staff" },
+          desc: { "zh-Hant-TW": "把音符節奏變成趣味掉落挑戰與彩虹大譜表，讓孩子愛上每天練琴。", "en-US": "Turn rhythm & sight-reading into joyful falling-note games and rainbow staff lessons." }
+        }
+      ]
+    },
 
     roadmapDomains: [
       {
@@ -1116,8 +1182,8 @@
         angle: 144,
         href: "#universe",
         desc: {
-          "zh-Hant-TW": "拍照轉多畫風、九宮格臨摹與 AI 塗鴉變 5 秒動畫",
-          "en-US": "Photo-to-Art styles, 3×3 grid tracing & AI 5s doodle animation"
+          "zh-Hant-TW": "拍照秒轉著色線圖、多款擬真畫筆觸感、AI 優化線圖與智能著色、AI 塗鴉變 2 秒鐘動畫",
+          "en-US": "Photo-to-Line-Art, realistic brushes & tactile strokes, AI line refinement & smart coloring, and 2-second doodle animation"
         },
         apps: [
           { name: "KaiDraw", status: { "zh-Hant-TW": "Coming Next #1", "en-US": "Coming Next #1" }, href: "#universe" }

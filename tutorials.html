@@ -48,12 +48,14 @@
           <p class="section-subtitle" data-i18n="tutorials.subtitle">13 支實機操作教學短片，完整帶你與孩子上手 KaiDance（16:9 橫式 4 支）與 KaiSpeak（9:16 直式 9 支）。</p>
         </div>
 
-        <!-- Filter Controls -->
+        <!-- Filter Controls (All 4 Flagship Apps) -->
         <div class="tutorials-filter-bar">
           <div id="tut-app-filters" class="chip-row" role="group" aria-label="Filter Tutorials by App">
-            <button type="button" class="sample-chip is-active" data-tut-app="all" data-i18n="tutorials.filterAll">全部教學 (13)</button>
-            <button type="button" class="sample-chip" data-tut-app="kaidance" data-i18n="tutorials.filterDance">🕺 KaiDance 16:9 (4)</button>
-            <button type="button" class="sample-chip" data-tut-app="kaispeak" data-i18n="tutorials.filterSpeak">🎙️ KaiSpeak 9:16 (9)</button>
+            <button type="button" class="sample-chip is-active" data-tut-app="all" data-i18n="tutorials.filterAll">全部教學</button>
+            <button type="button" class="sample-chip" data-tut-app="kaidance" data-i18n="tutorials.filterDance">🕺 KaiDance 動感星球</button>
+            <button type="button" class="sample-chip" data-tut-app="kaispeak" data-i18n="tutorials.filterSpeak">🎙️ KaiSpeak 口說冒險</button>
+            <button type="button" class="sample-chip" data-tut-app="kaidraw" data-i18n="tutorials.filterDraw">🎨 KaiDraw AI 畫室 (即將登場)</button>
+            <button type="button" class="sample-chip" data-tut-app="kaipiano" data-i18n="tutorials.filterPiano">🎹 KaiPiano 鋼琴冒險 (即將登場)</button>
           </div>
           <div id="tut-sub-filters" class="chip-row" role="group" aria-label="Filter KaiSpeak Tutorials by Category">
             <button type="button" class="sample-chip is-active" data-tut-sub="all" data-i18n="tutorials.subAll">全部 KaiSpeak (9)</button>
@@ -88,7 +90,7 @@
         <span data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</span>
       </div>
       <div class="footer-row">
-        <span style="font-size:0.85rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.6 · Apple Kids Category (Guideline 1.3)</span>
+        <span style="font-size:0.85rem;" data-i18n="footer.rights">KaiQuest 奇妙星宇宙 · 官方網站 v2.7 · Apple Kids Category (Guideline 1.3)</span>
         <div style="display:flex; flex-wrap:wrap; gap:10px;">
           <a href="./index.html" class="btn btn-soft btn-sm" data-i18n="nav.apps">Wave 1 雙星</a>
           <a href="./posters.html" class="btn btn-soft btn-sm" data-i18n="nav.posters">官方海報</a>
@@ -106,7 +108,13 @@
           <span id="tut-modal-badge" class="media-badge" style="background:rgba(255,255,255,0.14); color:#FDE68A;">KaiDance · 16:9</span>
           <strong id="tut-modal-title" style="font-size:1.12rem; color:#FAF8F4;"></strong>
         </div>
-        <button id="tut-modal-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+          <div id="tut-modal-device-toggle" class="device-switch-bar device-switch-bar--dark" hidden>
+            <button type="button" class="device-switch-btn is-active" data-dance-device="ipad" data-i18n="tutorials.deviceIpad">📱 iPad 平板版</button>
+            <button type="button" class="device-switch-btn" data-dance-device="iphone" data-i18n="tutorials.deviceIphone">📱 iPhone 手機版</button>
+          </div>
+          <button id="tut-modal-close" type="button" class="btn btn-soft btn-sm" data-i18n="downloadModal.close">關閉</button>
+        </div>
       </div>
       <div id="tut-modal-body" class="tut-modal-body--16x9">
         <div id="tut-video-stage" class="tut-video-stage tut-video-stage--16x9">

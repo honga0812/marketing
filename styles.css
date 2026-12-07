@@ -1014,6 +1014,100 @@ button, input {
   gap: 18px;
 }
 
+.tutorials-grid--3x4 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tutorial-poster-wrap--3x4 {
+  aspect-ratio: 3 / 4;
+}
+
+.tut-modal-body--3x4 {
+  display: grid;
+  grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+
+.tut-video-stage--3x4 {
+  width: min(390px, 100%);
+  margin: 0 auto;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  border: 6px solid #334155;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.device-switch-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.device-switch-bar--dark {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.device-switch-btn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-ink);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.device-switch-bar--dark .device-switch-btn {
+  color: #CBD5E1;
+}
+
+.device-switch-btn.is-active {
+  background: var(--pink);
+  color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(236, 72, 153, 0.3);
+}
+
+.tutorial-card--upcoming {
+  cursor: default;
+  border-style: dashed;
+}
+
+.tutorial-card--upcoming:hover {
+  transform: translateY(-2px);
+  border-color: #F59E0B;
+}
+
+@media (max-width: 1080px) {
+  .tutorials-grid--3x4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .tut-modal-body--3x4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tut-video-stage--3x4 {
+    width: min(320px, 84vw);
+  }
+}
+
+@media (max-width: 540px) {
+  .tutorials-grid--3x4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .tutorial-card {
   background: #FFFFFF;
   border-radius: var(--radius-xl);
