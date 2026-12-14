@@ -972,7 +972,64 @@
   function renderPricing() {
     var grid = document.getElementById("pricing-cards-grid");
     var timeline = document.getElementById("trial-timeline");
+    var promoBar = document.getElementById("founder-promo-bar");
+    var ladderWrap = document.getElementById("founder-ladder-wrap");
+    var detailsWrap = document.getElementById("pricing-details-accordion");
     if (!grid) return;
+
+    var isUsd = STATE.currency === "USD";
+    var isZh = STATE.lang === "zh-Hant-TW";
+
+    if (promoBar) {
+      var promoText = isZh
+        ? (isUsd
+            ? "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 $99.99 → 現在只要 $59.99/年（比單品只多 $10，解鎖全宇宙 6 款＋續約終身不漲價）"
+            : "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 NT$3,290 → 現在只要 NT$1,890/年（比單品只多 NT$300，解鎖全宇宙 6 款＋續約終身不漲價）")
+        : (isUsd
+            ? "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass $99.99 → $59.99/yr (Only +$10 vs 1 App · Unlock All 6 Apps · Price Locked for Life)"
+            : "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass NT$3,290 → NT$1,890/yr (Only +NT$300 vs 1 App · Unlock All 6 Apps · Locked for Life)");
+      var promoCta = isZh ? "查看早鳥鎖價詳情 →" : "See Founder's Offer →";
+      promoBar.innerHTML =
+        '<div class="container founder-promo-inner">' +
+        '  <span class="founder-promo-badge">' + (isZh ? "EARLY-BIRD · 省 43%" : "EARLY-BIRD · SAVE 40%") + "</span>" +
+        '  <span class="founder-promo-text">' + escHtml(promoText) + "</span>" +
+        '  <a href="#pricing" class="founder-promo-cta">' + escHtml(promoCta) + "</a>" +
+        "</div>";
+    }
+
+    if (ladderWrap && DATA.pricing.founderLadder) {
+      var ladderTitle = isZh
+        ? "📈 Family Pass「創始會員 4 階梯鎖價」—— 越早加入越省，續約終身鎖定！"
+        : "📈 Family Pass Founder's 4-Stage Price Ladder — Join Early, Lock Your Rate for Life!";
+      var ladderSub = isZh
+        ? "隨 6 款 App 陸續上架，新戶售價將逐步調回原價 NT$3,290/年（$99.99）；現在 Wave 1 加入即可永遠鎖定 NT$1,890/年（$59.99）續約！"
+        : "As all 6 apps launch, pricing escalates to full price ($99.99 / NT$3,290). Join during Wave 1 to lock $59.99 / NT$1,890 forever!";
+      ladderWrap.innerHTML =
+        '<div class="ladder-head">' +
+        "  <div>" +
+        '    <strong class="ladder-title">' + escHtml(ladderTitle) + "</strong>" +
+        '    <p class="ladder-sub">' + escHtml(ladderSub) + "</p>" +
+        "  </div>" +
+        '  <span class="ladder-lock-chip">' + (isZh ? "🔒 舊戶續約終身不漲價" : "🔒 Grandfathered Price Lock") + "</span>" +
+        "</div>" +
+        '<div class="ladder-grid">' +
+        DATA.pricing.founderLadder
+          .map(function (st, idx) {
+            return (
+              '<div class="ladder-step' + (st.active ? " is-current" : "") + '">' +
+              '  <div class="ladder-step-top">' +
+              '    <span class="ladder-step-num">' + (idx + 1) + "</span>" +
+              '    <span class="ladder-stage-name">' + escHtml(st.stage) + "</span>" +
+              "  </div>" +
+              '  <div class="ladder-price">' + escHtml(st.price[STATE.currency] || st.price.TWD) + "</div>" +
+              '  <div class="ladder-apps">' + escHtml(L(st.apps)) + "</div>" +
+              '  <span class="ladder-tag">' + escHtml(L(st.tag)) + "</span>" +
+              "</div>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
 
     document.querySelectorAll("[data-currency]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-currency") === STATE.currency);
@@ -982,7 +1039,7 @@
       .map(function (tier) {
         var cls = tier.recommended ? "card pricing-card is-recommended" : "card pricing-card";
         var ribbon = tier.recommended
-          ? '<span class="recommended-ribbon">' + (STATE.lang === "zh-Hant-TW" ? "⭐ 最推薦 · 一證解鎖全宇宙" : "⭐ Best Value · All Worlds") + "</span>"
+          ? '<span class="recommended-ribbon">' + (isZh ? "🔥 Wave 1 創始鎖價 · 最超值" : "🔥 Wave 1 Founder's Lock · Best Value") + "</span>"
           : "";
         var featuresHtml = L(tier.features)
           .map(function (f) { return "<li>" + escHtml(f) + "</li>"; })
@@ -990,20 +1047,25 @@
         var btnCls = tier.recommended ? "btn btn-primary" : "btn btn-outline";
         var ctaText = L(tier.cta);
         if (tier.id === "family") {
-          if (STATE.lang === "zh-Hant-TW") {
-            ctaText = STATE.currency === "USD" ? "免費體驗 7 天（今日 $0，之後 $69.99/年）" : "免費體驗 7 天（今日 NT$0，之後 NT$2,190/年）";
+          if (isZh) {
+            ctaText = isUsd ? "鎖定創始價 · 免費體驗 7 天（之後 $59.99/年）" : "鎖定創始價 · 免費體驗 7 天（之後 NT$1,890/年）";
           } else {
-            ctaText = STATE.currency === "TWD" ? "Start 7-Day Free Trial (NT$0 Today, Then NT$2,190/yr)" : "Start 7-Day Free Trial ($0 Today, Then $69.99/yr)";
+            ctaText = isUsd ? "Lock Founder's Rate · 7-Day Free Trial ($59.99/yr)" : "Lock Founder's Rate · 7-Day Free Trial (NT$1,890/yr)";
           }
         }
         var priceObj = tier.price[STATE.currency] || tier.price.TWD;
         var subObj = tier.subtext[STATE.currency] || tier.subtext.TWD;
+        var origHtml = tier.origPrice
+          ? '<div class="price-orig-row"><span class="price-orig-strike">' + escHtml(L(tier.origPrice[STATE.currency] || tier.origPrice.TWD)) + "</span>" +
+            (tier.lockBadge ? '<span class="price-lock-pill">' + escHtml(L(tier.lockBadge)) + "</span>" : "") + "</div>"
+          : "";
 
         return (
           '<article class="' + cls + '" data-plan-tier="' + escHtml(tier.id) + '">' +
           "  <div>" +
           ribbon +
           '    <h3 style="font-size:1.15rem;">' + escHtml(L(tier.name)) + "</h3>" +
+          origHtml +
           '    <div class="price-figure">' + escHtml(L(priceObj)) + "</div>" +
           '    <div style="font-size:0.84rem; font-weight:700; color:var(--indigo); margin-bottom:12px;">' + escHtml(L(subObj)) + "</div>" +
           '    <ul class="tier-feature-list">' + featuresHtml + "</ul>" +
@@ -1015,6 +1077,27 @@
         );
       })
       .join("");
+
+    if (detailsWrap && DATA.pricing.planDetails) {
+      var detailsTitle = isZh ? "📋 購買方案詳情與創始會員保障說明" : "📋 Plan Details & Founder's Price-Lock Guarantee";
+      detailsWrap.innerHTML =
+        '<div class="pricing-details-head">' +
+        '  <strong>' + escHtml(detailsTitle) + "</strong>" +
+        '  <span style="font-size:0.82rem; color:var(--text-muted);">' + (isZh ? "點擊展開完整條款與常見問題" : "Click to expand full details & FAQ") + "</span>" +
+        "</div>" +
+        '<div class="pricing-details-list">' +
+        DATA.pricing.planDetails
+          .map(function (item) {
+            return (
+              '<details class="plan-detail-item"' + (item.open ? " open" : "") + ">" +
+              '  <summary>' + escHtml(L(item.q)) + "</summary>" +
+              '  <p>' + escHtml(L(item.a)) + "</p>" +
+              "</details>"
+            );
+          })
+          .join("") +
+        "</div>";
+    }
 
     if (timeline) {
       timeline.innerHTML = DATA.pricing.trialTimeline
@@ -1273,22 +1356,24 @@
     var isUsd = STATE.currency === "USD";
     var mYr = isUsd ? 119.88 : 3840;
     var aYr = isUsd ? 49.99 : 1590;
-    var fYr = isUsd ? 69.99 : 2190;
+    var fYr = isUsd ? 59.99 : 1890;
     var fmt = function (v) { return isUsd ? "$" + v.toFixed(2) : "NT$" + Math.round(v).toLocaleString(); };
-    var perDay = isUsd ? "$0.19 / day" : "平均 NT$6 / 天";
+    var perDay = isUsd ? "$0.16 / day" : "平均 NT$5.2 / 天";
     var saveSinglePct = Math.round((1 - aYr / mYr) * 100);
 
     // Recommendation logic based on toggles
     var recFamily = STATE.calcApps === "all" || STATE.calcKids >= 2;
-    var recPlanName = recFamily ? "Family Pass" : (STATE.lang === "en-US" ? "Single App Annual" : "單品年費 VIP");
-    var recPrice = recFamily ? (isUsd ? "$69.99 / yr" : "NT$2,190 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,590 / 年");
+    var recPlanName = recFamily
+      ? (STATE.lang === "en-US" ? "Family Pass (Wave 1 Founder's Lock)" : "Family Pass（Wave 1 創始鎖價）")
+      : (STATE.lang === "en-US" ? "Single App Annual" : "單品年費 VIP");
+    var recPrice = recFamily ? (isUsd ? "$59.99 / yr" : "NT$1,890 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,590 / 年");
     var recReason = recFamily
       ? (STATE.lang === "en-US"
-          ? "Best value! Unlocks all 7 current & upcoming apps for up to 5 kids (" + perDay + ") — saves over " + fmt(mYr * 2 - fYr) + "/yr vs monthly."
-          : "最超值首選！一次解鎖現有＋未來全系列 7 款 App、支援 5 位孩子（" + perDay + "），比雙 App 月付年省超過 " + fmt(mYr * 2 - fYr) + "！")
+          ? "Best value! Only +$10 over 1 app — locks $59.99/yr for life (regular $99.99) and unlocks all 6 apps for up to 5 kids (" + perDay + ")!"
+          : "最超值首選！比單品年費只多 NT$300，立即鎖定終身創始價 NT$1,890/年（原價 NT$3,290，年省 NT$1,400），解鎖全系列 6 款 App × 5 位孩子（" + perDay + "）！")
       : (STATE.lang === "en-US"
-          ? "Smart choice for trying 1 app with 1 child — saves " + saveSinglePct + "% (" + fmt(mYr - aYr) + "/yr) vs monthly billing!"
-          : "單寶專攻 1 款 App 的省錢首選！比月費現省 " + saveSinglePct + "%（年省 " + fmt(mYr - aYr) + "），隨時可升級全家桶。");
+          ? "Smart choice for trying 1 app with 1 child — saves " + saveSinglePct + "% (" + fmt(mYr - aYr) + "/yr) vs monthly billing! (Or add just $10 to lock Family Pass for life.)"
+          : "單寶專攻 1 款 App 省 " + saveSinglePct + "%（年省 " + fmt(mYr - aYr) + "）！偷偷提醒：多加 NT$300 就能直接升級 Family Pass 鎖定全宇宙 6 款終身價。");
 
     var bar1Label = STATE.lang === "en-US" ? "Single App Monthly (×12 mo)" : "單品月費（12 個月累計）";
     var bar2Label = STATE.lang === "en-US" ? "Single App Annual (Save " + saveSinglePct + "%)" : "單品年費（現省 " + saveSinglePct + "%）";

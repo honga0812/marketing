@@ -2810,3 +2810,266 @@ button, input {
     flex-direction: column;
   }
 }
+
+/* === v2.8.0 Founder's Early-Bird Announcement Bar, 4-Stage Price Ladder & Plan Details === */
+.founder-promo-bar {
+  background: linear-gradient(90deg, #4338CA 0%, #7C3AED 45%, #DB2777 100%);
+  color: #FFFFFF;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 18px rgba(79, 70, 229, 0.22);
+}
+.founder-promo-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.founder-promo-badge {
+  background: #FDE047;
+  color: #1E1B4B;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.founder-promo-text {
+  line-height: 1.45;
+}
+.founder-promo-cta {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  padding: 4px 13px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.18s ease, transform 0.18s ease;
+}
+.founder-promo-cta:hover {
+  background: #FFFFFF;
+  color: #4338CA;
+  transform: translateY(-1px);
+}
+
+.founder-ladder-wrap {
+  background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 55%, #FFFBEB 100%);
+  border: 2px solid rgba(79, 70, 229, 0.22);
+  border-radius: 22px;
+  padding: 20px 22px;
+  margin: 18px 0 24px;
+  box-shadow: 0 10px 28px rgba(79, 70, 229, 0.08);
+}
+.ladder-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ladder-title {
+  display: block;
+  font-size: 1.06rem;
+  color: #1E1B4B;
+  margin-bottom: 4px;
+}
+.ladder-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+}
+.ladder-lock-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #059669;
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+}
+.ladder-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.ladder-step {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1.5px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.86;
+}
+.ladder-step.is-current {
+  background: #FFFFFF;
+  border: 2px solid #4F46E5;
+  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.16);
+  opacity: 1;
+  transform: translateY(-2px);
+}
+.ladder-step-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ladder-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  color: #334155;
+  font-size: 0.74rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ladder-step.is-current .ladder-step-num {
+  background: #4F46E5;
+  color: #FFFFFF;
+}
+.ladder-stage-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #334155;
+}
+.ladder-price {
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+.ladder-step.is-current .ladder-price {
+  color: #4F46E5;
+}
+.ladder-apps {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+}
+.ladder-tag {
+  margin-top: auto;
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+}
+.ladder-step.is-current .ladder-tag {
+  background: #FEF3C7;
+  color: #B45309;
+}
+
+.price-orig-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+.price-orig-strike {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #94A3B8;
+  text-decoration: line-through;
+}
+.price-lock-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #065F46;
+  background: #D1FAE5;
+  border: 1px solid #6EE7B7;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.pricing-details-wrap {
+  background: #FFFFFF;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-top: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+}
+.pricing-details-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.pricing-details-list {
+  display: grid;
+  gap: 10px;
+}
+.plan-detail-item {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+.plan-detail-item[open] {
+  background: #FFFFFF;
+  border-color: rgba(79, 70, 229, 0.35);
+}
+.plan-detail-item summary {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #1E293B;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.plan-detail-item summary::after {
+  content: "+";
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #4F46E5;
+  flex-shrink: 0;
+}
+.plan-detail-item[open] summary::after {
+  content: "−";
+}
+.plan-detail-item p {
+  margin: 10px 0 2px;
+  font-size: 0.86rem;
+  line-height: 1.65;
+  color: #475569;
+}
+
+@media (max-width: 900px) {
+  .ladder-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .ladder-grid {
+    grid-template-columns: 1fr;
+  }
+  .founder-promo-inner {
+    font-size: 0.8rem;
+  }
+}
