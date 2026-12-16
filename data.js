@@ -1343,15 +1343,15 @@
           features: {
             "zh-Hant-TW": [
               "立即解鎖 Wave 1 雙星：KaiSpeak 全 5 島 ＋ KaiDance 全 40 首與派對",
-              "未來免加價解鎖 KaiDraw 🎨、KaiPiano 🎹、KaiMusic 🎵、KaiStory/Why（共 6 款宇宙）",
+              "未來免加價解鎖 Wave 2（KaiDraw、KaiPiano）、Wave 3（KaiWhy、KaiMusic）與 KaiStory（共 7 款宇宙）",
               "🔒 終身續約鎖價：未來漲回原價 NT$3,290/年，續訂戶永遠維持 NT$1,890/年",
-              "最多 5 位孩子檔案 · KaiQuest ID 跨 iOS & Android 同步"
+              "🔄 單品隨時無痛升級：Apple／Google 自動按未使用天數比例退還原方案餘額"
             ],
             "en-US": [
               "Instant Wave 1 access: KaiSpeak (5 islands) + KaiDance (40 songs & party)",
-              "Free auto-unlock for KaiDraw 🎨, KaiPiano 🎹, KaiMusic 🎵 & Wave 3 (6 Apps total)",
-              "🔒 Lifetime Price Lock: Keep $59.99/yr forever even when full universe hits $99.99/yr",
-              "Up to 5 kid profiles · Cross-platform sync via KaiQuest ID"
+              "Free auto-unlock for Wave 2 (KaiDraw, KaiPiano), Wave 3 (KaiWhy, KaiMusic) & KaiStory (7 Apps total)",
+              "🔒 Lifetime Price Lock: Keep $59.99/yr forever even when all 7 apps hit $99.99/yr",
+              "🔄 Prorated Upgrade: Upgrade from single-app plans anytime with automatic unused-time refund"
             ]
           },
           cta: {
@@ -1378,41 +1378,49 @@
         {
           stage: "Wave 3",
           active: false,
-          apps: { "zh-Hant-TW": "5 款上線（+ KaiMusic）", "en-US": "5 Apps (+ KaiMusic)" },
+          apps: { "zh-Hant-TW": "6 款上線（+ KaiWhy, KaiMusic）", "en-US": "6 Apps (+ KaiWhy, KaiMusic)" },
           price: { TWD: "NT$2,890 / 年", USD: "$89.99 / yr" },
           tag: { "zh-Hant-TW": "擴充階梯價", "en-US": "Expansion Tier" }
         },
         {
           stage: "Full Universe",
           active: false,
-          apps: { "zh-Hant-TW": "6 款完整宇宙（+ KaiStory/Why）", "en-US": "All 6 Apps Complete" },
+          apps: { "zh-Hant-TW": "7 款完整宇宙（+ KaiStory）", "en-US": "All 7 Apps (+ KaiStory)" },
           price: { TWD: "NT$3,290 / 年", USD: "$99.99 / yr" },
-          tag: { "zh-Hant-TW": "正式原價（單買總值 NT$9,540）", "en-US": "Full Price ($299.94 value)" }
+          tag: { "zh-Hant-TW": "正式原價（7 款單買總值 NT$11,130）", "en-US": "Full Price ($349.93 value)" }
         }
       ],
       planDetails: [
         {
           open: true,
-          q: { "zh-Hant-TW": "🔒 什麼是「Wave 1 創始早鳥終身鎖價」？未來新 App 上架真的不漲價嗎？", "en-US": "🔒 How does the Wave 1 Founder's Lifetime Price Lock work?" },
+          q: { "zh-Hant-TW": "🔒 什麼是「Wave 1 創始早鳥終身鎖價」？未來 5 款新 App 上架真的不漲價嗎？", "en-US": "🔒 How does the Wave 1 Founder's Lifetime Price Lock work?" },
           a: {
-            "zh-Hant-TW": "是的！目前 KaiQuest 正處於 Wave 1 首發階段（KaiSpeak 與 KaiDance 兩款先發），因此提供比原價 NT$3,290/年 便宜 NT$1,400 的創始優惠價 NT$1,890/年（北美 $59.99/年）。未來每上架新 App，新訂閱者的定價將依序調漲至 NT$2,490 → NT$2,890 → 原價 NT$3,290；但只要您於 Wave 1 加入並維持連續訂閱不中斷，透過 Apple App Store / Google Play 原生「舊戶保留原價」機制，您將永遠以 NT$1,890/年 續約，並免費自動解鎖後續全部 4 款新 App！",
-            "en-US": "Yes! During Wave 1 launch (KaiSpeak + KaiDance live), early families lock in $59.99/yr instead of the full 6-app price of $99.99/yr. As KaiDraw, KaiPiano, KaiMusic, and Wave 3 launch, pricing rises for new subscribers ($79.99 → $89.99 → $99.99/yr), while active Wave 1 subscribers keep $59.99/yr for life via native App Store & Google Play price-preservation rules and get every new app automatically!"
+            "zh-Hant-TW": "是的！目前 KaiQuest 正處於 Wave 1 首發階段（KaiSpeak 與 KaiDance 兩款先發），因此提供比原價 NT$3,290/年 便宜 NT$1,400 的創始優惠價 NT$1,890/年（北美 $59.99/年）。未來依序推出 Wave 2（KaiDraw、KaiPiano）、Wave 3（KaiWhy、KaiMusic）與完整宇宙（KaiStory）共 7 款 App 時，新訂閱者定價將調漲至 NT$2,490 → NT$2,890 → 原價 NT$3,290；只要您於 Wave 1 加入並維持連續訂閱，透過 Apple / Google 原生「舊戶保留原價」機制，將永遠以 NT$1,890/年 續約，並免費解鎖全部 7 款 App！",
+            "en-US": "Yes! During Wave 1 launch (KaiSpeak + KaiDance live), early families lock in $59.99/yr instead of the full 7-app price of $99.99/yr. As Wave 2 (KaiDraw, KaiPiano), Wave 3 (KaiWhy, KaiMusic), and KaiStory launch, pricing rises for new subscribers ($79.99 → $89.99 → $99.99/yr), while active Wave 1 subscribers keep $59.99/yr for life via native App Store & Google Play price-preservation rules and unlock all 7 apps automatically!"
+          }
+        },
+        {
+          open: true,
+          q: { "zh-Hant-TW": "🔄 如果我先買單品月費或單品年費，之後想升級 Family Pass 全家桶怎麼計算費用？", "en-US": "🔄 What if I start with a Single App plan and upgrade to Family Pass later?" },
+          a: {
+            "zh-Hant-TW": "完全不用擔心重複扣款！單品月費（NT$320）、單品年費（NT$1,590）與 Family Pass 全家桶（NT$1,890）皆位於同一個 App Store / Google Play 訂閱群組中。當您從單品方案升級為 Family Pass 時，全家桶會立即生效並重新起算一整年，原本單品方案「尚未使用的剩餘天數費用」會由 Apple／Google 自動按比例退回您的原付款卡片（例如月費使用 10 天後升級，會自動退回剩餘 20 天約 NT$213）。",
+            "en-US": "No double charging ever! Single Monthly ($9.99), Single Annual ($49.99), and Family Pass ($59.99) share one App Store / Google Play Subscription Group. When you upgrade to Family Pass, full 7-app access starts immediately and Apple / Google automatically issues a prorated refund for the unused days of your previous single-app plan."
           }
         },
         {
           open: false,
-          q: { "zh-Hant-TW": "🌸 Family Pass 完整包含哪些 App？小朋友不同年齡也能共用嗎？", "en-US": "🌸 Which 6 apps are included, and can siblings share one pass?" },
+          q: { "zh-Hant-TW": "🌸 Family Pass 完整包含哪 7 款 App？買完怎麼下載並同步解鎖其他 App？", "en-US": "🌸 Which 7 apps are included, and how do I unlock the other apps after subscribing?" },
           a: {
-            "zh-Hant-TW": "一組 Family Pass 支援最多 5 位孩子獨立學習檔案與跨裝置（iOS / iPadOS / Android）進度同步：包含立即暢玩的 Wave 1（KaiSpeak AI 英語口說＋KaiDance AI 律動星球）、即將登場的 Wave 2（KaiDraw AI 創意畫室＋KaiPiano 鋼琴冒險＋KaiMusic 兒童音樂）以及 Wave 3（KaiStory／KaiWhy 故事與探索百科），涵蓋 3–10 歲五大核心天賦。",
-            "en-US": "One Family Pass supports up to 5 individual child profiles with cross-device sync (iOS, iPadOS & Android): Wave 1 (KaiSpeak + KaiDance) live first, followed by Wave 2 (KaiDraw, KaiPiano, KaiMusic) and Wave 3 (KaiStory / KaiWhy), covering all 5 core childhood talent domains for ages 3–10."
+            "zh-Hant-TW": "完整 7 款宇宙包含：Wave 1（KaiSpeak AI 英語口說＋KaiDance AI 律動星球）、Wave 2（KaiDraw AI 創意畫室＋KaiPiano 鋼琴冒險）、Wave 3（KaiWhy AI 探索百科＋KaiMusic 兒童音樂）以及 Full Universe（KaiStory AI 雙語品格繪本）。購買成功後，App 內會立即跳出「全宇宙下載導覽視窗」，下載其他 App 後只要使用同一個 Apple ID（點恢復購買）或登入同一組 KaiQuest ID 家長帳號，即可 0 元自動同步解鎖！",
+            "en-US": "All 7 apps across 4 waves: Wave 1 (KaiSpeak + KaiDance), Wave 2 (KaiDraw + KaiPiano), Wave 3 (KaiWhy + KaiMusic), and Full Universe (KaiStory). Right after subscribing, an in-app Family Hub pops up with direct download links; simply open the other apps with the same Apple ID (or sign in with your KaiQuest ID) to unlock automatically at $0."
           }
         },
         {
           open: false,
           q: { "zh-Hant-TW": "💡 單品年費（NT$1,590）與 Family Pass（NT$1,890）只差 NT$300，該怎麼選？", "en-US": "💡 Single App Annual ($49.99) vs Family Pass ($59.99) — which is smarter?" },
           a: {
-            "zh-Hant-TW": "如果您只想專注使用單一 App，單品年費 NT$1,590/年（省 59%）已非常划算；但只要多加 NT$300/年（平均每個月多 NT$25），就能直接從 1 款升級為全系列 6 款宇宙＋終身鎖價資格，因此超過 85% 家長會直接選擇 Family Pass。",
-            "en-US": "For just +$10/year (+$0.83/month) over a single app annual plan ($49.99), Family Pass ($59.99) unlocks both Wave 1 apps immediately plus 4 upcoming apps at a permanently locked early-bird rate."
+            "zh-Hant-TW": "如果您只想專注使用單一 App，單品年費 NT$1,590/年（省 59%）已非常划算；但只要多加 NT$300/年（平均每個月多 NT$25），就能直接從 1 款升級為全系列 7 款宇宙＋終身鎖價資格，因此超過 85% 家長會直接選擇 Family Pass。",
+            "en-US": "For just +$10/year (+$0.83/month) over a single app annual plan ($49.99), Family Pass ($59.99) unlocks both Wave 1 apps immediately plus 5 upcoming apps (7 total) at a permanently locked early-bird rate."
           }
         },
         {

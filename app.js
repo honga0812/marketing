@@ -983,11 +983,11 @@
     if (promoBar) {
       var promoText = isZh
         ? (isUsd
-            ? "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 $99.99 → 現在只要 $59.99/年（比單品只多 $10，解鎖全宇宙 6 款＋續約終身不漲價）"
-            : "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 NT$3,290 → 現在只要 NT$1,890/年（比單品只多 NT$300，解鎖全宇宙 6 款＋續約終身不漲價）")
+            ? "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 $99.99 → 現在只要 $59.99/年（比單品只多 $10，解鎖全宇宙 7 款＋續約終身不漲價）"
+            : "🎄 Wave 1 創始早鳥鎖價進行中：Family Pass 原價 NT$3,290 → 現在只要 NT$1,890/年（比單品只多 NT$300，解鎖全宇宙 7 款＋續約終身不漲價）")
         : (isUsd
-            ? "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass $99.99 → $59.99/yr (Only +$10 vs 1 App · Unlock All 6 Apps · Price Locked for Life)"
-            : "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass NT$3,290 → NT$1,890/yr (Only +NT$300 vs 1 App · Unlock All 6 Apps · Locked for Life)");
+            ? "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass $99.99 → $59.99/yr (Only +$10 vs 1 App · Unlock All 7 Apps · Price Locked for Life)"
+            : "🎄 Wave 1 Founder's Early-Bird Lock: Family Pass NT$3,290 → NT$1,890/yr (Only +NT$300 vs 1 App · Unlock All 7 Apps · Locked for Life)");
       var promoCta = isZh ? "查看早鳥鎖價詳情 →" : "See Founder's Offer →";
       promoBar.innerHTML =
         '<div class="container founder-promo-inner">' +
@@ -1002,8 +1002,8 @@
         ? "📈 Family Pass「創始會員 4 階梯鎖價」—— 越早加入越省，續約終身鎖定！"
         : "📈 Family Pass Founder's 4-Stage Price Ladder — Join Early, Lock Your Rate for Life!";
       var ladderSub = isZh
-        ? "隨 6 款 App 陸續上架，新戶售價將逐步調回原價 NT$3,290/年（$99.99）；現在 Wave 1 加入即可永遠鎖定 NT$1,890/年（$59.99）續約！"
-        : "As all 6 apps launch, pricing escalates to full price ($99.99 / NT$3,290). Join during Wave 1 to lock $59.99 / NT$1,890 forever!";
+        ? "隨 7 款 App（Wave 1→2→3→Full）陸續上架，新戶售價將逐步調回原價 NT$3,290/年（$99.99）；現在加入永遠鎖定 NT$1,890/年（$59.99），先買單品亦可隨時按比例退費無痛升級！"
+        : "As all 7 apps launch (Wave 1→2→3→Full), pricing escalates to $99.99 / NT$3,290. Join in Wave 1 to lock $59.99 / NT$1,890 for life — or upgrade from single-app plans anytime with prorated refund!";
       ladderWrap.innerHTML =
         '<div class="ladder-head">' +
         "  <div>" +
@@ -1369,11 +1369,11 @@
     var recPrice = recFamily ? (isUsd ? "$59.99 / yr" : "NT$1,890 / 年") : (isUsd ? "$49.99 / yr" : "NT$1,590 / 年");
     var recReason = recFamily
       ? (STATE.lang === "en-US"
-          ? "Best value! Only +$10 over 1 app — locks $59.99/yr for life (regular $99.99) and unlocks all 6 apps for up to 5 kids (" + perDay + ")!"
-          : "最超值首選！比單品年費只多 NT$300，立即鎖定終身創始價 NT$1,890/年（原價 NT$3,290，年省 NT$1,400），解鎖全系列 6 款 App × 5 位孩子（" + perDay + "）！")
+          ? "Best value! Only +$10 over 1 app — locks $59.99/yr for life (regular $99.99) and unlocks all 7 apps (" + perDay + ")!"
+          : "最超值首選！比單品年費只多 NT$300，立即鎖定終身創始價 NT$1,890/年（原價 NT$3,290，年省 NT$1,400），解鎖全系列 7 款 App（" + perDay + "）！")
       : (STATE.lang === "en-US"
-          ? "Smart choice for trying 1 app with 1 child — saves " + saveSinglePct + "% (" + fmt(mYr - aYr) + "/yr) vs monthly billing! (Or add just $10 to lock Family Pass for life.)"
-          : "單寶專攻 1 款 App 省 " + saveSinglePct + "%（年省 " + fmt(mYr - aYr) + "）！偷偷提醒：多加 NT$300 就能直接升級 Family Pass 鎖定全宇宙 6 款終身價。");
+          ? "Smart choice for trying 1 app — saves " + saveSinglePct + "% (" + fmt(mYr - aYr) + "/yr)! Upgrade to Family Pass anytime with automatic prorated refund for unused days."
+          : "單品專攻 1 款 App 省 " + saveSinglePct + "%（年省 " + fmt(mYr - aYr) + "）！日後隨時可升級全宇宙 7 款 Family Pass，系統會自動按未用天數比例退還原方案餘額。");
 
     var bar1Label = STATE.lang === "en-US" ? "Single App Monthly (×12 mo)" : "單品月費（12 個月累計）";
     var bar2Label = STATE.lang === "en-US" ? "Single App Annual (Save " + saveSinglePct + "%)" : "單品年費（現省 " + saveSinglePct + "%）";
