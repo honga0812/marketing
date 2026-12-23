@@ -97,6 +97,29 @@
       .replace(/"/g, "&quot;");
   }
 
+  /* App Store 上架狀態：data.js meta.appStoreIds 填入正式 App ID 後自動啟用跳轉 */
+  function appStoreId(appKey) {
+    var ids = (DATA.meta && DATA.meta.appStoreIds) || {};
+    var id = String(ids[appKey] || "").trim();
+    return /^\d+$/.test(id) ? id : "";
+  }
+  function anyAppStoreId() {
+    return appStoreId("kaispeak") || appStoreId("kaidance");
+  }
+  function redeemAppId() {
+    var id = String((DATA.meta && DATA.meta.redeemAppId) || "").trim();
+    return /^\d+$/.test(id) ? id : anyAppStoreId();
+  }
+  function appStoreUrl(appKey) {
+    var id = appStoreId(appKey);
+    return id ? "https://apps.apple.com/app/id" + id : "";
+  }
+  function isMobileOrTablet() {
+    var ua = navigator.userAgent || "";
+    if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
+    return navigator.maxTouchPoints > 1 && window.innerWidth < 1024;
+  }
+
   /* =========================================================
      1. Fixed Native Audio Engine (MP3 Primary + Clean en-US TTS Fallback)
      ========================================================= */
@@ -533,6 +556,95 @@
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       btn.classList.toggle("is-active", btn.getAttribute("data-lang-btn") === STATE.lang);
     });
+
+    /* 已上架（填入 App ID）時，下載文案自動切回「免費下載」 */
+    function setLabel(selector, key) {
+      document.querySelectorAll(selector).forEach(function (el) { el.textContent = t(key); });
+    }
+    if (anyAppStoreId()) {
+      setLabel('[data-i18n="nav.download"]', "download.navLaunched");
+      setLabel('[data-i18n="hero.ctaDownload"]', "download.heroLaunched");
+      setLabel('[data-i18n="downloadModal.title"]', "download.modalTitleLaunched");
+      setLabel('[data-i18n="downloadModal.subtitle"]', "download.modalSubtitleLaunched");
+    }
+    if (appStoreId("kaispeak")) {
+      setLabel('[data-i18n="kaispeak.downloadBtn"]', "download.speakLaunched");
+      setLabel('[data-gated-action="download-kaispeak"]', "download.storeBtnLaunched");
+    }
+    if (appStoreId("kaidance")) {
+      setLabel('[data-i18n="kaidance.downloadBtn"]', "download.danceLaunched");
+      setLabel('[data-gated-action="download-kaidance"]', "download.storeBtnLaunched");
+    }
+    var waitlistInput = document.getElementById("waitlist-email-input");
+    if (waitlistInput) waitlistInput.placeholder = t("download.waitlistPlaceholder");
+    setLabel("#waitlist-submit-btn", "download.waitlistBtn");
+    setLabel("#waitlist-note", "download.waitlistNote");
+  }
+
+  /* 家長門禁通過後的明確下一步：上架前候補名單／上架後商店連結＋QR（PC）或直跳（手機平板） */
+  function showDownloadResult(appKey, isPlan) {
+    var modal = document.getElementById("download-modal");
+    var result = document.getElementById("download-result");
+    if (!modal || !result) return;
+    var key = appKey;
+    if (!appStoreId(key) && isPlan && anyAppStoreId()) {
+      key = appStoreId("kaispeak") ? "kaispeak" : "kaidance";
+    }
+    var appName = key === "kaidance" ? "KaiDance" : "KaiSpeak";
+    var url = appStoreUrl(key);
+    var titleEl = document.getElementById("download-result-title");
+    var descEl = document.getElementById("download-result-desc");
+    var storeEl = document.getElementById("download-result-store");
+    var waitlistEl = document.getElementById("download-result-waitlist");
+    var msgEl = document.getElementById("waitlist-msg");
+    if (msgEl) msgEl.textContent = "";
+    if (url && isMobileOrTablet()) {
+      window.location.href = url;
+      return;
+    }
+    if (url) {
+      if (titleEl) titleEl.textContent = appName + " · " + t("download.storeLinkLabel");
+      if (descEl) descEl.textContent = t("download.qrCaption");
+      var linkEl = document.getElementById("download-result-link");
+      if (linkEl) { linkEl.href = url; linkEl.textContent = t("download.storeBtnLaunched"); }
+      var qrEl = document.getElementById("download-result-qr");
+      if (qrEl) renderQrSvg(qrEl, url);
+      var capEl = document.getElementById("download-result-qr-caption");
+      if (capEl) capEl.textContent = url;
+      if (storeEl) storeEl.hidden = false;
+      if (waitlistEl) waitlistEl.hidden = true;
+    } else {
+      if (titleEl) titleEl.textContent = appName + " " + t("download.comingSoonTitle");
+      if (descEl) descEl.textContent = t(isPlan ? "download.planComingSoonDesc" : "download.comingSoonDesc");
+      if (storeEl) storeEl.hidden = true;
+      if (waitlistEl) waitlistEl.hidden = false;
+    }
+    result.hidden = false;
+    modal.hidden = false;
+    result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function handleWaitlistSubmit() {
+    var input = document.getElementById("waitlist-email-input");
+    var msgEl = document.getElementById("waitlist-msg");
+    var email = input ? String(input.value).trim() : "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (msgEl) msgEl.textContent = t("download.waitlistInvalid");
+      if (input) input.focus();
+      return;
+    }
+    var mailbox = String((DATA.meta && DATA.meta.waitlistEmail) || "").trim();
+    if (mailbox) {
+      var subject = encodeURIComponent("KaiQuest 候補名單");
+      var body = encodeURIComponent("我想加入 KaiQuest 候補名單，上架時請通知我。\n我的 Email：" + email);
+      window.location.href = "mailto:" + mailbox + "?subject=" + subject + "&body=" + body;
+      if (msgEl) msgEl.textContent = t("download.waitlistMailOpened");
+    } else if (msgEl) {
+      msgEl.innerHTML =
+        escHtml(t("download.waitlistNoMailbox")) +
+        ' <a href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener">Facebook</a> ·' +
+        ' <a href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener">Instagram</a>';
+    }
   }
 
   function showGateToast(msg) {
@@ -586,6 +698,14 @@
     if (dlClose && dlModal) {
       dlClose.addEventListener("click", function () { dlModal.hidden = true; });
     }
+    var waitlistBtn = document.getElementById("waitlist-submit-btn");
+    if (waitlistBtn) waitlistBtn.addEventListener("click", handleWaitlistSubmit);
+    var waitlistInput = document.getElementById("waitlist-email-input");
+    if (waitlistInput) {
+      waitlistInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); handleWaitlistSubmit(); }
+      });
+    }
 
     var submitBtn = document.getElementById("gate-submit-btn");
     var cancelBtn = document.getElementById("gate-cancel-btn");
@@ -638,6 +758,8 @@
       var openDl = e.target.closest("[data-open-download]");
       if (openDl && dlModal) {
         e.preventDefault();
+        var resultEl = document.getElementById("download-result");
+        if (resultEl) resultEl.hidden = true;
         dlModal.hidden = false;
         return;
       }
@@ -653,9 +775,28 @@
       var label = trigger.textContent.trim();
 
       openParentalGate(label, function () {
+        if (action.indexOf("download-") === 0) {
+          showDownloadResult(action.slice("download-".length), false);
+          return;
+        }
+        if (action.indexOf("plan-") === 0) {
+          showDownloadResult("kaispeak", true);
+          return;
+        }
         if (action === "redeem" && STATE.redeem.valid) {
-          var link = document.getElementById("redeem-apple-link");
-          if (link) showGateToast(link.textContent);
+          if (redeemAppId()) {
+            var link = document.getElementById("redeem-apple-link");
+            if (link && /^https:\/\/apps\.apple\.com\//.test(link.textContent.trim())) {
+              window.location.href = link.textContent.trim();
+              return;
+            }
+          }
+          var nextEl = document.getElementById("redeem-next-step");
+          if (nextEl) {
+            nextEl.textContent = t("redeem.nextStepPreLaunch");
+            nextEl.hidden = false;
+            nextEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
           return;
         }
         if (href && href.charAt(0) === "#") {
@@ -1578,6 +1719,186 @@
 
   function initHomeInteractions() {
     var chipsEl = document.getElementById("kaispeak-sample-chips");
+    if (chipsEl) {
+      chipsEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-sample-id]");
+        if (!btn) return;
+        stopAllAudio(true);
+        STATE.activeSampleId = btn.getAttribute("data-sample-id");
+        renderKaiSpeakSampler();
+        renderKaiDanceMusic();
+      });
+    }
+
+    var speakCardEl = document.getElementById("kaispeak-sample-card");
+    if (speakCardEl) {
+      speakCardEl.addEventListener("click", function (e) {
+        var playBtn = e.target.closest("#kaispeak-play-sample-btn");
+        if (!playBtn) return;
+        var sample = DATA.kaispeakSamples.find(function (s) { return s.id === STATE.activeSampleId; }) || DATA.kaispeakSamples[0];
+        playKaiSpeakSample(sample);
+      });
+    }
+
+    document.querySelectorAll("[data-speak-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var mode = tab.getAttribute("data-speak-tab");
+        STATE.speakTab = mode;
+        document.querySelectorAll("[data-speak-tab]").forEach(function (b) {
+          b.classList.toggle("is-active", b.getAttribute("data-speak-tab") === mode);
+        });
+        var sc = document.getElementById("kaispeak-screen-panel");
+        var mp = document.getElementById("kaispeak-map-panel");
+        if (sc) sc.hidden = mode !== "screen";
+        if (mp) mp.hidden = mode !== "map";
+      });
+    });
+
+    var musicEl = document.getElementById("kaidance-music-sampler");
+    if (musicEl) {
+      musicEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-dance-track]");
+        if (!btn) return;
+        var id = btn.getAttribute("data-dance-track");
+        var track = DATA.kaidanceSamples.find(function (tr) { return tr.id === id; });
+        playKaiDanceTrack(track);
+      });
+    }
+
+    document.querySelectorAll("[data-dance-tab]").forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        setDanceTab(tab.getAttribute("data-dance-tab"), true);
+      });
+    });
+
+    var squadRowEl = document.getElementById("kaidance-squad-row");
+    if (squadRowEl) {
+      squadRowEl.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-squad-select]");
+        if (!btn) return;
+        STATE.activeSquadId = btn.getAttribute("data-squad-select");
+        renderKaiDanceMusic();
+        goToSlide("kaidance", 3, true);
+      });
+    }
+
+    var slider = document.getElementById("ar-slider-range");
+    if (slider) {
+      slider.addEventListener("input", function () { updateArSplit(Number(slider.value)); });
+    }
+
+    var compareEl = document.getElementById("ar-compare");
+    if (compareEl) {
+      var dragging = false;
+      function pointerToPct(clientX) {
+        var rect = compareEl.getBoundingClientRect();
+        if (!rect.width) return;
+        updateArSplit(((clientX - rect.left) / rect.width) * 100);
+      }
+      compareEl.addEventListener("mousedown", function (e) { dragging = true; pointerToPct(e.clientX); });
+      window.addEventListener("mousemove", function (e) { if (dragging) pointerToPct(e.clientX); });
+      window.addEventListener("mouseup", function () { dragging = false; });
+      compareEl.addEventListener("touchstart", function (e) { dragging = true; if (e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
+      compareEl.addEventListener("touchmove", function (e) { if (dragging && e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener("touchend", function () { dragging = false; });
+    }
+
+    document.querySelectorAll("[data-currency]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        STATE.currency = btn.getAttribute("data-currency");
+        renderPricing();
+        renderPricingDecisionHub();
+      });
+    });
+
+    var radarWrap = document.getElementById("talent-radar-wrap");
+    if (radarWrap) {
+      radarWrap.addEventListener("click", function (e) {
+        var node = e.target.closest("[data-radar-select]");
+        if (!node) return;
+        STATE.activeRadarDomain = node.getAttribute("data-radar-select");
+        renderTalentRadar();
+      });
+    }
+
+    var decisionHub = document.getElementById("pricing-decision-hub");
+    if (decisionHub) {
+      decisionHub.addEventListener("click", function (e) {
+        var kBtn = e.target.closest("[data-calc-kids]");
+        if (kBtn) {
+          STATE.calcKids = Number(kBtn.getAttribute("data-calc-kids"));
+          renderPricingDecisionHub();
+          return;
+        }
+        var aBtn = e.target.closest("[data-calc-apps]");
+        if (aBtn) {
+          STATE.calcApps = aBtn.getAttribute("data-calc-apps");
+          renderPricingDecisionHub();
+        }
+      });
+    }
+  }
+
+  /* =========================================================
+     5. Standalone /redeem & /posters Controllers
+     ========================================================= */
+  function applyPromoCode(raw) {
+    var normalized = String(raw || "").trim().toUpperCase();
+    var input = document.getElementById("redeem-code-input");
+    var errEl = document.getElementById("redeem-error");
+    var benefitEl = document.getElementById("redeem-benefit-card");
+    var linkEl = document.getElementById("redeem-apple-link");
+    var ctaBtn = document.getElementById("redeem-cta-btn");
+    var qrSvg = document.getElementById("redeem-qr-svg");
+
+    if (input) input.value = normalized;
+    var formatOk = /^[A-Z0-9]{1,12}$/.test(normalized);
+    STATE.redeem.code = normalized;
+    STATE.redeem.valid = formatOk;
+
+    if (!formatOk) {
+      var errMsg = t("redeem.invalidError");
+      if (errEl) { errEl.textContent = errMsg; errEl.hidden = false; }
+      if (ctaBtn) ctaBtn.disabled = true;
+      if (linkEl) linkEl.textContent = "—";
+      if (benefitEl) benefitEl.innerHTML = '<strong style="color:#991B1B;">' + escHtml(errMsg) + "</strong>";
+      renderQrSvg(qrSvg, "");
+      if (qrSvg) qrSvg.hidden = true;
+      return;
+    }
+
+    if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
+    var nextStepEl = document.getElementById("redeem-next-step");
+    if (nextStepEl) nextStepEl.hidden = true;
+    if (ctaBtn) ctaBtn.disabled = false;
+    if (!redeemAppId()) {
+      /* 上架前不產生假兌換連結/QR，明確提示保留優惠碼 */
+      if (linkEl) linkEl.textContent = t("redeem.notice");
+      if (benefitEl) {
+        benefitEl.innerHTML =
+          "<strong>" + escHtml(normalized) + "</strong>" +
+          '<p style="font-size:0.95rem; font-weight:700; color:#312E81;">' + escHtml(t("redeem.keepCode")) + "</p>";
+      }
+      if (qrSvg) qrSvg.hidden = true;
+      return;
+    }
+    var appleUrl =
+      DATA.meta.appleRedeemBase +
+      "&id=" + encodeURIComponent(redeemAppId()) +
+      "&code=" + encodeURIComponent(normalized);
+
+    if (linkEl) linkEl.textContent = appleUrl;
+    if (benefitEl) {
+      benefitEl.innerHTML =
+        "<strong>" + escHtml(normalized) + "</strong>" +
+        '<p style="font-size:0.95rem; font-weight:700; color:#312E81;">' + escHtml(t("redeem.genericBenefit")) + "</p>";
+    }
+    if (qrSvg) qrSvg.hidden = false;
+    renderQrSvg(qrSvg, appleUrl);
+  }
+
+  function renderRedeemStatic() {
+    var stepsEl = document.getElementById("redeem-steps-grid");
     if (stepsEl) {
       stepsEl.innerHTML = DATA.promoCodes.redeemSteps
         .map(function (s) {
