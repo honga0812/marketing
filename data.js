@@ -18,8 +18,8 @@
         "pageTitle.posters": "KaiQuest Wave 1 官方視覺海報展 — KaiSpeak × KaiDance",
         "pageTitle.tutorials": "KaiQuest 操作教學中心 — KaiDance × KaiSpeak 實機導覽短片",
         "brand.name": "KaiQuest 奇妙星宇宙",
-        "brand.masterSlogan": "跟孩子一起，用 AI 探索全世界",
-        "brand.valueSubhead": "孩子一眼愛玩，家長一秒放心",
+        "brand.masterSlogan": "讓孩子開口說、盡情跳、自由畫、快樂彈、勇敢問",
+        "brand.valueSubhead": "AI 賦能・即將登場——一朵五瓣花，五維能力，為 3–10 歲孩子設計的親子 AI 成長宇宙",
 
         "nav.apps": "Wave 1 雙星",
         "nav.universe": "即將登場",
@@ -40,11 +40,11 @@
         "badges.previewOnly": "示意畫面｜實際畫面以最終開發完成為準",
         "badges.previewPiano": "示意畫面｜全新介面開發中・實際畫面以最終開發完成為準",
 
-        "hero.eyebrow": "Wave 1 首發雙星 · iOS / iPadOS",
+        "hero.eyebrow": "AI 賦能・即將登場 · 為 3–10 歲孩子設計",
         "hero.ctaDownload": "App Store 免費下載",
         "hero.ctaPlans": "查看 Family Pass",
-        "hero.trust1": "🛡️ 100% 零廣告",
-        "hero.trust2": "🔒 0 IDFA · 裝置端 AR",
+        "hero.trust1": "🎤 開口說英文",
+        "hero.trust2": "💃 全家一起跳",
         "hero.trust3": "🎁 7 天免費試用",
         "hero.brandIntroBtn": "5 秒品牌花瓣開場",
         "portal.title": "KaiQuest 五瓣奇妙星宇宙",
@@ -53,14 +53,14 @@
         "portal.tabFlower": "🌸 互動花瓣任意門",
         "portal.tabVideo": "🎬 5 秒官方開場影片",
         "portal.enter": "前往探索 →",
-        "hero.danceSub": "4–6 歲 · AR 彩線挑戰 × 40 首品格舞曲",
-        "hero.speakSub": "5–10 歲 · AI 生活對話 × 發音評測",
+        "hero.danceSub": "3 歲+ 親子同樂 · AR 彩線挑戰 × 40 首品格舞曲",
+        "hero.speakSub": "4–10 歲 · AI 生活對話 × 發音評測",
         "hero.drawSub": "Coming Next · 拍照轉線圖 × 擬真畫筆 AI 畫室",
 
         "apps.sectionTitle": "動靜雙修，打開 iPad 就能玩的 AI 雙星",
         "apps.sectionSubtitle": "看實景畫面、聽真人原聲，免費下載即可開玩。",
 
-        "kaispeak.ageBadge": "5–10 歲 · AI 英語口說",
+        "kaispeak.ageBadge": "4–10 歲 · 小小孩爸媽陪、大孩子自己練",
         "kaispeak.tagline": "把每天真實生活，變成孩子的英語冒險島",
         "kaispeak.tabScreen": "📱 App 實景畫面",
         "kaispeak.tabMap": "🗺️ 五大冒險島地圖",
@@ -76,14 +76,14 @@
         "kaispeak.downloadBtn": "免費下載 KaiSpeak",
         "kaispeak.freeNote": "第 1 島完整免費 ＋ 3 張終身 AI 魔法體驗券",
 
-        "kaidance.ageBadge": "4–6 歲 · AR 體感律動",
+        "kaidance.ageBadge": "3 歲+ · 親子同樂 AR 體感律動",
         "kaidance.tagline": "打開鏡頭秒變 AR 發光火柴人，邊放電邊學好品格",
         "kaidance.tabAr": "⚡ AR 彩線挑戰對比",
         "kaidance.tabSquad": "🎬 Kai 戰隊引導動畫",
         "kaidance.tabLobby": "🪐 3D 星球畫面",
         "kaidance.squadHint": "👇 點選任一位 Kai 戰隊小隊長，立即播放專屬 3D 舞蹈引導動畫",
         "kaidance.p1Title": "AR 挑戰模式（彩線掉落 × 頭/手/腳得分）",
-        "kaidance.p1Desc": "裝置端骨骼追蹤不上傳照片，1–6 人全家同屏爆星搶分",
+        "kaidance.p1Desc": "一個人跳也行，全家一起跳更熱鬧——鏡頭自動認得最多 5 個人，幫每個人計分。超過 5 人也能一起跳，只是第 6 位之後不會被辨識計分，輪流上場最好玩。",
         "kaidance.p2Title": "40 首品格英文舞曲 ＋ 黑膠純聽模式",
         "kaidance.p2Desc": "4 大星球 120 BPM 教師語音引導，不開鏡頭也能聽",
         "kaidance.p3Title": "5 人 Kai 舞蹈戰隊 3D 領舞",
@@ -102,29 +102,29 @@
         "universe.includedBadge": "Family Pass 免加價解鎖",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI 創意畫室",
-        "universe.drawAge": "4–9 歲 · 拍照轉線圖 × 擬真畫筆 × AI 著色",
+        "universe.drawAge": "3 歲+ 自由塗鴉 · 拍照轉線圖 × 擬真畫筆 × AI 著色",
         "universe.drawP1": "📸 拍照秒轉著色線圖",
         "universe.drawP2": "🖌️ 多款擬真畫筆觸感",
         "universe.drawP3": "✨ AI 優化線圖／著色 × 2 秒動畫",
         "universe.pianoTag": "即將登場 #2 · KaiPiano 🎹",
         "universe.pianoTitle": "KaiPiano 鋼琴大冒險",
-        "universe.pianoAge": "4–7 歲 · 三重音高辨識 × 動態樂譜",
+        "universe.pianoAge": "4 歲+ 快樂彈琴 · 三重音高辨識 × 動態樂譜",
         "universe.pianoP1": "🎤 真鋼琴／MIDI／觸控三合一",
         "universe.pianoP2": "🎼 即時音階發光階梯",
-        "universe.pianoP3": "🦊 4–7 歲分齡啟蒙",
+        "universe.pianoP3": "🦊 4 歲+ 分齡啟蒙",
         "universe.futureHeading": "Wave 2–3 持續擴張的五大天分宇宙",
 
         "safety.title": "嚴守 Apple Kids Guideline 1.3 家長安全防護盾",
 
         "paywall.eyebrow": "透明定價 · 隨時可取消",
         "paywall.headline": "一個 Family Pass，解鎖全宇宙",
-        "paywall.subheadline": "單品訂閱或超值全家桶年費，第 5 天主動提醒，絕不偷偷扣款。",
+        "paywall.subheadline": "單品訂閱或超值全家桶年費，7 天免費試用，隨時可取消。",
         "paywall.currencyTw": "台灣 (NT$)",
         "paywall.currencyUs": "北美 / 全球 (USD $)",
         "paywall.freeBannerTitle": "Free 免費永久體驗版（NT$0 / $0）",
         "paywall.freeBannerDesc": "KaiSpeak 第 1 島＋3 張 AI 券 ｜ KaiDance 2 首全曲＋38 首 30 秒試聽",
         "paywall.timelineTitle": "透明 3 步驟 7 天免費試用承諾",
-        "paywall.footer": "100% 零廣告 · 第 5 天主動提醒 · 隨時於 Apple ID 一鍵取消",
+        "paywall.footer": "7 天免費試用 · 隨時於 Apple ID 一鍵取消",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
         "kaidraw.teaserFull": "拍照秒轉著色線圖＋多款擬真畫筆觸感＋AI 優化線圖與智能著色＋2 秒塗鴉動畫，Family Pass 會員免加價解鎖。",
@@ -161,8 +161,8 @@
 
         "downloadModal.title": "免費下載 KaiQuest Wave 1 雙星 App",
         "downloadModal.subtitle": "免費下載免綁卡，即可體驗免費島嶼與完整舞曲",
-        "downloadModal.speakDesc": "5–10 歲 · AI 生活對話、發音評測與五大冒險島",
-        "downloadModal.danceDesc": "4–6 歲 · AR 火柴人彩線挑戰與 40 首品格舞曲",
+        "downloadModal.speakDesc": "4–10 歲 · AI 生活對話、發音評測與五大冒險島",
+        "downloadModal.danceDesc": "3 歲+ · AR 火柴人彩線挑戰與 40 首品格舞曲",
         "downloadModal.storeBtn": "前往 App Store（需家長門禁）",
         "downloadModal.close": "關閉",
 
@@ -247,8 +247,8 @@
         "pageTitle.posters": "KaiQuest Wave 1 Official Poster Gallery — KaiSpeak × KaiDance",
         "pageTitle.tutorials": "KaiQuest Video Tutorials — KaiDance × KaiSpeak Step-by-Step Guides",
         "brand.name": "KaiQuest Universe",
-        "brand.masterSlogan": "Explore the World Together with AI Magic",
-        "brand.valueSubhead": "Kid-Obsessed Play. Parent-Approved Safety.",
+        "brand.masterSlogan": "Speak, Dance, Draw, Play & Ask — AI for Growing Kids",
+        "brand.valueSubhead": "AI-powered and coming soon — a five-petal growth universe for ages 3–10",
 
         "nav.apps": "Wave 1 Apps",
         "nav.universe": "Coming Next",
@@ -269,11 +269,11 @@
         "badges.previewOnly": "Preview Only · Final UI subject to release",
         "badges.previewPiano": "Preview Only · New UI in dev · Final UI subject to release",
 
-        "hero.eyebrow": "Wave 1 Launch Duo · iOS & iPadOS",
+        "hero.eyebrow": "AI-Powered · Coming Soon · Ages 3–10",
         "hero.ctaDownload": "Download Free on App Store",
         "hero.ctaPlans": "View Family Pass",
-        "hero.trust1": "🛡️ 100% Ad-Free",
-        "hero.trust2": "🔒 Zero IDFA · On-Device AR",
+        "hero.trust1": "🎤 Speak English",
+        "hero.trust2": "💃 Dance Together",
         "hero.trust3": "🎁 7-Day Free Trial",
         "hero.brandIntroBtn": "5s Brand Bloom Intro",
         "portal.title": "KaiQuest Five-Petal Universe",
@@ -282,14 +282,14 @@
         "portal.tabFlower": "🌸 5-Petal Portal",
         "portal.tabVideo": "🎬 5s Official Video",
         "portal.enter": "Explore →",
-        "hero.danceSub": "Ages 4–6 · AR Challenge × 40 Songs",
-        "hero.speakSub": "Ages 5–10 · AI Dialogues × Speech Scoring",
+        "hero.danceSub": "Ages 3+ · AR Challenge × 40 Songs",
+        "hero.speakSub": "Ages 4–10 · AI Dialogues × Speech Scoring",
         "hero.drawSub": "Coming Next · Photo-to-Line-Art & AI Studio",
 
         "apps.sectionTitle": "Two AI Growth Apps Kids Love—Ready on iPad & iPhone",
         "apps.sectionSubtitle": "See real app screens, hear authentic audio, and download free.",
 
-        "kaispeak.ageBadge": "Ages 5–10 · AI English Speaking",
+        "kaispeak.ageBadge": "Ages 4–10 · Parent-assisted to independent",
         "kaispeak.tagline": "Turn everyday family moments into playful English quests",
         "kaispeak.tabScreen": "📱 Live App Screen",
         "kaispeak.tabMap": "🗺️ 5 Quest Islands",
@@ -305,14 +305,14 @@
         "kaispeak.downloadBtn": "Download KaiSpeak Free",
         "kaispeak.freeNote": "Island 1 100% free + 3 lifetime AI Magic Passes",
 
-        "kaidance.ageBadge": "Ages 4–6 · AR Motion Dance",
+        "kaidance.ageBadge": "Ages 3+ · Family AR Motion Dance",
         "kaidance.tagline": "Transform into an AR Glowing Stickman & dance to 40 songs",
         "kaidance.tabAr": "⚡ AR Challenge Before/After",
         "kaidance.tabSquad": "🎬 Kai Squad Guide Animation",
         "kaidance.tabLobby": "🪐 3D Planet Lobby",
         "kaidance.squadHint": "👇 Tap any Kai Dance Squad captain to play their 3D guide animation",
         "kaidance.p1Title": "AR Challenge Mode (Falling Neon Lines × Head/Hand/Foot)",
-        "kaidance.p1Desc": "On-device pose tracking (zero uploads) for 1–6P family party scoring",
+        "kaidance.p1Desc": "Dance solo or together — the camera recognises up to 5 people and scores each one. More can join in; the 6th person onward just won't be scored, so take turns.",
         "kaidance.p2Title": "40 Character-Building Songs + Vinyl Mode",
         "kaidance.p2Desc": "4 themed planets with 120 BPM voice cues + screen-off vinyl audio",
         "kaidance.p3Title": "5-Kid Kai Dance Squad Captains",
@@ -331,29 +331,29 @@
         "universe.includedBadge": "Included with Family Pass",
         "universe.drawTag": "Coming Next: KaiDraw 🎨",
         "universe.drawTitle": "KaiDraw AI Art Studio",
-        "universe.drawAge": "Ages 4–9 · Photo-to-Line-Art & Realistic Brushes",
+        "universe.drawAge": "Ages 3+ · Photo-to-Line-Art & Realistic Brushes",
         "universe.drawP1": "📸 Photo-to-Line-Art",
         "universe.drawP2": "🖌️ Realistic Brushes & Tactile Strokes",
         "universe.drawP3": "✨ AI Line/Coloring & 2s Doodle Animation",
         "universe.pianoTag": "Coming Next #2 · KaiPiano 🎹",
         "universe.pianoTitle": "KaiPiano Adventure",
-        "universe.pianoAge": "Ages 4–7 · Triple Pitch Detection & Dynamic Staff",
+        "universe.pianoAge": "Ages 4+ · Triple Pitch Detection & Dynamic Staff",
         "universe.pianoP1": "🎤 Acoustic / MIDI / Touch",
         "universe.pianoP2": "🎼 Glowing Scale Ladder",
-        "universe.pianoP3": "🦊 Ages 4–7 Guided Path",
+        "universe.pianoP3": "🦊 Ages 4+ Guided Path",
         "universe.futureHeading": "Wave 2–3 Expanding 5-Talent Universe",
 
         "safety.title": "Parent Trust Shield · Apple Kids Guideline 1.3",
 
         "paywall.eyebrow": "TRANSPARENT PRICING · CANCEL ANYTIME",
         "paywall.headline": "One Family Pass. Every KaiQuest World.",
-        "paywall.subheadline": "Pick a single app or unlock the entire universe with a Day-5 friendly reminder.",
+        "paywall.subheadline": "Pick a single app or unlock the entire universe — 7-day free trial, cancel anytime.",
         "paywall.currencyTw": "Taiwan (NT$)",
         "paywall.currencyUs": "US / Global (USD $)",
         "paywall.freeBannerTitle": "Free Forever Starter Tier ($0 / NT$0)",
         "paywall.freeBannerDesc": "KaiSpeak Island 1 + 3 AI Passes | KaiDance 2 full songs + 38 × 30s previews",
         "paywall.timelineTitle": "Transparent 3-Step 7-Day Free Trial",
-        "paywall.footer": "100% Ad-Free · Day-5 Reminder · Cancel in 1 tap via Apple ID",
+        "paywall.footer": "7-Day Free Trial · Cancel in 1 tap via Apple ID",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
         "kaidraw.teaserFull": "Photo-to-Line-Art, realistic brushes & tactile strokes, AI line refinement & smart coloring, and 2-second doodle animation—included with KaiQuest Family Pass.",
@@ -390,8 +390,8 @@
 
         "downloadModal.title": "Download KaiQuest Wave 1 Apps Free",
         "downloadModal.subtitle": "Start free with zero credit card required",
-        "downloadModal.speakDesc": "Ages 5–10 · AI dialogues, pronunciation scoring & 5 islands",
-        "downloadModal.danceDesc": "Ages 4–6 · AR Stickman falling-line challenge & 40 songs",
+        "downloadModal.speakDesc": "Ages 4–10 · AI dialogues, pronunciation scoring & 5 islands",
+        "downloadModal.danceDesc": "Ages 3+ · AR Stickman falling-line challenge & 40 songs",
         "downloadModal.storeBtn": "Open App Store (Parental Gate)",
         "downloadModal.close": "Close",
 
@@ -1027,7 +1027,7 @@
         },
         {
           image: "./assets/previews/kaipiano_s1_map.jpg",
-          title: { "zh-Hant-TW": "4–7 歲分齡闖關冒險地圖", "en-US": "Ages 4–7 Adventure Quest Map" },
+          title: { "zh-Hant-TW": "4 歲+ 分齡闖關冒險地圖", "en-US": "Ages 4+ Adventure Quest Map" },
           desc: { "zh-Hant-TW": "跟著小狐狸 Kai 與恐龍海豚夥伴，從 Do 到高音 Do 循序解鎖兒歌關卡。", "en-US": "Follow Kai the Fox across stepping-stone islands from Middle C to full songs." }
         },
         {
@@ -1050,7 +1050,7 @@
             name: "KaiSpeak",
             statusType: "live",
             status: { "zh-Hant-TW": "已推出", "en-US": "Live" },
-            age: { "zh-Hant-TW": "5–10 歲", "en-US": "Ages 5–10" },
+            age: { "zh-Hant-TW": "4–10 歲 · 爸媽陪到自己練", "en-US": "Ages 4–10" },
             ability: { "zh-Hant-TW": "生活口說表達 × AI 發音自信", "en-US": "Daily English speaking & AI pronunciation confidence" },
             href: "#kaispeak"
           },
@@ -1059,7 +1059,7 @@
             statusType: "planned",
             status: { "zh-Hant-TW": "未來計畫", "en-US": "Planned" },
             age: { "zh-Hant-TW": "3–8 歲", "en-US": "Ages 3–8" },
-            ability: { "zh-Hant-TW": "親子共讀想像力 × 品格故事力", "en-US": "Bedtime imagination & character storytelling" },
+            ability: { "zh-Hant-TW": "AI 故事接龍・魔法繪本（陸續登場）", "en-US": "AI story relay & magic picture books (coming soon)" },
             href: "#upcoming"
           }
         ]
@@ -1075,7 +1075,7 @@
             name: "KaiDance",
             statusType: "live",
             status: { "zh-Hant-TW": "已推出", "en-US": "Live" },
-            age: { "zh-Hant-TW": "4–6 歲", "en-US": "Ages 4–6" },
+            age: { "zh-Hant-TW": "3 歲+ · 親子同樂", "en-US": "Ages 3+" },
             ability: { "zh-Hant-TW": "大肌肉協調 × 英語品格律動感", "en-US": "Gross-motor coordination & rhythmic character songs" },
             href: "#kaidance"
           }
@@ -1092,7 +1092,7 @@
             name: "KaiDraw",
             statusType: "next",
             status: { "zh-Hant-TW": "即將登場", "en-US": "Coming Next" },
-            age: { "zh-Hant-TW": "4–9 歲", "en-US": "Ages 4–9" },
+            age: { "zh-Hant-TW": "3 歲+ · 自由塗鴉", "en-US": "Ages 3+" },
             ability: { "zh-Hant-TW": "觀察構圖美感 × 物理混色與 AI 創作力", "en-US": "Visual composition, realistic color mixing & AI art" },
             href: "#kaidraw-card"
           }
@@ -1109,7 +1109,7 @@
             name: "KaiPiano",
             statusType: "next",
             status: { "zh-Hant-TW": "即將登場", "en-US": "Coming Next" },
-            age: { "zh-Hant-TW": "4–7 歲", "en-US": "Ages 4–7" },
+            age: { "zh-Hant-TW": "4 歲+ · 快樂彈琴", "en-US": "Ages 4+" },
             ability: { "zh-Hant-TW": "真實聽音辨譜 × 雙手節奏與樂理力", "en-US": "Real-time pitch sensing, rhythm & music theory" },
             href: "#kaipiano-card"
           },
@@ -1118,7 +1118,7 @@
             statusType: "planned",
             status: { "zh-Hant-TW": "未來計畫", "en-US": "Planned" },
             age: { "zh-Hant-TW": "3–7 歲", "en-US": "Ages 3–7" },
-            ability: { "zh-Hant-TW": "雙語韻律磨耳朵 × 日常儀式音樂力", "en-US": "Bilingual ear-training & daily routine songs" },
+            ability: { "zh-Hant-TW": "英文歌曲學英文（陸續登場）", "en-US": "Learn English through songs (coming soon)" },
             href: "#upcoming"
           }
         ]
@@ -1229,8 +1229,8 @@
         wave: "Wave 2",
         age: { "zh-Hant-TW": "3–7 歲", "en-US": "Ages 3–7" },
         desc: {
-          "zh-Hant-TW": "原創雙語兒歌庫：晨操、收玩具與睡前律動歌單",
-          "en-US": "Original bilingual kids' songs for morning, tidy-up & bedtime"
+          "zh-Hant-TW": "英文歌曲學英文：聽歌、互動歌詞，邊唱邊學英文（陸續登場）",
+          "en-US": "Learn English through songs with interactive lyrics (coming soon)"
         }
       },
       {
@@ -1249,8 +1249,8 @@
         wave: "Wave 3",
         age: { "zh-Hant-TW": "3–8 歲", "en-US": "Ages 3–8" },
         desc: {
-          "zh-Hant-TW": "互動睡前繪本：把孩子與家人寫進雙語奇幻故事",
-          "en-US": "Personalized bilingual bedtime stories starring your child"
+          "zh-Hant-TW": "AI 創意故事接龍・魔法繪本：給場景開頭，AI 與孩子一段一段接龍，最後整理成中英文完整故事繪本，可社群分享（陸續登場）",
+          "en-US": "AI story relay: co-create a bilingual magic picture book and share it (coming soon)"
         }
       }
     ],
@@ -1315,8 +1315,8 @@
             USD: { "zh-Hant-TW": "折合 $4.16/月（省 58%）· 含 7 天試用", "en-US": "$4.16/mo (Save 58%) · 7-day trial" }
           },
           features: {
-            "zh-Hant-TW": ["擇一解鎖 KaiSpeak 或 KaiDance 全年 VIP", "含 7 天免費試用（第 5 天提醒）", "最多 5 位孩子檔案 · 跨裝置同步"],
-            "en-US": ["Full year VIP for KaiSpeak OR KaiDance", "Includes 7-day free trial + Day-5 reminder", "Up to 5 kid profiles + cross-device sync"]
+            "zh-Hant-TW": ["擇一解鎖 KaiSpeak 或 KaiDance 全年 VIP", "含 7 天免費試用", "最多 5 位孩子檔案 · 跨裝置同步"],
+            "en-US": ["Full year VIP for KaiSpeak OR KaiDance", "Includes 7-day free trial", "Up to 5 kid profiles + cross-device sync"]
           },
           cta: { "zh-Hant-TW": "免費體驗 7 天（單品年費）", "en-US": "Start 7-Day Free Trial" }
         },
@@ -1427,8 +1427,8 @@
           open: false,
           q: { "zh-Hant-TW": "🛡️ 7 天免費試用怎麼計費？如果孩子不習慣可以隨時取消嗎？", "en-US": "🛡️ How does the 7-day free trial and cancellation work?" },
           a: {
-            "zh-Hant-TW": "今日開啟試用 NT$0 / $0 不扣款，第 5 天我們會寄出孩子學習週報並主動提醒試用剩餘 2 天；若不續訂，隨時可在 Apple ID / Google Play 訂閱管理一鍵取消，絕無隱藏費用與廣告干擾。",
-            "en-US": "Start today for $0. On Day 5 we send a friendly reminder with your child's progress summary. Cancel anytime in 1 tap via Apple ID or Google Play Subscriptions — zero ads, zero surprise charges."
+            "zh-Hant-TW": "今日開啟試用 NT$0 / $0 不扣款；若不續訂，隨時可在 Apple ID / Google Play 訂閱管理一鍵取消，絕無隱藏費用。",
+            "en-US": "Start today for $0. Cancel anytime in 1 tap via Apple ID or Google Play Subscriptions — no surprise charges."
           }
         }
       ],
@@ -1444,11 +1444,11 @@
           }
         },
         {
-          day: 5,
-          badge: { "zh-Hant-TW": "第 5 天 · Day 5", "en-US": "Day 5" },
-          cost: { TWD: { "zh-Hant-TW": "主動提醒", "en-US": "Reminder" }, USD: { "zh-Hant-TW": "主動提醒", "en-US": "Reminder" } },
-          title: { "zh-Hant-TW": "成長週報＋試用提醒", "en-US": "Growth Report + Reminder" },
-          desc: { "zh-Hant-TW": "寄出孩子成長週報並提醒試用剩餘 2 天。", "en-US": "Weekly growth report + friendly 2-day reminder." }
+          day: 3,
+          badge: { "zh-Hant-TW": "試用期間", "en-US": "During Trial" },
+          cost: { TWD: { "zh-Hant-TW": "全功能", "en-US": "Full Access" }, USD: { "zh-Hant-TW": "全功能", "en-US": "Full Access" } },
+          title: { "zh-Hant-TW": "陪孩子好好體驗", "en-US": "Enjoy It Together" },
+          desc: { "zh-Hant-TW": "7 天內全功能開放，慢慢陪孩子玩、看他開口與律動。", "en-US": "Full access for 7 days — play together and watch them speak and move." }
         },
         {
           day: 7,

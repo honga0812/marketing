@@ -928,8 +928,13 @@
     if (!grid || !DATA.futureUniverse) return;
     var imgMap = {
       kaimusic: "./assets/previews/concept_kaimusic_ui.jpg",
-      kaiwhy: "./assets/previews/concept_kaiwhy_ui.jpg",
+      kaiwhy: "./assets/previews/kaiwhy_logo.png",
       kaistory: "./assets/previews/concept_kaistory_ui.jpg"
+    };
+    var logoNote = {
+      kaimusic: "KaiMusic · 英文歌曲學英文（Logo 待確認）",
+      kaiwhy: "KaiWhy Logo",
+      kaistory: "KaiStory · AI 故事接龍・魔法繪本（Logo 待確認）"
     };
     grid.innerHTML = DATA.futureUniverse
       .map(function (item) {
