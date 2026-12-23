@@ -22,7 +22,6 @@
         <a href="./index.html#universe" class="nav-link" data-i18n="nav.universe">即將登場</a>
         <a href="./index.html#pricing" class="nav-link" data-i18n="nav.pricing">Family Pass</a>
         <a href="./tutorials.html" class="nav-link" data-i18n="nav.tutorials">操作教學</a>
-        <a id="nav-redeem-link" href="./redeem.html" class="nav-link is-active" data-i18n="nav.redeem">優惠碼兌換</a>
       </nav>
 
       <div class="header-right">
@@ -45,43 +44,34 @@
             <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
           </div>
           <h1 class="section-title" data-i18n="redeem.title">KaiQuest 優惠碼兌換中心</h1>
-          <p class="section-subtitle" data-i18n="redeem.subtitle">輸入早鳥碼、親子 KOL 專屬碼或校園體驗碼，立即生成 Apple App Store 專屬兌換連結與 QR Code。</p>
+          <p class="section-subtitle" data-i18n="redeem.subtitle">輸入您收到的優惠碼，生成 Apple App Store 兌換連結與 QR Code。折扣內容以 App Store 顯示為準。</p>
+          <p class="redeem-launch-notice" data-i18n="redeem.notice" style="margin-top:12px;font-weight:800;color:#B45309;">App Store 正式上架後啟用兌換（目前為連結預覽）</p>
         </div>
 
         <div class="redeem-grid">
           <div class="card">
             <form id="redeem-form" novalidate>
               <div class="custom-input-row">
-                <input id="redeem-code-input" type="text" class="text-input" maxlength="20" placeholder="輸入優惠碼（例：KAIFOUNDER）" aria-label="Promo Code">
+                <input id="redeem-code-input" type="text" class="text-input" maxlength="20" placeholder="輸入優惠碼" aria-label="Promo Code">
                 <button id="redeem-apply-btn" type="submit" class="btn btn-primary" data-i18n="redeem.applyBtn">套用優惠碼</button>
               </div>
               <div id="redeem-error" class="error-text" hidden></div>
             </form>
 
-            <div style="margin-bottom:16px;">
-              <span style="font-size:0.84rem; font-weight:700; color:var(--text-muted); display:block; margin-bottom:8px;" data-i18n="redeem.sampleLabel">快速試用官方代碼：</span>
-              <div id="redeem-sample-chips" class="chip-row"></div>
-            </div>
-
-            <div id="redeem-benefit-card" style="background:#EEF2FF; border:1.5px solid rgba(79,70,229,0.28); border-radius:16px; padding:16px; margin-bottom:14px;"></div>
-
-            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
-              <span style="font-size:0.84rem; font-weight:700;" data-i18n="redeem.utmLabel">歸因來源 (UTM Attribution)</span>
-              <span id="redeem-utm-badge" class="media-badge" style="background:#E0E7FF; color:#3730A3;">direct</span>
-            </div>
+            <div id="redeem-benefit-card" style="background:#EEF2FF; border:1.5px solid rgba(79,70,229,0.28); border-radius:16px; padding:16px; margin-bottom:14px;" data-i18n="redeem.genericBenefit">輸入優惠碼後，折扣內容以 App Store 顯示為準。</div>
 
             <div style="margin-bottom:16px;">
-              <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;" data-i18n="redeem.appleLinkLabel">Apple App Store Offer Code 深度連結（預覽）</div>
+              <div style="font-size:0.82rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;" data-i18n="redeem.appleLinkLabel">Apple App Store Offer Code 深度連結</div>
               <div id="redeem-apple-link" class="code-preview-box"></div>
             </div>
 
-            <button id="redeem-cta-btn" type="button" class="btn btn-accent" style="width:100%;" data-gated-action="redeem" data-i18n="redeem.ctaBtn">前往 Apple StoreKit 兌換（需家長門禁）</button>
+            <button id="redeem-cta-btn" type="button" disabled class="btn btn-accent" style="width:100%;" data-gated-action="redeem" data-i18n="redeem.ctaBtn">前往 Apple StoreKit 兌換（需家長門禁）</button>
           </div>
 
           <div class="card redeem-qr-panel">
             <span class="media-badge media-badge--sim" data-badge-type="sim" data-i18n="badges.simulated">模擬生成</span>
-            <svg id="redeem-qr-svg" class="redeem-qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-label="Promo Redemption QR Code"></svg>
-            <p style="font-size:0.86rem; color:var(--text-muted);" data-i18n="redeem.qrCaption">手機掃描立即開啟 App Store 兌換視窗（Apple App ID 上架後自動啟用）</p>
+            <svg id="redeem-qr-svg" hidden class="redeem-qr-svg" viewBox="0 0 33 33" shape-rendering="crispEdges" aria-label="Promo Redemption QR Code"></svg>
+            <p style="font-size:0.86rem; color:var(--text-muted);" data-i18n="redeem.qrCaption">App Store 正式上架後，掃描 QR Code 開啟兌換視窗。</p>
             <p style="font-size:0.86rem; font-weight:800; color:#E14D2A;" data-kaidraw-teaser data-i18n="kaidraw.shortTag">Coming Next: KaiDraw 🎨</p>
             <p style="font-size:0.82rem; color:var(--text-muted);" data-i18n="kaidraw.teaserFull"></p>
           </div>

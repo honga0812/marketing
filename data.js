@@ -134,17 +134,15 @@
         "redeemBanner.cta": "前往優惠碼兌換 (/redeem) ↗",
 
         "redeem.title": "KaiQuest 優惠碼兌換中心",
-        "redeem.subtitle": "輸入早鳥碼、親子 KOL 專屬碼或校園體驗碼，立即生成 Apple App Store 專屬兌換連結與 QR Code。",
-        "redeem.placeholder": "輸入優惠碼（例：KAIFOUNDER）",
+        "redeem.subtitle": "輸入您收到的優惠碼，生成 Apple App Store 兌換連結與 QR Code。折扣內容以 App Store 顯示為準。",
+        "redeem.placeholder": "輸入優惠碼",
         "redeem.applyBtn": "套用優惠碼",
-        "redeem.sampleLabel": "快速試用官方代碼：",
+        "redeem.notice": "App Store 正式上架後啟用兌換（目前為連結預覽）",
+        "redeem.genericBenefit": "輸入優惠碼後，折扣內容以 App Store 顯示為準。",
         "redeem.invalidError": "請輸入有效的英數字優惠碼（限大寫英數字 A–Z、0–9，最多 12 碼）。",
-        "redeem.unrecognizedError": "查無此優惠碼或尚未啟用，請確認是否輸入正確的官方活動碼／KOL 專屬碼。",
-        "redeem.utmLabel": "歸因來源 (UTM Attribution)",
-        "redeem.utmNone": "直接造訪 (direct)",
-        "redeem.appleLinkLabel": "Apple App Store Offer Code 深度連結（預覽）",
+        "redeem.appleLinkLabel": "Apple App Store Offer Code 深度連結",
         "redeem.ctaBtn": "前往 Apple StoreKit 兌換（需家長門禁）",
-        "redeem.qrCaption": "手機掃描立即開啟 App Store 兌換視窗（Apple App ID 上架後自動啟用）",
+        "redeem.qrCaption": "App Store 正式上架後，掃描 QR Code 開啟兌換視窗。",
         "redeem.stepPrefix": "步驟 ",
 
         "posters.title": "KaiQuest Wave 1 官方海報精選展",
@@ -363,17 +361,15 @@
         "redeemBanner.cta": "Go to /redeem Center ↗",
 
         "redeem.title": "KaiQuest Offer Code Redemption",
-        "redeem.subtitle": "Enter an early-bird, creator partner, or school batch code to generate your Apple App Store offer link & QR code.",
-        "redeem.placeholder": "Enter promo code (e.g. KAIFOUNDER)",
+        "redeem.subtitle": "Enter the offer code you received to generate your Apple App Store redemption link & QR code. Discount details are shown by the App Store.",
+        "redeem.placeholder": "Enter offer code",
         "redeem.applyBtn": "Apply Promo Code",
-        "redeem.sampleLabel": "Try official sample codes:",
+        "redeem.notice": "Redemption activates after App Store launch (link preview for now)",
+        "redeem.genericBenefit": "After entering your code, discount details are shown by the App Store.",
         "redeem.invalidError": "Please enter a valid uppercase alphanumeric code (A–Z, 0–9, max 12 characters).",
-        "redeem.unrecognizedError": "Unrecognized or inactive offer code. Please enter an official campaign or partner code.",
-        "redeem.utmLabel": "Campaign Attribution (UTM)",
-        "redeem.utmNone": "Direct visit (none)",
-        "redeem.appleLinkLabel": "Apple App Store Offer Deep Link (Preview)",
+        "redeem.appleLinkLabel": "Apple App Store Offer Deep Link",
         "redeem.ctaBtn": "Open Apple StoreKit Redeem (Parental Gate)",
-        "redeem.qrCaption": "Scan to launch Apple Offer Code sheet (App ID populated at App Store launch)",
+        "redeem.qrCaption": "After App Store launch, scan the QR code to open redemption.",
         "redeem.stepPrefix": "Step ",
 
         "posters.title": "KaiQuest Wave 1 Official Poster Gallery",
@@ -1462,64 +1458,6 @@
 
     promoCodes: {
       regex: "^[A-Z0-9]{1,12}$",
-      sampleList: ["KAIFOUNDER", "KAISPEAK50", "KAIDANCE50", "KAI48HR", "AMY101", "SCHOOL2026"],
-      registry: {
-        KAIFOUNDER: {
-          campaign: { "zh-Hant-TW": "Wave 1 創辦早鳥禮遇", "en-US": "Wave 1 Founder Early-Bird" },
-          benefit: { "zh-Hant-TW": "Family Pass 首年 7 折（＋7 天免費試用）", "en-US": "30% Off Family Pass Year 1 (+ 7-Day Free Trial)" },
-          discountTag: "30% OFF Y1"
-        },
-        KAISPEAK50: {
-          campaign: { "zh-Hant-TW": "KaiSpeak 上架 14 天早鳥碼", "en-US": "KaiSpeak 14-Day Launch Offer" },
-          benefit: { "zh-Hant-TW": "KaiSpeak 首年 VIP 5 折", "en-US": "50% Off KaiSpeak Year 1 VIP" },
-          discountTag: "50% OFF Y1"
-        },
-        KAIDANCE50: {
-          campaign: { "zh-Hant-TW": "KaiDance 上架 14 天早鳥碼", "en-US": "KaiDance 14-Day Launch Offer" },
-          benefit: { "zh-Hant-TW": "KaiDance 首年 VIP 5 折", "en-US": "50% Off KaiDance Year 1 VIP" },
-          discountTag: "50% OFF Y1"
-        },
-        KAI48HR: {
-          campaign: { "zh-Hant-TW": "48 小時試用喚醒專屬碼", "en-US": "48-Hour Trial Recovery Offer" },
-          benefit: { "zh-Hant-TW": "48 小時專屬禮遇：首年 VIP 7 折", "en-US": "48-Hour Exclusive: 30% Off Year 1 VIP" },
-          discountTag: "30% OFF Y1"
-        },
-        AMY101: {
-          campaign: { "zh-Hant-TW": "親子創作者合作專屬優惠", "en-US": "Parent Creator Partner Code" },
-          benefit: { "zh-Hant-TW": "14 天免費試用＋首年 7 折", "en-US": "14-Day Free Trial + 30% Off Year 1" },
-          discountTag: "14D + 30% OFF"
-        },
-        MAMAAMY: {
-          campaign: { "zh-Hant-TW": "親子創作者合作專屬優惠", "en-US": "Parent Creator Partner Code" },
-          benefit: { "zh-Hant-TW": "14 天免費試用＋首年 7 折", "en-US": "14-Day Free Trial + 30% Off Year 1" },
-          discountTag: "14D + 30% OFF"
-        },
-        KAIFAMILY40: {
-          campaign: { "zh-Hant-TW": "跨 App 升級全家桶優惠", "en-US": "Cross-App Family Pass Upgrade" },
-          benefit: { "zh-Hant-TW": "單品升級 Family Pass 首年 6 折專屬優惠", "en-US": "Exclusive Cross-App Family Pass Upgrade (40% Off)" },
-          discountTag: "40% OFF"
-        },
-        SUMMERKAI: {
-          campaign: { "zh-Hant-TW": "寒暑假限定檔期", "en-US": "Summer Seasonal Campaign" },
-          benefit: { "zh-Hant-TW": "Family Pass 首月半價", "en-US": "Seasonal Family Pass 50% Off First Month" },
-          discountTag: "50% 1ST MO"
-        },
-        CNYKAI26: {
-          campaign: { "zh-Hant-TW": "春節限定檔期", "en-US": "Lunar New Year Campaign" },
-          benefit: { "zh-Hant-TW": "Family Pass 首月半價", "en-US": "Lunar New Year Family Pass 50% Off First Month" },
-          discountTag: "50% 1ST MO"
-        },
-        BACK2SCHOOL: {
-          campaign: { "zh-Hant-TW": "開學季限定檔期", "en-US": "Back-to-School Campaign" },
-          benefit: { "zh-Hant-TW": "Family Pass 首月半價", "en-US": "Back-to-School Family Pass 50% Off First Month" },
-          discountTag: "50% 1ST MO"
-        },
-        SCHOOL2026: {
-          campaign: { "zh-Hant-TW": "幼兒園／學校一次性兌換碼", "en-US": "School / Kindergarten Batch" },
-          benefit: { "zh-Hant-TW": "免費解鎖 KaiDance 派對版 30 天", "en-US": "30-Day Free KaiDance Party Unlock" },
-          discountTag: "30D PARTY"
-        }
-      },
       redeemSteps: [
         {
           step: 1,

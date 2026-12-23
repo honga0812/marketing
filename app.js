@@ -70,8 +70,7 @@
     redeem: {
       code: "",
       valid: false,
-      utmSource: "",
-      appliedOffer: null
+      utmSource: ""
     },
     posters: {
       appFilter: "all",
@@ -1579,202 +1578,6 @@
 
   function initHomeInteractions() {
     var chipsEl = document.getElementById("kaispeak-sample-chips");
-    if (chipsEl) {
-      chipsEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-sample-id]");
-        if (!btn) return;
-        stopAllAudio(true);
-        STATE.activeSampleId = btn.getAttribute("data-sample-id");
-        renderKaiSpeakSampler();
-        renderKaiDanceMusic();
-      });
-    }
-
-    var speakCardEl = document.getElementById("kaispeak-sample-card");
-    if (speakCardEl) {
-      speakCardEl.addEventListener("click", function (e) {
-        var playBtn = e.target.closest("#kaispeak-play-sample-btn");
-        if (!playBtn) return;
-        var sample = DATA.kaispeakSamples.find(function (s) { return s.id === STATE.activeSampleId; }) || DATA.kaispeakSamples[0];
-        playKaiSpeakSample(sample);
-      });
-    }
-
-    document.querySelectorAll("[data-speak-tab]").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        var mode = tab.getAttribute("data-speak-tab");
-        STATE.speakTab = mode;
-        document.querySelectorAll("[data-speak-tab]").forEach(function (b) {
-          b.classList.toggle("is-active", b.getAttribute("data-speak-tab") === mode);
-        });
-        var sc = document.getElementById("kaispeak-screen-panel");
-        var mp = document.getElementById("kaispeak-map-panel");
-        if (sc) sc.hidden = mode !== "screen";
-        if (mp) mp.hidden = mode !== "map";
-      });
-    });
-
-    var musicEl = document.getElementById("kaidance-music-sampler");
-    if (musicEl) {
-      musicEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-dance-track]");
-        if (!btn) return;
-        var id = btn.getAttribute("data-dance-track");
-        var track = DATA.kaidanceSamples.find(function (tr) { return tr.id === id; });
-        playKaiDanceTrack(track);
-      });
-    }
-
-    document.querySelectorAll("[data-dance-tab]").forEach(function (tab) {
-      tab.addEventListener("click", function () {
-        setDanceTab(tab.getAttribute("data-dance-tab"), true);
-      });
-    });
-
-    var squadRowEl = document.getElementById("kaidance-squad-row");
-    if (squadRowEl) {
-      squadRowEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-squad-select]");
-        if (!btn) return;
-        STATE.activeSquadId = btn.getAttribute("data-squad-select");
-        renderKaiDanceMusic();
-        goToSlide("kaidance", 3, true);
-      });
-    }
-
-    var slider = document.getElementById("ar-slider-range");
-    if (slider) {
-      slider.addEventListener("input", function () { updateArSplit(Number(slider.value)); });
-    }
-
-    var compareEl = document.getElementById("ar-compare");
-    if (compareEl) {
-      var dragging = false;
-      function pointerToPct(clientX) {
-        var rect = compareEl.getBoundingClientRect();
-        if (!rect.width) return;
-        updateArSplit(((clientX - rect.left) / rect.width) * 100);
-      }
-      compareEl.addEventListener("mousedown", function (e) { dragging = true; pointerToPct(e.clientX); });
-      window.addEventListener("mousemove", function (e) { if (dragging) pointerToPct(e.clientX); });
-      window.addEventListener("mouseup", function () { dragging = false; });
-      compareEl.addEventListener("touchstart", function (e) { dragging = true; if (e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
-      compareEl.addEventListener("touchmove", function (e) { if (dragging && e.touches[0]) pointerToPct(e.touches[0].clientX); }, { passive: true });
-      window.addEventListener("touchend", function () { dragging = false; });
-    }
-
-    document.querySelectorAll("[data-currency]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        STATE.currency = btn.getAttribute("data-currency");
-        renderPricing();
-        renderPricingDecisionHub();
-      });
-    });
-
-    var radarWrap = document.getElementById("talent-radar-wrap");
-    if (radarWrap) {
-      radarWrap.addEventListener("click", function (e) {
-        var node = e.target.closest("[data-radar-select]");
-        if (!node) return;
-        STATE.activeRadarDomain = node.getAttribute("data-radar-select");
-        renderTalentRadar();
-      });
-    }
-
-    var decisionHub = document.getElementById("pricing-decision-hub");
-    if (decisionHub) {
-      decisionHub.addEventListener("click", function (e) {
-        var kBtn = e.target.closest("[data-calc-kids]");
-        if (kBtn) {
-          STATE.calcKids = Number(kBtn.getAttribute("data-calc-kids"));
-          renderPricingDecisionHub();
-          return;
-        }
-        var aBtn = e.target.closest("[data-calc-apps]");
-        if (aBtn) {
-          STATE.calcApps = aBtn.getAttribute("data-calc-apps");
-          renderPricingDecisionHub();
-        }
-      });
-    }
-  }
-
-  /* =========================================================
-     5. Standalone /redeem & /posters Controllers
-     ========================================================= */
-  function resolveOffer(code) {
-    if (Object.prototype.hasOwnProperty.call(DATA.promoCodes.registry, code)) {
-      return DATA.promoCodes.registry[code];
-    }
-    if (/^SCHOOL[A-Z0-9]{0,6}$/.test(code)) {
-      return {
-        campaign: { "zh-Hant-TW": "幼兒園／學校一次性批次碼", "en-US": "School / Kindergarten One-Time Code" },
-        benefit: { "zh-Hant-TW": "免費解鎖 KaiDance 派對版 30 天", "en-US": "30-Day Free KaiDance Party Unlock" },
-        discountTag: "30D PARTY"
-      };
-    }
-    return null;
-  }
-
-  function applyPromoCode(raw) {
-    var normalized = String(raw || "").trim().toUpperCase();
-    var input = document.getElementById("redeem-code-input");
-    var errEl = document.getElementById("redeem-error");
-    var benefitEl = document.getElementById("redeem-benefit-card");
-    var linkEl = document.getElementById("redeem-apple-link");
-    var ctaBtn = document.getElementById("redeem-cta-btn");
-    var qrSvg = document.getElementById("redeem-qr-svg");
-
-    if (input) input.value = normalized;
-    var formatOk = /^[A-Z0-9]{1,12}$/.test(normalized);
-    var offer = formatOk ? resolveOffer(normalized) : null;
-    var valid = Boolean(formatOk && offer);
-    STATE.redeem.code = normalized;
-    STATE.redeem.valid = valid;
-
-    if (!valid) {
-      var errMsg = formatOk ? t("redeem.unrecognizedError") : t("redeem.invalidError");
-      STATE.redeem.appliedOffer = null;
-      if (errEl) { errEl.textContent = errMsg; errEl.hidden = false; }
-      if (ctaBtn) ctaBtn.disabled = true;
-      if (linkEl) linkEl.textContent = "—";
-      if (benefitEl) benefitEl.innerHTML = '<strong style="color:#991B1B;">' + escHtml(errMsg) + "</strong>";
-      renderQrSvg(qrSvg, "");
-      if (qrSvg) qrSvg.hidden = true;
-      return;
-    }
-
-    if (errEl) { errEl.hidden = true; errEl.textContent = ""; }
-    STATE.redeem.appliedOffer = offer;
-    var appleUrl =
-      DATA.meta.appleRedeemBase +
-      "&id=" + encodeURIComponent(DATA.meta.appleAppIdPlaceholder) +
-      "&code=" + encodeURIComponent(normalized);
-
-    if (ctaBtn) ctaBtn.disabled = false;
-    if (linkEl) linkEl.textContent = appleUrl;
-    if (benefitEl) {
-      benefitEl.innerHTML =
-        '<div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">' +
-        "  <strong>" + escHtml(normalized) + " · " + escHtml(L(offer.campaign)) + "</strong>" +
-        '  <span class="media-badge media-badge--actual">' + escHtml(offer.discountTag) + "</span>" +
-        "</div>" +
-        '<p style="font-size:0.95rem; font-weight:700; color:#312E81;">' + escHtml(L(offer.benefit)) + "</p>";
-    }
-    if (qrSvg) qrSvg.hidden = false;
-    renderQrSvg(qrSvg, appleUrl);
-  }
-
-  function renderRedeemStatic() {
-    var chipsEl = document.getElementById("redeem-sample-chips");
-    var stepsEl = document.getElementById("redeem-steps-grid");
-    var utmEl = document.getElementById("redeem-utm-badge");
-
-    if (chipsEl) {
-      chipsEl.innerHTML = DATA.promoCodes.sampleList
-        .map(function (c) { return '<button type="button" class="sample-chip" data-sample-code="' + escHtml(c) + '">' + escHtml(c) + "</button>"; })
-        .join("");
-    }
     if (stepsEl) {
       stepsEl.innerHTML = DATA.promoCodes.redeemSteps
         .map(function (s) {
@@ -1788,9 +1591,6 @@
         })
         .join("");
     }
-    if (utmEl) {
-      utmEl.textContent = STATE.redeem.utmSource ? "utm_source=" + STATE.redeem.utmSource : t("redeem.utmNone");
-    }
   }
 
   function initRedeem() {
@@ -1802,21 +1602,13 @@
     if (params.utmSource) STATE.redeem.utmSource = params.utmSource;
 
     renderRedeemStatic();
-    applyPromoCode(params.code || "KAIFOUNDER");
+    if (params.code) applyPromoCode(params.code);
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       applyPromoCode(input ? input.value : "");
     });
 
-    var chipsEl = document.getElementById("redeem-sample-chips");
-    if (chipsEl) {
-      chipsEl.addEventListener("click", function (e) {
-        var btn = e.target.closest("[data-sample-code]");
-        if (!btn) return;
-        applyPromoCode(btn.getAttribute("data-sample-code"));
-      });
-    }
   }
 
   function renderPostersGallery() {
