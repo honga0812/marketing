@@ -10,8 +10,8 @@
       // 上架後填入正式 App ID（數字字串）即自動啟用下載/兌換跳轉；空字串 = 即將上架狀態
       appStoreIds: { kaispeak: "", kaidance: "" },
       redeemAppId: "",
-      // 候補名單收件信箱（品牌信箱，填入後候補表單會開啟郵件 App 寄出）
-      waitlistEmail: "honga.ggai@gmail.com",
+      // 候補名單直接收集端點（Cloudflare Worker，不開郵件 App）
+      waitlistEndpoint: "https://kaiquest-preview.honga-ggai.workers.dev/api/waitlist",
       appleRedeemBase: "https://apps.apple.com/redeem?ctx=offercodes"
     },
 
@@ -23,7 +23,7 @@
         "pageTitle.tutorials": "KaiQuest 操作教學中心 — KaiDance × KaiSpeak 實機導覽短片",
         "brand.name": "KaiQuest 奇妙星宇宙",
         "brand.masterSlogan": "讓孩子開口說、盡情跳、自由畫、快樂彈、勇敢問",
-        "brand.valueSubhead": "AI 賦能・即將登場——一朵五瓣花，五維能力，為 3–10 歲孩子設計的親子 AI 成長宇宙",
+        "brand.valueSubhead": "3–10 歲的 AI 親子學習 App，KaiSpeak＋KaiDance 即將上架。先留下 Email 加入候補，上架第一時間通知你，現在不收費。",
 
         "nav.apps": "Wave 1 雙星",
         "nav.universe": "即將登場",
@@ -49,7 +49,7 @@
         "hero.ctaPlans": "查看 Family Pass",
         "hero.trust1": "🎤 開口說英文",
         "hero.trust2": "💃 全家一起跳",
-        "hero.trust3": "🎁 7 天免費試用",
+        "hero.trust3": "🎁 上架後 7 天免費試用",
         "hero.brandIntroBtn": "5 秒品牌花瓣開場",
         "portal.title": "KaiQuest 五瓣奇妙星宇宙",
         "portal.subtitle": "每片花瓣都是一扇探索任意門 — 點選任一花瓣預覽並直達 App",
@@ -122,13 +122,13 @@
 
         "paywall.eyebrow": "透明定價 · 隨時可取消",
         "paywall.headline": "一個 Family Pass，解鎖全宇宙",
-        "paywall.subheadline": "單品訂閱或超值全家桶年費，7 天免費試用，隨時可取消。",
+        "paywall.subheadline": "單品訂閱或超值全家桶年費，上架後 7 天免費試用，隨時可取消。現在加入候補不收費。",
         "paywall.currencyTw": "台灣 (NT$)",
         "paywall.currencyUs": "北美 / 全球 (USD $)",
         "paywall.freeBannerTitle": "Free 免費永久體驗版（NT$0 / $0）",
         "paywall.freeBannerDesc": "KaiSpeak 第 1 島＋3 張 AI 券 ｜ KaiDance 2 首全曲＋38 首 30 秒試聽",
-        "paywall.timelineTitle": "透明 3 步驟 7 天免費試用承諾",
-        "paywall.footer": "7 天免費試用 · 隨時於 Apple ID 一鍵取消",
+        "paywall.timelineTitle": "透明 3 步驟・上架後 7 天免費試用承諾",
+        "paywall.footer": "上架後 7 天免費試用 · 隨時於 Apple ID 一鍵取消",
 
         "kaidraw.shortTag": "Coming Next: KaiDraw 🎨",
         "kaidraw.teaserFull": "拍照秒轉著色線圖＋多款擬真畫筆觸感＋AI 優化線圖與智能著色＋2 秒塗鴉動畫，Family Pass 會員免加價解鎖。",
@@ -177,11 +177,14 @@
         "download.comingSoonDesc": "App 正在 App Store 審核中，還沒有下載頁面。留下 Email，上架第一時間通知你，不用一直回來查看。",
         "download.planComingSoonDesc": "訂閱在 App 內完成，App 正在 App Store 審核中。留下 Email，上架第一時間通知你，創始鎖價一樣保留。",
         "download.waitlistPlaceholder": "家長 Email",
-        "download.waitlistBtn": "用 Email 加入候補名單",
-        "download.waitlistNote": "按下後會開啟你的郵件 App，把這封信寄出就完成加入。",
+        "download.waitlistBtn": "加入候補名單",
+        "download.waitlistNote": "填好 Email 按下加入就完成，不用開郵件 App。",
         "download.waitlistInvalid": "請輸入正確的 Email 格式。",
         "download.waitlistNoMailbox": "候補名單信箱設定中，先追蹤 KaiQuest 社群，上架消息會第一時間發布：",
-        "download.waitlistMailOpened": "已開啟郵件 App，寄出後就完成候補登記。",
+        "download.waitlistMailOpened": "加入成功！上架第一時間通知你。",
+        "download.waitlistSending": "正在加入候補名單…",
+        "download.waitlistDuplicate": "這個 Email 已經在候補名單裡了。",
+        "download.waitlistFail": "送出失敗，請稍後再試一次。",
         "download.storeLinkLabel": "App Store 連結（點按開啟）",
         "download.qrCaption": "用 iPhone / iPad 掃描 QR Code，直接開啟 App Store 下載頁。",
         "redeem.nextStepPreLaunch": "下一步：App 正式上架後，用同一個優惠碼回到本頁（或 App 內）兌換即可。請先保留這組優惠碼，不要公開分享。",
@@ -270,7 +273,7 @@
         "pageTitle.tutorials": "KaiQuest Video Tutorials — KaiDance × KaiSpeak Step-by-Step Guides",
         "brand.name": "KaiQuest Universe",
         "brand.masterSlogan": "Speak, Dance, Draw, Play & Ask — AI for Growing Kids",
-        "brand.valueSubhead": "AI-powered and coming soon — a five-petal growth universe for ages 3–10",
+        "brand.valueSubhead": "AI learning apps for ages 3–10. KaiSpeak + KaiDance are coming soon — leave your email to join the waitlist, free for now.",
 
         "nav.apps": "Wave 1 Apps",
         "nav.universe": "Coming Next",
@@ -296,7 +299,7 @@
         "hero.ctaPlans": "View Family Pass",
         "hero.trust1": "🎤 Speak English",
         "hero.trust2": "💃 Dance Together",
-        "hero.trust3": "🎁 7-Day Free Trial",
+        "hero.trust3": "🎁 7-Day Free Trial After Launch",
         "hero.brandIntroBtn": "5s Brand Bloom Intro",
         "portal.title": "KaiQuest Five-Petal Universe",
         "portal.subtitle": "Each petal is a portal to a Kai app — tap any petal to preview & jump in",
@@ -424,11 +427,14 @@
         "download.comingSoonDesc": "The app is in App Store review and has no download page yet. Leave your email and we will notify you at launch.",
         "download.planComingSoonDesc": "Subscriptions happen inside the app, which is in App Store review. Leave your email for launch notice; the founder rate stays reserved.",
         "download.waitlistPlaceholder": "Parent email",
-        "download.waitlistBtn": "Join Waitlist by Email",
-        "download.waitlistNote": "This opens your mail app — send the email to complete signup.",
+        "download.waitlistBtn": "Join Waitlist",
+        "download.waitlistNote": "Enter your email and tap join — no mail app needed.",
         "download.waitlistInvalid": "Please enter a valid email address.",
         "download.waitlistNoMailbox": "Waitlist mailbox is being set up. Follow KaiQuest on social media for the launch announcement:",
-        "download.waitlistMailOpened": "Your mail app is open — send the email to finish waitlist signup.",
+        "download.waitlistMailOpened": "You are on the waitlist! We will notify you at launch.",
+        "download.waitlistSending": "Joining the waitlist…",
+        "download.waitlistDuplicate": "This email is already on the waitlist.",
+        "download.waitlistFail": "Could not submit. Please try again later.",
         "download.storeLinkLabel": "App Store link (tap to open)",
         "download.qrCaption": "Scan with iPhone / iPad to open the App Store download page.",
         "redeem.nextStepPreLaunch": "Next step: after launch, redeem this same code here or in the app. Keep the code private.",
@@ -516,32 +522,32 @@
         id: "supermarket",
         chip: { "zh-Hant-TW": "🛒 逛超市", "en-US": "🛒 Supermarket" },
         audioSrc: "./assets/audio/kaispeak_supermarket.mp3",
-        sentenceEn: "Push supermarket shopping cart.",
-        sentenceZh: "推著超市手推車購物。",
+        sentenceEn: "Mom pushes the cart at local supermarket.",
+        sentenceZh: "媽媽在明亮的大超市裡推著推車選購商品。",
         score: 96
       },
       {
         id: "giraffe",
         chip: { "zh-Hant-TW": "🦒 動物園", "en-US": "🦒 Zoo" },
         audioSrc: "./assets/audio/kaispeak_giraffe.mp3",
-        sentenceEn: "Tall giraffes reach tree leaves.",
-        sentenceZh: "高高的長頸鹿夠得到樹葉。",
+        sentenceEn: "A tall giraffe eats green tree leaves.",
+        sentenceZh: "高高的長頸鹿吃著樹頂上的綠葉。",
         score: 94
       },
       {
         id: "brush_teeth",
         chip: { "zh-Hant-TW": "🦷 刷牙", "en-US": "🦷 Brush Teeth" },
         audioSrc: "./assets/audio/kaispeak_brush_teeth.mp3",
-        sentenceEn: "Brush your teeth clean.",
-        sentenceZh: "把你的牙齒刷乾淨。",
+        sentenceEn: "Brush your teeth before you sleep.",
+        sentenceZh: "晚上上床睡覺前一定要刷牙。",
         score: 92
       },
       {
         id: "park",
         chip: { "zh-Hant-TW": "🛝 去公園", "en-US": "🛝 Park" },
         audioSrc: "./assets/audio/kaispeak_park.mp3",
-        sentenceEn: "We play in the park.",
-        sentenceZh: "我們在公園裡玩遊戲。",
+        sentenceEn: "We ride our bikes in the park.",
+        sentenceZh: "我們在綠意盎然的大公園裡騎腳踏車。",
         score: 98
       }
     ],
@@ -613,51 +619,12 @@
     ],
 
     kaispeakSlides: [
-      {
-        id: "ks-1",
-        badgeType: "actual",
-        badgeKey: "badges.actual",
-        caption: {
-          "zh-Hant-TW": "📱 每日任務：AI 實境生活對話生成與母語發音跟讀",
-          "en-US": "📱 Daily Quest: AI Real-Life Dialogue & Native Pronunciation Studio"
-        }
-      },
-      {
-        id: "ks-2",
-        badgeType: "sim",
-        badgeKey: "badges.familySim",
-        caption: {
-          "zh-Hant-TW": "🏡 陽光客廳親子共學：與 Kai 一起自然開口說英語",
-          "en-US": "🏡 Joyful Parent-Child Learning: Speaking English Together with Kai"
-        }
-      },
-      {
-        id: "ks-3",
-        badgeType: "actual",
-        badgeKey: "badges.actual",
-        caption: {
-          "zh-Hant-TW": "📚 800 詞分類字卡庫、錯詞本與三階例句深度診斷",
-          "en-US": "📚 800-Word Categorized Flashcards, Mistake Deck & Tiered Sentences"
-        }
-      },
-      {
-        id: "ks-4",
-        badgeType: "actual",
-        badgeKey: "badges.actual",
-        caption: {
-          "zh-Hant-TW": "🧭 英語發音探險島・星系大航海實際闖關介面",
-          "en-US": "🧭 Pronunciation Quest Islands: Live Interactive Archipelago Map"
-        }
-      },
-      {
-        id: "ks-5",
-        badgeType: "actual",
-        badgeKey: "badges.actual",
-        caption: {
-          "zh-Hant-TW": "🏝️ 五大冒險島嶼全覽：隕石島、台北 101 到亞特蘭提斯",
-          "en-US": "🏝️ Full 5-Island World Map: Meteor Island, Taipei 101 to Atlantis"
-        }
-      }
+      { id: "ks-1", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "📱 iPad 實機畫面：每日任務", "en-US": "📱 iPad Actual Screen: Daily Quest" } },
+      { id: "ks-2", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "📊 數據分析：發音狀況診斷與音素分析（準確度／流暢度／完整度）", "en-US": "📊 Analytics: Pronunciation Diagnosis & Phoneme Analysis" } },
+      { id: "ks-3", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "📚 iPad 實機畫面：分類字卡庫與深度診斷", "en-US": "📚 iPad Actual Screen: Vocabulary & Diagnosis" } },
+      { id: "ks-4", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "🗺️ iPad 實機畫面：英語發音探險島", "en-US": "🗺️ iPad Actual Screen: Adventure Island" } },
+      { id: "ks-5", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "🎙️ AI 情境語音學聊：親子英文情境對話", "en-US": "🎙️ AI Scenario Voice Chat: Family English Dialogue" } },
+      { id: "ks-6", badgeType: "actual", badgeKey: "badges.actual", caption: { "zh-Hant-TW": "🍅 護眼番茄鐘：學習／休息時間家長自訂", "en-US": "🍅 Eye-Care Pomodoro: Parent-Set Study & Break Time" } }
     ],
 
     kaidanceSlides: [

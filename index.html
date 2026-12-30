@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="KaiQuest">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=20261230c">
   <script defer src="./data.js"></script>
   <script defer src="./app.js"></script>
 </head>
@@ -35,10 +35,10 @@
 
       <div class="header-right">
         <span class="social-links header-social" aria-label="KaiQuest 社群連結">
-        <a href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
-        <a href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9C4.2 14.8 4.2 14.5 4.2 12s0-2.8.1-3.8C4.4 5.6 5.6 4.4 8.2 4.3c1-.1 1.3-.1 3.8-.1z"/></svg></a>
-        <a href="https://www.threads.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="Threads">@</a>
-        <a href="https://www.youtube.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+        <a class="social-facebook" href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+        <a class="social-instagram" href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff" stroke="none"/></svg></a>
+        <a class="social-threads" href="https://www.threads.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><span aria-hidden="true">@</span></a>
+        <a class="social-youtube" href="https://www.youtube.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.6v6.8L15.8 12z"/></svg></a>
       </span>
         <div id="lang-toggle" class="lang-toggle" role="group" aria-label="Language Switcher">
           <button type="button" class="lang-btn is-active" data-lang-btn="zh-Hant-TW">繁體中文</button>
@@ -59,17 +59,21 @@
         <div class="hero-copy">
           <span class="eyebrow-pill" data-i18n="hero.eyebrow">AI 賦能・即將登場 · 為 3–10 歲孩子設計</span>
           <h1 class="hero-h1" data-i18n="brand.masterSlogan">讓孩子開口說、盡情跳、自由畫、快樂彈、勇敢問</h1>
-          <p class="hero-subhead" data-i18n="brand.valueSubhead">AI 賦能・即將登場——一朵五瓣花，五維能力，為 3–10 歲孩子設計的親子 AI 成長宇宙</p>
+          <p class="hero-subhead" data-i18n="brand.valueSubhead">3–10 歲的 AI 親子學習 App，KaiSpeak＋KaiDance 即將上架。先留下 Email 加入候補，上架第一時間通知你，現在不收費。</p>
 
-          <div class="hero-actions">
-            <button type="button" class="btn btn-primary" data-open-download="both" data-i18n="hero.ctaDownload">即將上架・加入候補名單</button>
-            <a href="#pricing" class="btn btn-accent" data-i18n="hero.ctaPlans">查看 Family Pass</a>
-          </div>
+          <form class="hero-waitlist" id="hero-waitlist-form" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 8px;">
+            <input type="email" id="hero-waitlist-email" required placeholder="家長 Email" aria-label="家長 Email" style="flex:1 1 240px;padding:14px 16px;border-radius:999px;border:2px solid #E5E7EB;font-size:1rem;">
+            <button type="submit" class="btn btn-primary">加入候補名單</button>
+          </form>
+          <p id="hero-waitlist-msg" style="font-size:.88rem;color:var(--text-muted);margin:4px 0 10px;">上架後才開始訂閱，現在加入候補不收費。 <a href="#pricing" style="color:var(--indigo);font-weight:700;">查看 Family Pass →</a></p>
+          <script>
+          document.getElementById("hero-waitlist-form").addEventListener("submit",async function(e){e.preventDefault();var em=document.getElementById("hero-waitlist-email").value.trim();var msg=document.getElementById("hero-waitlist-msg");var btn=e.target.querySelector("button");if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){msg.textContent="請輸入正確的 Email 格式。";return;}btn.disabled=true;msg.textContent="正在加入候補名單…";try{var r=await fetch("https://kaiquest-preview.honga-ggai.workers.dev/api/waitlist",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:em,source:"hero"})});var d=await r.json().catch(function(){return{}});if(!r.ok||!d.ok)throw new Error(d.error||r.status);msg.textContent=d.duplicate?"這個 Email 已經在候補名單裡了，上架時會通知你。":"加入成功！上架第一時間通知你，現在不收費。";e.target.reset();}catch(err){msg.textContent="送出失敗，請稍後再試一次。";}btn.disabled=false;});
+          </script>
 
           <div class="hero-trust-chips">
             <span class="trust-chip" data-i18n="hero.trust1">🎤 開口說英文</span>
             <span class="trust-chip" data-i18n="hero.trust2">💃 全家一起跳</span>
-            <span class="trust-chip" data-i18n="hero.trust3">🎁 7 天免費試用</span>
+            <span class="trust-chip" data-i18n="hero.trust3">🎁 上架後 7 天免費試用</span>
             <button type="button" id="open-brand-intro-btn" class="brand-intro-trigger">
               <img src="./assets/brand/kaiquest_mark.svg" alt="" aria-hidden="true">
               <span data-i18n="hero.brandIntroBtn">5 秒品牌花瓣開場</span>
@@ -169,10 +173,10 @@
           <!-- Showcase A: KaiSpeak (Visual Stage Left, Compact Pillars + Audio Bar Right) -->
           <article id="kaispeak" class="visual-app-card visual-app-card--speak">
             <div class="visual-stage-col">
-              <div id="kaispeak-carousel" class="carousel-shell" data-carousel="kaispeak">
+              <div id="kaispeak-carousel" class="carousel-shell carousel-shell--portrait" data-carousel="kaispeak">
                 <div class="badge-strip" style="justify-content:space-between;">
                   <span id="kaispeak-slide-badge" class="media-badge media-badge--actual" data-badge-type="actual" data-i18n="badges.actual">實際畫面</span>
-                  <span id="kaispeak-slide-counter" class="carousel-counter">1 / 5</span>
+                  <span id="kaispeak-slide-counter" class="carousel-counter">1 / 6</span>
                 </div>
 
                 <div class="carousel-stage-wrap">
@@ -180,30 +184,34 @@
                   <button type="button" class="carousel-arrow carousel-arrow--next" data-carousel-next="kaispeak" aria-label="Next KaiSpeak Slide">›</button>
 
                   <div class="carousel-slide is-active" data-carousel-slide="kaispeak" data-slide-index="0">
-                    <img src="./assets/previews/kaispeak_actual.jpg" alt="KaiSpeak Actual In-App Voice Studio" class="carousel-slide-img">
+                    <img src="./assets/previews/kaispeak_portrait_daily_v3.jpg" alt="KaiSpeak iPad Actual Screen Daily Quest" class="carousel-slide-img" width="843" height="1100" style="width:100%;height:auto;max-height:none;aspect-ratio:843/1100;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
                   </div>
                   <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="1">
-                    <img src="./assets/previews/lifestyle_kaispeak_family.jpg" alt="Simulated Family Play Scene Using KaiSpeak on iPad" class="carousel-slide-img">
+                    <img src="./assets/previews/kaispeak_portrait_analytics_v3.jpg" alt="KaiSpeak Pronunciation Analytics Actual Screen" class="carousel-slide-img" width="843" height="1100" style="width:100%;height:auto;max-height:none;aspect-ratio:843/1100;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
                   </div>
                   <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="2">
-                    <img src="./assets/previews/kaispeak_screen_vocab.jpg" alt="KaiSpeak Actual 800-Word Categorized Flashcards and Sentence Tiers" class="carousel-slide-img">
+                    <img src="./assets/previews/kaispeak_portrait_vocab_v3.jpg" alt="KaiSpeak iPad Actual Screen Vocabulary Diagnosis" class="carousel-slide-img" width="843" height="1100" style="width:100%;height:auto;max-height:none;aspect-ratio:843/1100;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
                   </div>
                   <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="3">
-                    <img src="./assets/previews/kaispeak_screen_adventure.jpg" alt="KaiSpeak Actual 5-Island Pronunciation Adventure UI" class="carousel-slide-img">
+                    <img src="./assets/previews/kaispeak_portrait_adventure_v3.jpg" alt="KaiSpeak iPad Actual Screen Adventure Island" class="carousel-slide-img" width="843" height="1100" style="width:100%;height:auto;max-height:none;aspect-ratio:843/1100;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
                   </div>
                   <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="4">
-                    <img src="./assets/MAP-01.jpeg" alt="KaiSpeak 5 Quest Islands Archipelago Map" class="carousel-slide-img">
+                    <img src="./assets/previews/kaispeak_portrait_aichat_v3.jpg" alt="KaiSpeak AI Scenario Voice Chat Actual Screen" class="carousel-slide-img" width="900" style="width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
+                  </div>
+                  <div class="carousel-slide" data-carousel-slide="kaispeak" data-slide-index="5">
+                    <img src="./assets/previews/kaispeak_portrait_pomodoro_v3.jpg" alt="KaiSpeak Eye-Care Pomodoro Timer Actual Screen" class="carousel-slide-img" width="900" style="width:100%;height:auto;max-height:none;object-fit:contain;object-position:center;background:#F8FAFC;display:block">
                   </div>
                 </div>
 
                 <div class="carousel-caption-bar">
-                  <span id="kaispeak-slide-caption" class="carousel-caption-text">📱 每日任務：AI 實境生活對話生成與母語發音跟讀</span>
+                  <span id="kaispeak-slide-caption" class="carousel-caption-text">📱 iPad 實機畫面：每日任務</span>
                   <div id="kaispeak-slide-dots" class="carousel-dots" role="tablist" aria-label="KaiSpeak Slides">
                     <button type="button" class="carousel-dot is-active" data-carousel-dot="kaispeak" data-slide-to="0" aria-label="Slide 1"></button>
                     <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="1" aria-label="Slide 2"></button>
                     <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="2" aria-label="Slide 3"></button>
                     <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="3" aria-label="Slide 4"></button>
                     <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="4" aria-label="Slide 5"></button>
+                    <button type="button" class="carousel-dot" data-carousel-dot="kaispeak" data-slide-to="5" aria-label="Slide 6"></button>
                   </div>
                 </div>
               </div>
@@ -612,7 +620,7 @@
           <div>
             <span class="eyebrow-pill" style="margin-bottom:8px;" data-i18n="paywall.eyebrow">透明定價 · 隨時可取消</span>
             <h2 class="section-title" data-i18n="paywall.headline">一個 Family Pass，解鎖全宇宙</h2>
-            <p class="section-subtitle" data-i18n="paywall.subheadline">單品訂閱或超值全家桶年費，7 天免費試用，隨時可取消。</p>
+            <p class="section-subtitle" data-i18n="paywall.subheadline">單品訂閱或超值全家桶年費，上架後 7 天免費試用，隨時可取消。現在加入候補不收費。</p>
           </div>
 
           <div class="currency-switch" role="group" aria-label="Currency Switcher">
@@ -639,9 +647,9 @@
 
         <!-- 3-Step Transparent 7-Day Trial Timeline -->
         <div class="trial-box">
-          <strong style="font-size:1.02rem; color:var(--indigo);" data-i18n="paywall.timelineTitle">透明 3 步驟 7 天免費試用承諾</strong>
+          <strong style="font-size:1.02rem; color:var(--indigo);" data-i18n="paywall.timelineTitle">透明 3 步驟・上架後 7 天免費試用承諾</strong>
           <div id="trial-timeline" class="trial-timeline"></div>
-          <p style="margin-top:12px; text-align:center; font-size:0.84rem; color:var(--text-muted);" data-i18n="paywall.footer">7 天免費試用 · 隨時於 Apple ID 一鍵取消</p>
+          <p style="margin-top:12px; text-align:center; font-size:0.84rem; color:var(--text-muted);" data-i18n="paywall.footer">上架後 7 天免費試用 · 隨時於 Apple ID 一鍵取消</p>
         </div>
       </div>
     </section>
@@ -666,10 +674,10 @@
         <div>
           <strong style="display:block;margin-bottom:8px;">追蹤 KaiQuest</strong>
           <span class="social-links" aria-label="KaiQuest 社群連結">
-        <a href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
-        <a href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 8.8A3.2 3.2 0 1 0 12 15.2 3.2 3.2 0 0 0 12 8.8zm0-2.1a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zm6.9-.3a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0zM12 4.2c2.5 0 2.8 0 3.8.1 2.6.1 3.8 1.3 3.9 3.9 0 1 .1 1.3.1 3.8s0 2.8-.1 3.8c-.1 2.6-1.3 3.8-3.9 3.9-1 .1-1.3.1-3.8.1s-2.8 0-3.8-.1c-2.6-.1-3.8-1.3-3.9-3.9C4.2 14.8 4.2 14.5 4.2 12s0-2.8.1-3.8C4.4 5.6 5.6 4.4 8.2 4.3c1-.1 1.3-.1 3.8-.1z"/></svg></a>
-        <a href="https://www.threads.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="Threads">@</a>
-        <a href="https://www.youtube.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.3 5 12 5 12 5s-6.3 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8c1.5.4 7.8.4 7.8.4s6.3 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15.2V8.8L15.5 12z"/></svg></a>
+        <a class="social-facebook" href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg></a>
+        <a class="social-instagram" href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.25" fill="#fff" stroke="none"/></svg></a>
+        <a class="social-threads" href="https://www.threads.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><span aria-hidden="true">@</span></a>
+        <a class="social-youtube" href="https://www.youtube.com/@kaiquest.family" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8.6v6.8L15.8 12z"/></svg></a>
       </span>
           <p style="margin-top:10px;font-size:.88rem;">AI 賦能，引爆全新成長模式<br>跟孩子一起，用 AI 探索全世界</p>
         </div>

@@ -624,27 +624,29 @@
     result.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
-  function handleWaitlistSubmit() {
+  async function handleWaitlistSubmit() {
     var input = document.getElementById("waitlist-email-input");
     var msgEl = document.getElementById("waitlist-msg");
+    var btn = document.getElementById("waitlist-submit-btn");
     var email = input ? String(input.value).trim() : "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       if (msgEl) msgEl.textContent = t("download.waitlistInvalid");
       if (input) input.focus();
       return;
     }
-    var mailbox = String((DATA.meta && DATA.meta.waitlistEmail) || "").trim();
-    if (mailbox) {
-      var subject = encodeURIComponent("KaiQuest 候補名單");
-      var body = encodeURIComponent("我想加入 KaiQuest 候補名單，上架時請通知我。\n我的 Email：" + email);
-      window.location.href = "mailto:" + mailbox + "?subject=" + subject + "&body=" + body;
-      if (msgEl) msgEl.textContent = t("download.waitlistMailOpened");
-    } else if (msgEl) {
-      msgEl.innerHTML =
-        escHtml(t("download.waitlistNoMailbox")) +
-        ' <a href="https://www.facebook.com/kaiquest.family/" target="_blank" rel="noopener">Facebook</a> ·' +
-        ' <a href="https://www.instagram.com/kaiquest.family/" target="_blank" rel="noopener">Instagram</a>';
+    var endpoint = String((DATA.meta && DATA.meta.waitlistEndpoint) || "https://kaiquest-preview.honga-ggai.workers.dev/api/waitlist");
+    if (btn) btn.disabled = true;
+    if (msgEl) msgEl.textContent = t("download.waitlistSending");
+    try {
+      var r = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email, source: "download-modal" }) });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok || !d.ok) throw new Error(d.error || r.status);
+      if (msgEl) msgEl.textContent = d.duplicate ? t("download.waitlistDuplicate") : t("download.waitlistMailOpened");
+      if (input) input.value = "";
+    } catch (err) {
+      if (msgEl) msgEl.textContent = t("download.waitlistFail");
     }
+    if (btn) btn.disabled = false;
   }
 
   function showGateToast(msg) {
