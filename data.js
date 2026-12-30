@@ -672,11 +672,11 @@
       },
       {
         id: "kd-2",
-        badgeType: "sim",
-        badgeKey: "badges.familySim",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
         caption: {
-          "zh-Hant-TW": "🏡 全家客廳動起來：大螢幕 AR 發光火柴人彩線互動挑戰",
-          "en-US": "🏡 Family Living-Room Party: Big-Screen Glowing AR Stickman Challenge"
+          "zh-Hant-TW": "📷 AR 實機開鏡：入鏡即合成發光火柴人，PERFECT 即時得分",
+          "en-US": "📷 Live AR Camera: Step In, Become the Glowing Stickman, Score PERFECT"
         }
       },
       {
@@ -704,6 +704,15 @@
         caption: {
           "zh-Hant-TW": "💿 Kai 宇宙唱片機：40 首黑膠 CD 純音樂欣賞廳，不開鏡頭也能聽",
           "en-US": "💿 Kai Cosmic Turntable: 40-Song Vinyl CD Pure Listening Mode"
+        }
+      },
+      {
+        id: "kd-6",
+        badgeType: "actual",
+        badgeKey: "badges.actual",
+        caption: {
+          "zh-Hant-TW": "🩰 跳舞教室挑戰：跟著教練跳，火柴人彩線即時回饋",
+          "en-US": "🩰 Dance Classroom Challenge: Follow the Coach with Live Stickman Feedback"
         }
       }
     ],
